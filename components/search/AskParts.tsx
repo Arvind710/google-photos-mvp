@@ -37,7 +37,7 @@ export function GeminiToggle() {
 }
 
 /** "Use Gemini for new ways to search and create" (capture §5, R3). */
-function ConsentSheet({ onClose }: { onClose: () => void }) {
+export function ConsentSheet({ onClose }: { onClose: () => void }) {
   const { consentAsk } = useApp();
   const rows = ["Gain a deep understanding of your life", "Determine your location", "Use your queries to improve"];
   return (

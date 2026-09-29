@@ -17,6 +17,8 @@ const ICONS: Record<string, string> = {
   photoFill: "photo-fill", person: "person", thumbUp: "thumb_up", thumbDown: "thumb_down", play: "play_circle",
   send: "send", favorite: "favorite", lock: "lock", collections: "bar_chart", collectionsFill: "bar_chart-fill",
   addToAlbum: "add_photo_alternate", video: "videocam", camera: "photo_camera", group: "group",
+  cloudUpload: "cloud_upload", interests: "interests", devices: "devices", privacy: "shield", settings: "settings",
+  help: "help", sync: "sync", mobileCheck: "mobile_check", dataShield: "admin_panel_settings", openInNew: "open_in_new", cloud: "cloud",
 };
 
 let out = `/**

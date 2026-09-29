@@ -1,0 +1,62 @@
+import { expect, test } from "@playwright/test";
+
+/** Eval E3 (P3d): the path to the Pinpoint · Labs switch, against reference-capture.md §8 and D28. */
+test.describe("E3 · Account sheet and settings", () => {
+  test.use({ viewport: { width: 402, height: 874 } });
+
+  test("avatar → account sheet → settings → preferences → Gemini features", async ({ page }) => {
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await page.getByRole("button", { name: "Account" }).click();
+    const sheet = page.getByTestId("account-sheet");
+    await expect(sheet).toBeVisible();
+    await expect(sheet).toContainText("Riya Sharma");
+    await sheet.getByRole("button", { name: "Done" }).click();
+    await expect(sheet).toHaveCount(0);
+
+    await page.getByRole("button", { name: "Account" }).click();
+    await page.getByTestId("row-settings").click();
+    await expect(page.getByRole("heading", { name: "Settings" })).toBeVisible();
+    await page.getByTestId("row-preferences").click();
+    await expect(page.getByRole("heading", { name: "Preferences" })).toBeVisible();
+    await page.getByTestId("row-gemini").click();
+    await expect(page.getByRole("heading", { name: "Gemini features in Photos" })).toBeVisible();
+    await expect(page.getByTestId("pinpoint-row")).toContainText("Help finding photos you only partly remember");
+  });
+
+  test("the Pinpoint switch flips the version and survives navigation", async ({ page }) => {
+    await page.goto("/settings/gemini");
+    await page.waitForLoadState("networkidle");
+    const sw = page.getByTestId("switch-pinpoint");
+    await expect(sw).toHaveAttribute("aria-checked", "false");
+    await sw.click();
+    await expect(sw).toHaveAttribute("aria-checked", "true");
+    await expect(page).toHaveURL(/v=pinpoint/);
+    await page.getByRole("button", { name: "Back" }).click();
+    await page.getByTestId("row-gemini").click();
+    await expect(page.getByTestId("switch-pinpoint")).toHaveAttribute("aria-checked", "true");
+    await page.getByTestId("switch-pinpoint").click();
+    await expect(page.getByTestId("switch-pinpoint")).toHaveAttribute("aria-checked", "false");
+  });
+
+  test("the Ask Photos switch asks for consent once and turns Ask mode on", async ({ page }) => {
+    await page.goto("/settings/gemini");
+    await page.waitForLoadState("networkidle");
+    await page.getByTestId("switch-ask").click();
+    await expect(page.getByTestId("gemini-consent")).toBeVisible();
+    await page.getByRole("button", { name: "Turn on" }).click();
+    await expect(page.getByTestId("switch-ask")).toHaveAttribute("aria-checked", "true");
+    await page.getByTestId("switch-ask").click();
+    await expect(page.getByTestId("switch-ask")).toHaveAttribute("aria-checked", "false");
+    await page.getByTestId("switch-ask").click();
+    await expect(page.getByTestId("gemini-consent")).toHaveCount(0);
+    await expect(page.getByTestId("switch-ask")).toHaveAttribute("aria-checked", "true");
+  });
+
+  test("the drawn-only switches don't move", async ({ page }) => {
+    await page.goto("/settings/gemini");
+    const inert = page.getByRole("switch", { name: "Help me title" });
+    await expect(inert).toHaveAttribute("data-inert", "true");
+    await expect(inert).toHaveAttribute("aria-checked", "true");
+  });
+});

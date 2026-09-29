@@ -36,6 +36,11 @@
   --avatar-bg: #465560;             /* §3: account avatar disc */
   --badge-lamp: #f2b72e;            /* §4.4: no-results lamp */
   --lamp-cone: #fbeec4;             /* §4.4: lamp light cone */
+  --settings-bg: #eef1f6;           /* §8: settings and account sheet ground */
+  --g-blue: #4285f4;                /* Google "G" mark (account sheet) */
+  --g-red: #ea4335;
+  --g-yellow: #fbbc05;
+  --g-green: #34a853;
   --viewer-bg: #000000;             /* §7 */
   --image-placeholder: #e8eaed;     /* missing-image grey (edgecase §9) */
   --ground: #eef0f3;                /* desktop ground behind the phone */
