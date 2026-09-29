@@ -158,7 +158,7 @@ export const GROUPS: ShotGroup[] = [
     source: px("friends selfie college", ["group selfie students", "friends selfie smiling"], ["selfie"]) },
 
   { id: "riya-bday-2019/cake", event: E.riyaBday2019, from: "2019-06-14", hours: [21, 22], place: "Hostel", people: [], count: 2, kind: "photo",
-    things: ["cake", "candles", "dessert"], caption: "A birthday cake with candles.",
+    things: ["cake", "candles", "dessert"], caption: "A birthday cake.",
     source: px("birthday cake candles", ["vanilla birthday cake", "strawberry cake candles"], ["cake", "candles"], ["logo", "text", "chocolate"]) },
   { id: "riya-bday-2019/friends", event: E.riyaBday2019, from: "2019-06-14", hours: [21, 22], place: "Hostel", people: ["Riya", "Kabir", "Ananya"], peopleCount: [2, 3], count: 2, kind: "photo",
     things: ["friends", "group"], caption: "Friends at a birthday party in the hostel.",
@@ -218,7 +218,7 @@ export const GROUPS: ShotGroup[] = [
   ...[2020, 2021, 2022, 2023, 2024].flatMap((year): ShotGroup[] => [
     {
       id: `aarav-bday-${year}/cake`, event: aaravBday(year), from: `${year}-10-18`, hours: [18, 19], place: "Meera's home", people: [], count: 3, kind: "photo",
-      things: ["cake", "chocolate", "candles", "dessert"], caption: "A chocolate birthday cake with candles.",
+      things: ["cake", "chocolate", "candles", "dessert"], caption: "A chocolate birthday cake.",
       source: year === 2020
         ? px("child blowing candles chocolate cake", ["kid birthday candles cake", "boy blowing birthday candles"], ["cake", "candles", "child"])
         : px("kids birthday cake", ["chocolate birthday cake", "birthday cake candles"], ["cake"]),
@@ -228,7 +228,7 @@ export const GROUPS: ShotGroup[] = [
              ...(year === 2020 ? { takenAt: "2020-10-18T18:30:00+05:30" } : {}) },
         // 02: a chocolate close-up. 03: a non-chocolate close-up (no people: tagging rule).
         2: year === 2020 ? { takenAt: "2020-10-18T18:40:00+05:30" } : {},
-        3: { things: ["cake", "candles", "dessert"], caption: "A birthday cake with candles.",
+        3: { things: ["cake", "candles", "dessert"], caption: "A birthday cake.",
              ...(year === 2020 ? { takenAt: "2020-10-18T18:45:00+05:30" } : {}) },
       },
       ...(year === 2020 ? { target: { index: 1, taskId: "T1" } } : {}),
@@ -520,6 +520,13 @@ export const GROUPS: ShotGroup[] = [
     // Four of the six are chocolate cake slices (spec App. A): part of the cake cluster (§6.5).
     shots: Object.fromEntries([1, 2, 3, 4].map((i) => [i, { things: ["cake", "chocolate", "dessert", "cafe"] as Thing[], caption: "A slice of chocolate cake at a café." }])) },
 ];
+
+/** "goa-2021/sunset" + 3 → "goa-2021/sunset/03"; shot names and singletons as the spec's ids need. */
+export function shotIdOf(group: ShotGroup, index: number): string {
+  const pad2 = (n: number) => String(n).padStart(2, "0");
+  if (group.singleton) return group.id;
+  return group.shotName ? `${group.id}/${group.shotName}-${pad2(index)}` : `${group.id}/${pad2(index)}`;
+}
 
 /** Target facts from spec §6.6, asserted by validate-library (not by this file). */
 export const TARGET_FACTS: Record<string, { shotId: string; takenAt: string; people?: string[]; place?: string; title?: string }> = {

@@ -60,6 +60,14 @@ Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4, Vitest, Playwri
 - `.env` is gitignored. Never print either value; read them with `set -a; . ./.env; set +a` in scripts.
 - `vercel env pull` writes `.env.local`, not `.env`, so it can't clobber the keys.
 
+## Demo GIFs
+
+The PM approved (30 Sep) exporting claude-in-chrome GIFs of the demo-critical paths to the browser's Downloads folder at each phase check. Name them `pinpoint-<phase>-<path>.gif`.
+
+## Photo pipeline (P5a)
+
+`npx tsx scripts/photos.ts search | vision | select | sheet | download` (keys from `.env`). The previews, originals, candidate lists and the contact sheet live in `scripts/cache/` (gitignored). `scripts/plan/vision.json` and `scripts/plan/selections.json` are committed, so the library rebuilds deterministically. PM swaps are made by editing `selections.json`; `select` keeps existing picks.
+
 ## Waiting on the PM
 
 - iOS screenshots, batch 1 (Photos tab, Search tab: empty / typing / results / no results / Ask bar) by **noon Thu 1 Oct**; batch 2 (viewer, info sheet, account sheet, Collections, filter chips) that evening.

@@ -2,7 +2,7 @@
   "name": "google-photos-mvp",
   "version": "0.1.0",
   "private": true,
-  "description": "Pinpoint \u2014 a Google Photos iOS clone with one new search capability, for a product case study",
+  "description": "Pinpoint — a Google Photos iOS clone with one new search capability, for a product case study",
   "scripts": {
     "dev": "next dev",
     "build": "npm run check:static && npm run validate && next build && npm run check:keys",
@@ -25,6 +25,7 @@
   },
   "dependencies": {
     "next": "16.3.3",
+    "openai": "^7.25.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "zod": "^4.6.5"

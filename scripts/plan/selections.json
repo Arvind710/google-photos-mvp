@@ -1,0 +1,2978 @@
+{
+ "aarav-bday-2020/cake/02": {
+  "unit": "aarav-bday-2020/cake",
+  "pixabayId": 1114056,
+  "user": "diapicard",
+  "userURL": "https://pixabay.com/users/1729295/",
+  "pageURL": "https://pixabay.com/photos/birthday-cake-candles-1114056/",
+  "reason": "Close-up of chocolate cake with lit candles, no people visible"
+ },
+ "aarav-bday-2020/cake/03": {
+  "unit": "aarav-bday-2020/cake",
+  "pixabayId": 4020344,
+  "user": "NoName_13",
+  "userURL": "https://pixabay.com/users/2364555/",
+  "pageURL": "https://pixabay.com/photos/brownie-cakes-greeting-card-4020344/",
+  "reason": "Main subject is a chocolate cake with a candle, looks like a phone photo."
+ },
+ "aarav-bday-2020/decor/01": {
+  "unit": "aarav-bday-2020/decor",
+  "pixabayId": 1869790,
+  "user": "Pexels",
+  "userURL": "https://pixabay.com/users/2286921/",
+  "pageURL": "https://pixabay.com/photos/balloons-colorful-multicolored-1869790/",
+  "reason": "Colorful balloons fit kid's birthday; no people or decorations visible."
+ },
+ "aarav-bday-2020/family/01": {
+  "unit": "aarav-bday-2020/family",
+  "pixabayId": 7048668,
+  "user": "Anilsharma26",
+  "userURL": "https://pixabay.com/users/13475484/",
+  "pageURL": "https://pixabay.com/photos/baby-girl-birthday-kid-party-7048668/",
+  "reason": "Child in party dress with cake and balloons, typical birthday scene.",
+  "visible": [
+   "child",
+   "people"
+  ]
+ },
+ "aarav-bday-2020/family/02": {
+  "unit": "aarav-bday-2020/family",
+  "pixabayId": 7048661,
+  "user": "Anilsharma26",
+  "userURL": "https://pixabay.com/users/13475484/",
+  "pageURL": "https://pixabay.com/photos/baby-girl-portrait-party-kid-7048661/",
+  "reason": "Child at birthday party, clear faces, natural photo style",
+  "visible": [
+   "child",
+   "people"
+  ]
+ },
+ "aarav-bday-2021/cake/01": {
+  "unit": "aarav-bday-2021/cake",
+  "pixabayId": 2940556,
+  "user": "freestocks-photos",
+  "userURL": "https://pixabay.com/users/7014431/",
+  "pageURL": "https://pixabay.com/photos/food-drinks-people-baby-birthday-2940556/",
+  "reason": "Main subject is a chocolate cake with candle; child in background is blurred."
+ },
+ "aarav-bday-2021/cake/02": {
+  "unit": "aarav-bday-2021/cake",
+  "pixabayId": 6274123,
+  "user": "OlenaTs",
+  "userURL": "https://pixabay.com/users/11939002/",
+  "pageURL": "https://pixabay.com/photos/birthday-cake-dessert-6274123/",
+  "reason": "Main subject is a chocolate birthday cake with lit candles, no people visible."
+ },
+ "aarav-bday-2021/cake/03": {
+  "unit": "aarav-bday-2021/cake",
+  "pixabayId": 7718754,
+  "user": "arisepeter",
+  "userURL": "https://pixabay.com/users/13998204/",
+  "pageURL": "https://pixabay.com/photos/birthday-cake-happy-birthday-7718754/",
+  "reason": "Chocolate cake with candles clearly visible; no people in frame."
+ },
+ "aarav-bday-2021/decor/01": {
+  "unit": "aarav-bday-2021/decor",
+  "pixabayId": 1786430,
+  "user": "Artturi_Mantysaari",
+  "userURL": "https://pixabay.com/users/1625672/",
+  "pageURL": "https://pixabay.com/photos/balloons-heart-sky-decoration-1786430/",
+  "reason": "Clear balloons, no people, suitable for kid's birthday decoration."
+ },
+ "aarav-bday-2021/family/01": {
+  "unit": "aarav-bday-2021/family",
+  "pixabayId": 7048669,
+  "user": "Anilsharma26",
+  "userURL": "https://pixabay.com/users/13475484/",
+  "pageURL": "https://pixabay.com/photos/baby-girl-birthday-kid-party-7048669/",
+  "reason": "Child at birthday party with cake and decorations, no family visible",
+  "visible": [
+   "child",
+   "home"
+  ]
+ },
+ "aarav-bday-2021/family/02": {
+  "unit": "aarav-bday-2021/family",
+  "pixabayId": 7048658,
+  "user": "Anilsharma26",
+  "userURL": "https://pixabay.com/users/13475484/",
+  "pageURL": "https://pixabay.com/photos/baby-girl-portrait-party-kid-7048658/",
+  "reason": "Child at birthday party, clear South Asian face, good phone photo quality.",
+  "visible": [
+   "child",
+   "people"
+  ]
+ },
+ "aarav-bday-2022/cake/02": {
+  "unit": "aarav-bday-2022/cake",
+  "pixabayId": 7172587,
+  "user": "mariya_m",
+  "userURL": "https://pixabay.com/users/12752456/",
+  "pageURL": "https://pixabay.com/photos/black-forest-cake-cake-celebrate-7172587/",
+  "reason": "Main subject is a chocolate cake, no people visible, good phone photo quality.",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "aarav-bday-2022/cake/03": {
+  "unit": "aarav-bday-2022/cake",
+  "pixabayId": 889754,
+  "user": "maria-anne",
+  "userURL": "https://pixabay.com/users/595075/",
+  "pageURL": "https://pixabay.com/photos/cake-cakes-ornament-pastries-889754/",
+  "reason": "Clear homemade cake with decoration, no people or brands visible",
+  "visible": [
+   "cake",
+   "dessert"
+  ]
+ },
+ "aarav-bday-2022/decor/01": {
+  "unit": "aarav-bday-2022/decor",
+  "pixabayId": 1761634,
+  "user": "Tama66",
+  "userURL": "https://pixabay.com/users/1032521/",
+  "pageURL": "https://pixabay.com/photos/balloons-colorful-swimming-pool-1761634/",
+  "reason": "Colorful balloons in water fit kid's birthday decoration theme."
+ },
+ "aarav-bday-2022/family/01": {
+  "unit": "aarav-bday-2022/family",
+  "pixabayId": 7048670,
+  "user": "Anilsharma26",
+  "userURL": "https://pixabay.com/users/13475484/",
+  "pageURL": "https://pixabay.com/photos/baby-girl-birthday-kid-party-7048670/",
+  "reason": "Child in party dress with cake and balloons, typical birthday setting",
+  "visible": [
+   "child",
+   "home",
+   "people"
+  ]
+ },
+ "aarav-bday-2022/family/02": {
+  "unit": "aarav-bday-2022/family",
+  "pixabayId": 7048667,
+  "user": "Anilsharma26",
+  "userURL": "https://pixabay.com/users/13475484/",
+  "pageURL": "https://pixabay.com/photos/baby-girl-birthday-kid-party-7048667/",
+  "reason": "Child in party dress, typical birthday setting, no family visible",
+  "visible": [
+   "child"
+  ]
+ },
+ "aarav-bday-2023/cake/02": {
+  "unit": "aarav-bday-2023/cake",
+  "pixabayId": 4703609,
+  "user": "jennijii",
+  "userURL": "https://pixabay.com/users/10611268/",
+  "pageURL": "https://pixabay.com/photos/cake-party-birthday-sweet-dessert-4703609/",
+  "reason": "Main subject is a chocolate cake, well-lit and natural phone photo style.",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "aarav-bday-2023/cake/03": {
+  "unit": "aarav-bday-2023/cake",
+  "pixabayId": 380178,
+  "user": "cbaquiran",
+  "userURL": "https://pixabay.com/users/135579/",
+  "pageURL": "https://pixabay.com/photos/cupcakes-candles-birthday-380178/",
+  "reason": "Close-up of cupcakes with lit candles fits birthday cake scene well.",
+  "visible": [
+   "cake",
+   "candles",
+   "dessert"
+  ]
+ },
+ "aarav-bday-2023/decor/01": {
+  "unit": "aarav-bday-2023/decor",
+  "pixabayId": 1869269,
+  "user": "Pexels",
+  "userURL": "https://pixabay.com/users/2286921/",
+  "pageURL": "https://pixabay.com/photos/balloons-birthday-celebrate-1869269/",
+  "reason": "Close-up of balloons fits kid's birthday, no people or other decorations visible."
+ },
+ "aarav-bday-2023/family/01": {
+  "unit": "aarav-bday-2023/family",
+  "pixabayId": 7048660,
+  "user": "Anilsharma26",
+  "userURL": "https://pixabay.com/users/13475484/",
+  "pageURL": "https://pixabay.com/photos/baby-girl-portrait-party-kid-7048660/",
+  "reason": "Child at birthday party with cake and balloons, clear South Asian faces.",
+  "visible": [
+   "child",
+   "people"
+  ]
+ },
+ "aarav-bday-2023/family/02": {
+  "unit": "aarav-bday-2023/family",
+  "pixabayId": 7048662,
+  "user": "Anilsharma26",
+  "userURL": "https://pixabay.com/users/13475484/",
+  "pageURL": "https://pixabay.com/photos/baby-girl-crying-kid-child-7048662/",
+  "reason": "Main subject is a child at a birthday party, faces visible and South Asian.",
+  "visible": [
+   "child",
+   "people"
+  ]
+ },
+ "aarav-bday-2024/cake/02": {
+  "unit": "aarav-bday-2024/cake",
+  "pixabayId": 5959694,
+  "user": "19901745",
+  "userURL": "https://pixabay.com/users/19901745/",
+  "pageURL": "https://pixabay.com/photos/cake-slice-food-pastry-baked-5959694/",
+  "reason": "Close-up of a homemade chocolate cake slice, no candles or people visible.",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "aarav-bday-2024/cake/03": {
+  "unit": "aarav-bday-2024/cake",
+  "pixabayId": 1851191,
+  "user": "Pexels",
+  "userURL": "https://pixabay.com/users/2286921/",
+  "pageURL": "https://pixabay.com/photos/birthday-birthday-cake-cake-1851191/",
+  "reason": "Clear photo of a cake, no people or text, looks like a homemade cake",
+  "visible": [
+   "cake",
+   "dessert"
+  ]
+ },
+ "aarav-bday-2024/decor/01": {
+  "unit": "aarav-bday-2024/decor",
+  "pixabayId": 1869816,
+  "user": "Pexels",
+  "userURL": "https://pixabay.com/users/2286921/",
+  "pageURL": "https://pixabay.com/photos/balloons-birthday-celebration-1869816/",
+  "reason": "Clear balloons, no people, suitable for kid's birthday decoration.",
+  "visible": [
+   "balloons"
+  ]
+ },
+ "aarav-bday-2024/family/01": {
+  "unit": "aarav-bday-2024/family",
+  "pixabayId": 6890141,
+  "user": "eraaftab786",
+  "userURL": "https://pixabay.com/users/8881747/",
+  "pageURL": "https://pixabay.com/photos/birthday-party-boy-love-happy-6890141/",
+  "reason": "Children blowing candles at cake fits birthday party scene well.",
+  "visible": [
+   "child",
+   "people"
+  ]
+ },
+ "aarav-bday-2024/family/02": {
+  "unit": "aarav-bday-2024/family",
+  "pixabayId": 6890140,
+  "user": "eraaftab786",
+  "userURL": "https://pixabay.com/users/8881747/",
+  "pageURL": "https://pixabay.com/photos/baby-birthday-child-boy-girl-6890140/",
+  "reason": "Children with birthday cakes in a home setting, faces clearly visible.",
+  "visible": [
+   "family",
+   "child",
+   "home",
+   "people"
+  ]
+ },
+ "ananya-bday-2022/cake/01": {
+  "unit": "ananya-bday-2022/cake",
+  "pixabayId": 847907,
+  "user": "onanacha",
+  "userURL": "https://pixabay.com/users/1211373/",
+  "pageURL": "https://pixabay.com/photos/cake-gift-dessert-chocolate-847907/",
+  "reason": "Main subject is a chocolate cake slice, well-lit and natural phone photo style.",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "ananya-bday-2022/cake/02": {
+  "unit": "ananya-bday-2022/cake",
+  "pixabayId": 2872128,
+  "user": "Lolame",
+  "userURL": "https://pixabay.com/users/37761/",
+  "pageURL": "https://pixabay.com/photos/chocolate-cake-chocolate-cakes-cake-2872128/",
+  "reason": "Clear chocolate cake slice, no people, natural phone photo style.",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "arjun-farewell-2024/cake/01": {
+  "unit": "arjun-farewell-2024/cake",
+  "pixabayId": 1227842,
+  "user": "Couleur",
+  "userURL": "https://pixabay.com/users/1195798/",
+  "pageURL": "https://pixabay.com/photos/cake-cakes-cream-cake-cream-yummy-1227842/",
+  "reason": "Close-up of cake slice fits farewell cake context; no people visible."
+ },
+ "arjun-farewell-2024/cake/02": {
+  "unit": "arjun-farewell-2024/cake",
+  "pixabayId": 1835443,
+  "user": "Pexels",
+  "userURL": "https://pixabay.com/users/2286921/",
+  "pageURL": "https://pixabay.com/photos/birthday-cake-candles-birthday-cake-1835443/",
+  "reason": "Main subject is a birthday cake with lit candles, well-focused and natural.",
+  "visible": [
+   "cake",
+   "candles"
+  ]
+ },
+ "arjun-farewell-2024/card/01": {
+  "unit": "arjun-farewell-2024/card",
+  "pixabayId": 3094260,
+  "user": "Darkmoon_Art",
+  "userURL": "https://pixabay.com/users/1664300/",
+  "pageURL": "https://pixabay.com/photos/heart-paper-envelope-letter-3094260/",
+  "reason": "Card is main subject; no gift or people clearly visible; simple composition.",
+  "visible": [
+   "card"
+  ]
+ },
+ "arjun-farewell-2024/group/01": {
+  "unit": "arjun-farewell-2024/group",
+  "pixabayId": 1979261,
+  "user": "089photoshootings",
+  "userURL": "https://pixabay.com/users/4258482/",
+  "pageURL": "https://pixabay.com/photos/people-business-meeting-1979261/",
+  "reason": "Group in office setting, people clearly visible, not South Asian."
+ },
+ "arjun-farewell-2024/group/02": {
+  "unit": "arjun-farewell-2024/group",
+  "pixabayId": 4784909,
+  "user": "14995841",
+  "userURL": "https://pixabay.com/users/14995841/",
+  "pageURL": "https://pixabay.com/photos/meeting-adults-business-people-4784909/",
+  "reason": "Group in office setting discussing documents, fits team photo context.",
+  "visible": [
+   "group",
+   "office",
+   "people"
+  ]
+ },
+ "arjun-farewell-2024/group/03": {
+  "unit": "arjun-farewell-2024/group",
+  "pixabayId": 5395615,
+  "user": "WebTechExperts",
+  "userURL": "https://pixabay.com/users/10518280/",
+  "pageURL": "https://pixabay.com/photos/meeting-workplace-team-office-5395615/",
+  "reason": "Group of people in office setting, but not South Asian ethnicity.",
+  "visible": [
+   "group",
+   "office",
+   "people"
+  ]
+ },
+ "avatar:Aarav": {
+  "unit": "avatar:Aarav",
+  "pixabayId": 7318665,
+  "user": "BabyAayansh",
+  "userURL": "https://pixabay.com/users/28460413/",
+  "pageURL": "https://pixabay.com/photos/baby-child-boy-kid-love-childhood-7318665/",
+  "reason": "Clear head-and-shoulders portrait of a South Asian boy, natural photo style."
+ },
+ "avatar:Ananya": {
+  "unit": "avatar:Ananya",
+  "pixabayId": 5977311,
+  "user": "puniajatin0003",
+  "userURL": "https://pixabay.com/users/20134309/",
+  "pageURL": "https://pixabay.com/photos/portrait-girl-indian-woman-makeup-5977311/",
+  "reason": "Clear head-and-shoulders portrait of a young South Asian woman, natural look."
+ },
+ "avatar:Arjun": {
+  "unit": "avatar:Arjun",
+  "pixabayId": 1129949,
+  "user": "ha11ok",
+  "userURL": "https://pixabay.com/users/1785462/",
+  "pageURL": "https://pixabay.com/photos/guard-man-indian-beard-uniform-1129949/",
+  "reason": "Clear head-and-shoulders portrait of a South Asian man, natural setting"
+ },
+ "avatar:Dad": {
+  "unit": "avatar:Dad",
+  "pixabayId": 5216821,
+  "user": "shishirpal",
+  "userURL": "https://pixabay.com/users/8531943/",
+  "pageURL": "https://pixabay.com/photos/beard-bearded-man-portrait-male-5216821/",
+  "reason": "Clear head-and-shoulders portrait of a South Asian man, natural lighting"
+ },
+ "avatar:Kabir": {
+  "unit": "avatar:Kabir",
+  "pixabayId": 5313320,
+  "user": "Pankaj08",
+  "userURL": "https://pixabay.com/users/17100718/",
+  "pageURL": "https://pixabay.com/photos/man-suit-portrait-fashion-tie-5313320/",
+  "reason": "Clear head-and-shoulders portrait of a young South Asian man, well-lit and natural"
+ },
+ "avatar:Kavya": {
+  "unit": "avatar:Kavya",
+  "pixabayId": 7324808,
+  "user": "Anilsharma26",
+  "userURL": "https://pixabay.com/users/13475484/",
+  "pageURL": "https://pixabay.com/photos/bride-indian-bride-indian-wedding-7324808/",
+  "reason": "Clear head-and-shoulders portrait of a young South Asian woman, well-lit and natural"
+ },
+ "avatar:Meera": {
+  "unit": "avatar:Meera",
+  "pixabayId": 5450102,
+  "user": "iamrva",
+  "userURL": "https://pixabay.com/users/17616129/",
+  "pageURL": "https://pixabay.com/photos/indian-woman-woman-beautiful-5450102/",
+  "reason": "Clear head-and-shoulders portrait of a South Asian woman, well-lit and natural."
+ },
+ "avatar:Mom": {
+  "unit": "avatar:Mom",
+  "pixabayId": 5922147,
+  "user": "picturism",
+  "userURL": "https://pixabay.com/users/6708294/",
+  "pageURL": "https://pixabay.com/photos/woman-indian-portrait-mother-5922147/",
+  "reason": "Clear head-and-shoulders portrait of a South Asian woman, natural setting"
+ },
+ "avatar:Neha": {
+  "unit": "avatar:Neha",
+  "pixabayId": 5450103,
+  "user": "iamrva",
+  "userURL": "https://pixabay.com/users/17616129/",
+  "pageURL": "https://pixabay.com/photos/indian-woman-beautiful-woman-5450103/",
+  "reason": "Clear head-and-shoulders portrait of a young South Asian woman, well-lit and natural."
+ },
+ "avatar:Riya": {
+  "unit": "avatar:Riya",
+  "pixabayId": 5821104,
+  "user": "MagicalBrushes",
+  "userURL": "https://pixabay.com/users/19477171/",
+  "pageURL": "https://pixabay.com/photos/wedding-indian-bride-indian-woman-5821104/",
+  "reason": "Clear head-and-shoulders portrait of a young South Asian woman in traditional attire."
+ },
+ "avatar:Rohan": {
+  "unit": "avatar:Rohan",
+  "pixabayId": 5887870,
+  "user": "aliansari11262",
+  "userURL": "https://pixabay.com/users/8182249/",
+  "pageURL": "https://pixabay.com/photos/man-indian-flag-freedom-smile-5887870/",
+  "reason": "Clear head-and-shoulders portrait of young South Asian man, natural phone photo style."
+ },
+ "avatar:Sana": {
+  "unit": "avatar:Sana",
+  "pixabayId": 6555890,
+  "user": "MagicalBrushes",
+  "userURL": "https://pixabay.com/users/19477171/",
+  "pageURL": "https://pixabay.com/photos/woman-bride-wedding-female-6555890/",
+  "reason": "Clear head-and-shoulders portrait of a young South Asian woman, well-lit and natural"
+ },
+ "avatar:Tanvi": {
+  "unit": "avatar:Tanvi",
+  "pixabayId": 6990320,
+  "user": "dasgoutam94",
+  "userURL": "https://pixabay.com/users/25225307/",
+  "pageURL": "https://pixabay.com/photos/bengali-woman-traditional-clothes-6990320/",
+  "reason": "Clear head-and-shoulders portrait of a young South Asian woman outdoors."
+ },
+ "college-farewell-2020/cake/01": {
+  "unit": "college-farewell-2020/cake",
+  "pixabayId": 1914463,
+  "user": "Daria-Yakovleva",
+  "userURL": "https://pixabay.com/users/3938704/",
+  "pageURL": "https://pixabay.com/photos/cake-pie-christmas-cake-food-1914463/",
+  "reason": "Cake is main subject; no people visible; looks like a casual photo."
+ },
+ "college-farewell-2020/cake/02": {
+  "unit": "college-farewell-2020/cake",
+  "pixabayId": 3643259,
+  "user": "manfredrichter",
+  "userURL": "https://pixabay.com/users/4055600/",
+  "pageURL": "https://pixabay.com/photos/gugelhupf-cake-dessert-food-3643259/",
+  "reason": "Main subject is a cake, well-focused, no people visible"
+ },
+ "college-farewell-2020/group/01": {
+  "unit": "college-farewell-2020/group",
+  "pixabayId": 8541959,
+  "user": "IBIGN",
+  "userURL": "https://pixabay.com/users/42112415/",
+  "pageURL": "https://pixabay.com/photos/women-students-college-university-8541959/",
+  "reason": "Group of young women in college attire sitting outdoors, casual and natural."
+ },
+ "college-farewell-2020/group/02": {
+  "unit": "college-farewell-2020/group",
+  "pixabayId": 2727307,
+  "user": "ptksgc",
+  "userURL": "https://pixabay.com/users/4666965/",
+  "pageURL": "https://pixabay.com/photos/friend-student-graduate-young-2727307/",
+  "reason": "Group of people in graduation gowns jumping, fitting college farewell scene."
+ },
+ "college-farewell-2020/group/03": {
+  "unit": "college-farewell-2020/group",
+  "pixabayId": 4786562,
+  "user": "MULTIMEDIOSDS",
+  "userURL": "https://pixabay.com/users/945237/",
+  "pageURL": "https://pixabay.com/photos/team-executives-executive-success-4786562/",
+  "reason": "Group of friends in formal attire, typical farewell photo style.",
+  "visible": [
+   "group",
+   "people"
+  ]
+ },
+ "college-farewell-2020/group/04": {
+  "unit": "college-farewell-2020/group",
+  "pixabayId": 1445298,
+  "user": "AdinaVoicu",
+  "userURL": "https://pixabay.com/users/485024/",
+  "pageURL": "https://pixabay.com/photos/young-people-students-graduation-1445298/",
+  "reason": "Group of young people in formal wear with balloons, fitting farewell scene.",
+  "visible": [
+   "group",
+   "friends",
+   "people"
+  ]
+ },
+ "college-farewell-2020/group/05": {
+  "unit": "college-farewell-2020/group",
+  "pixabayId": 6674609,
+  "user": "Tungnguyen22",
+  "userURL": "https://pixabay.com/users/17974887/",
+  "pageURL": "https://pixabay.com/photos/girls-friends-students-school-6674609/",
+  "reason": "Group of young women in traditional dress, likely farewell event.",
+  "visible": [
+   "group",
+   "friends",
+   "people"
+  ]
+ },
+ "college-farewell-2020/selfie/01": {
+  "unit": "college-farewell-2020/selfie",
+  "pixabayId": 8279448,
+  "user": "Surprising_Media",
+  "userURL": "https://pixabay.com/users/11873433/",
+  "pageURL": "https://pixabay.com/photos/women-friends-selfie-girls-8279448/",
+  "reason": "Three friends taking a selfie, but not South Asian faces."
+ },
+ "college-farewell-2020/selfie/02": {
+  "unit": "college-farewell-2020/selfie",
+  "pixabayId": 409403,
+  "user": "laura6",
+  "userURL": "https://pixabay.com/users/359962/",
+  "pageURL": "https://pixabay.com/photos/friends-girls-cell-phone-selfie-409403/",
+  "reason": "Two friends taking a selfie at the beach, main subject fits farewell selfie."
+ },
+ "college-farewell-2020/selfie/03": {
+  "unit": "college-farewell-2020/selfie",
+  "pixabayId": 4948466,
+  "user": "cialindale",
+  "userURL": "https://pixabay.com/users/8652373/",
+  "pageURL": "https://pixabay.com/photos/selfie-girl-smile-tourists-woman-4948466/",
+  "reason": "Two people taking a selfie, but not South Asian, fits farewell selfie with friends."
+ },
+ "college-farewell-2020/stage/01": {
+  "unit": "college-farewell-2020/stage",
+  "pixabayId": 1405712,
+  "user": "klimkin",
+  "userURL": "https://pixabay.com/users/1298145/",
+  "pageURL": "https://pixabay.com/photos/man-speech-speaker-male-boy-1405712/",
+  "reason": "Man speaking on stage at microphone, fits farewell speech scene"
+ },
+ "college-farewell-2020/stage/02": {
+  "unit": "college-farewell-2020/stage",
+  "pixabayId": 4610564,
+  "user": "rocheartist",
+  "userURL": "https://pixabay.com/users/7638257/",
+  "pageURL": "https://pixabay.com/photos/speaker-public-speaking-message-4610564/",
+  "reason": "Man speaking on stage fits farewell speech, but not South Asian."
+ },
+ "college-fest-2019/crowd/01": {
+  "unit": "college-fest-2019/crowd",
+  "pixabayId": 2527495,
+  "user": "ktphotography",
+  "userURL": "https://pixabay.com/users/5847971/",
+  "pageURL": "https://pixabay.com/photos/concert-confetti-party-event-club-2527495/",
+  "reason": "Crowd at night with lights and confetti fits college fest scene well."
+ },
+ "college-fest-2019/crowd/02": {
+  "unit": "college-fest-2019/crowd",
+  "pixabayId": 4768501,
+  "user": "RahulPandit",
+  "userURL": "https://pixabay.com/users/10453326/",
+  "pageURL": "https://pixabay.com/photos/fireworks-people-festival-night-4768501/",
+  "reason": "Crowd at night with fireworks fits college fest scene well."
+ },
+ "college-fest-2019/dance/01": {
+  "unit": "college-fest-2019/dance",
+  "pixabayId": 1376250,
+  "user": "romanen",
+  "userURL": "https://pixabay.com/users/2521638/",
+  "pageURL": "https://pixabay.com/photos/ballerinas-dance-ballet-dancers-1376250/",
+  "reason": "Group dance on stage, clear performance, but black and white artistic photo."
+ },
+ "college-fest-2019/selfie/01": {
+  "unit": "college-fest-2019/selfie",
+  "pixabayId": 6992096,
+  "user": "IqbalStock",
+  "userURL": "https://pixabay.com/users/12845379/",
+  "pageURL": "https://pixabay.com/photos/muslim-women-friends-selfie-6992096/",
+  "reason": "Two friends taking a selfie outdoors, natural setting, casual pose."
+ },
+ "college-fest-2019/selfie/02": {
+  "unit": "college-fest-2019/selfie",
+  "pixabayId": 5850640,
+  "user": "Sammy-Sander",
+  "userURL": "https://pixabay.com/users/10634669/",
+  "pageURL": "https://pixabay.com/photos/woman-beauty-selfie-portrait-girl-5850640/",
+  "reason": "Selfie with clear face, but subject not South Asian.",
+  "visible": [
+   "selfie",
+   "portrait",
+   "people"
+  ]
+ },
+ "college-fest-2019/selfie/03": {
+  "unit": "college-fest-2019/selfie",
+  "pixabayId": 5508901,
+  "user": "Themixedpassport",
+  "userURL": "https://pixabay.com/users/14684316/",
+  "pageURL": "https://pixabay.com/photos/couple-love-together-young-couple-5508901/",
+  "reason": "Photo shows two people taking a selfie, but not South Asian.",
+  "visible": [
+   "selfie",
+   "people"
+  ]
+ },
+ "college-fest-2019/stage/01": {
+  "unit": "college-fest-2019/stage",
+  "pixabayId": 1850022,
+  "user": "Pexels",
+  "userURL": "https://pixabay.com/users/2286921/",
+  "pageURL": "https://pixabay.com/photos/audience-band-concert-celebration-1850022/",
+  "reason": "Crowd and stage with lights fit college fest performance well"
+ },
+ "college-fest-2019/stage/02": {
+  "unit": "college-fest-2019/stage",
+  "pixabayId": 5361245,
+  "user": "imaginacioncreativos",
+  "userURL": "https://pixabay.com/users/17199075/",
+  "pageURL": "https://pixabay.com/photos/music-band-child-wheelchair-5361245/",
+  "reason": "Main subject is a performance on stage with visible people and instruments."
+ },
+ "college-fest-2019/stage/03": {
+  "unit": "college-fest-2019/stage",
+  "pixabayId": 10338211,
+  "user": "bhaavchitrak0",
+  "userURL": "https://pixabay.com/users/56349041/",
+  "pageURL": "https://pixabay.com/photos/classical-dance-bharatanatyam-10338211/",
+  "reason": "Classical dance on stage with clear lighting and visible performer"
+ },
+ "college-fest-2019/stage/04": {
+  "unit": "college-fest-2019/stage",
+  "pixabayId": 1867754,
+  "user": "Pexels",
+  "userURL": "https://pixabay.com/users/2286921/",
+  "pageURL": "https://pixabay.com/photos/audience-band-celebration-concert-1867754/",
+  "reason": "Crowd and stage visible, typical concert photo, not phone-style but fits scene."
+ },
+ "diwali-2022/diya/01": {
+  "unit": "diwali-2022/diya",
+  "pixabayId": 2923658,
+  "user": "Tanuj_handa",
+  "userURL": "https://pixabay.com/users/5848532/",
+  "pageURL": "https://pixabay.com/photos/diya-light-flame-ignite-fire-2923658/",
+  "reason": "Clear diya flame, night setting, no people visible, natural photo quality."
+ },
+ "diwali-2022/diya/02": {
+  "unit": "diwali-2022/diya",
+  "pixabayId": 2865412,
+  "user": "ask2sam",
+  "userURL": "https://pixabay.com/users/6756383/",
+  "pageURL": "https://pixabay.com/photos/happy-diwali-diya-deepavali-2865412/",
+  "reason": "Clear diya flame with warm lights, typical Diwali night photo."
+ },
+ "diwali-2022/family/01": {
+  "unit": "diwali-2022/family",
+  "pixabayId": 7736705,
+  "user": "r-q",
+  "userURL": "https://pixabay.com/users/3635702/",
+  "pageURL": "https://pixabay.com/photos/fireworks-firecrackers-7736705/",
+  "reason": "Family with sparklers at night fits Diwali celebration well.",
+  "visible": [
+   "family",
+   "people",
+   "lights"
+  ]
+ },
+ "diwali-2022/rangoli/01": {
+  "unit": "diwali-2022/rangoli",
+  "pixabayId": 344942,
+  "user": "ParagKini",
+  "userURL": "https://pixabay.com/users/254986/",
+  "pageURL": "https://pixabay.com/photos/diwali-rangoli-tradition-indian-344942/",
+  "reason": "Clear rangoli with flowers and lamps, no people visible, natural lighting"
+ },
+ "diwali-2022/rangoli/02": {
+  "unit": "diwali-2022/rangoli",
+  "pixabayId": 231339,
+  "user": "prasadganapule69",
+  "userURL": "https://pixabay.com/users/111461/",
+  "pageURL": "https://pixabay.com/photos/rangoli-colorful-indian-festival-231339/",
+  "reason": "Clear rangoli, no people, good lighting, natural photo style"
+ },
+ "diwali-2022/sweets/01": {
+  "unit": "diwali-2022/sweets",
+  "pixabayId": 2290593,
+  "user": "veeroo18",
+  "userURL": "https://pixabay.com/users/549530/",
+  "pageURL": "https://pixabay.com/photos/indian-diwali-food-laddu-sweet-2290593/",
+  "reason": "Clear photo of traditional Diwali sweets on plates, no people visible."
+ },
+ "diwali-2023/diya/01": {
+  "unit": "diwali-2023/diya",
+  "pixabayId": 4640724,
+  "user": "abdullahsaghirahmad",
+  "userURL": "https://pixabay.com/users/13867134/",
+  "pageURL": "https://pixabay.com/photos/happy-diwali-india-diwali-light-4640724/",
+  "reason": "Single diya flame with bokeh lights, typical Diwali photo style"
+ },
+ "diwali-2023/diya/02": {
+  "unit": "diwali-2023/diya",
+  "pixabayId": 2890605,
+  "user": "bhuppigraphy",
+  "userURL": "https://pixabay.com/users/1585929/",
+  "pageURL": "https://pixabay.com/photos/diwali-diya-lamp-india-clay-2890605/",
+  "reason": "Clear diya with flame and bokeh lights, typical Diwali photo style."
+ },
+ "diwali-2023/family/01": {
+  "unit": "diwali-2023/family",
+  "pixabayId": 5134828,
+  "user": "DAVM2598",
+  "userURL": "https://pixabay.com/users/10060465/",
+  "pageURL": "https://pixabay.com/photos/play-children-summer-freedom-5134828/",
+  "reason": "Group of young people celebrating with powder, fitting Diwali festivity.",
+  "visible": [
+   "family",
+   "people"
+  ]
+ },
+ "diwali-2023/rangoli/01": {
+  "unit": "diwali-2023/rangoli",
+  "pixabayId": 2726175,
+  "user": "josephvm",
+  "userURL": "https://pixabay.com/users/289221/",
+  "pageURL": "https://pixabay.com/photos/pookkalam-floral-rangoli-onam-2726175/",
+  "reason": "Clear rangoli with flowers, no people, good phone photo quality"
+ },
+ "diwali-2023/rangoli/02": {
+  "unit": "diwali-2023/rangoli",
+  "pixabayId": 237701,
+  "user": "Vijayanarasimha",
+  "userURL": "https://pixabay.com/users/110318/",
+  "pageURL": "https://pixabay.com/photos/ganesha-god-rangoli-dharwad-india-237701/",
+  "reason": "Clear rangoli of Ganesha, no people, typical phone photo lighting"
+ },
+ "diwali-2023/sweets/01": {
+  "unit": "diwali-2023/sweets",
+  "pixabayId": 5977496,
+  "user": "veeroo18",
+  "userURL": "https://pixabay.com/users/549530/",
+  "pageURL": "https://pixabay.com/photos/laddu-food-dish-indian-dish-5977496/",
+  "reason": "Clear photo of traditional sweets on plates, no people visible."
+ },
+ "diwali-2024/diya/01": {
+  "unit": "diwali-2024/diya",
+  "pixabayId": 4545501,
+  "user": "balouriarajesh",
+  "userURL": "https://pixabay.com/users/6205857/",
+  "pageURL": "https://pixabay.com/photos/diwali-diya-deepawali-deepavali-4545501/",
+  "reason": "Close-up of a lit diya, fitting Diwali theme, no people visible."
+ },
+ "diwali-2024/diya/02": {
+  "unit": "diwali-2024/diya",
+  "pixabayId": 1782403,
+  "user": "dileepp89",
+  "userURL": "https://pixabay.com/users/961136/",
+  "pageURL": "https://pixabay.com/photos/diya-light-diwali-deepavali-1782403/",
+  "reason": "Close-up of lit diya flame fits Diwali diya lighting scene well."
+ },
+ "diwali-2024/family/01": {
+  "unit": "diwali-2024/family",
+  "pixabayId": 7702570,
+  "user": "F1Digitals",
+  "userURL": "https://pixabay.com/users/1568321/",
+  "pageURL": "https://pixabay.com/photos/woman-diwali-indian-festival-7702570/",
+  "reason": "Woman lighting lamp, traditional attire, festive home setting"
+ },
+ "diwali-2024/family/02": {
+  "unit": "diwali-2024/family",
+  "pixabayId": 10084332,
+  "user": "kumarsu6745_",
+  "userURL": "https://pixabay.com/users/4844249/",
+  "pageURL": "https://pixabay.com/photos/affection-brother-festival-function-10084332/",
+  "reason": "Close-up of rakhi tying, a Diwali family tradition, no full faces visible",
+  "visible": [
+   "people"
+  ]
+ },
+ "diwali-2024/rangoli/01": {
+  "unit": "diwali-2024/rangoli",
+  "pixabayId": 799993,
+  "user": "JanTemmel",
+  "userURL": "https://pixabay.com/users/353437/",
+  "pageURL": "https://pixabay.com/photos/rangoli-nature-art-country-style-799993/",
+  "reason": "Main subject is a colorful rangoli made with flower petals, fitting the shot.",
+  "visible": [
+   "rangoli",
+   "flowers"
+  ]
+ },
+ "diwali-2024/rangoli/02": {
+  "unit": "diwali-2024/rangoli",
+  "pixabayId": 958810,
+  "user": "Photocurry",
+  "userURL": "https://pixabay.com/users/1216031/",
+  "pageURL": "https://pixabay.com/photos/colors-floor-festival-indian-hindu-958810/",
+  "reason": "Clear rangoli, no people, natural lighting, good focus and colors",
+  "visible": [
+   "rangoli"
+  ]
+ },
+ "diwali-2024/sweets/01": {
+  "unit": "diwali-2024/sweets",
+  "pixabayId": 2832678,
+  "user": "saumendra",
+  "userURL": "https://pixabay.com/users/3202179/",
+  "pageURL": "https://pixabay.com/photos/diwali-sweets-indian-sweets-peda-2832678/",
+  "reason": "Clear photo of various sweets, no people, natural lighting"
+ },
+ "everyday/cubbon/01": {
+  "unit": "everyday/cubbon",
+  "pixabayId": 7531093,
+  "user": "KimJaesub",
+  "userURL": "https://pixabay.com/users/1399779/",
+  "pageURL": "https://pixabay.com/photos/old-man-walking-pathway-morning-7531093/",
+  "reason": "Morning park scene with trees and a person walking, natural lighting"
+ },
+ "everyday/cubbon/02": {
+  "unit": "everyday/cubbon",
+  "pixabayId": 6126432,
+  "user": "LUCA_Finardi",
+  "userURL": "https://pixabay.com/users/20706085/",
+  "pageURL": "https://pixabay.com/photos/fog-park-fence-trees-silhouettes-6126432/",
+  "reason": "Morning light and trees in park fit the shot; no people visible."
+ },
+ "everyday/cubbon/03": {
+  "unit": "everyday/cubbon",
+  "pixabayId": 4209944,
+  "user": "johnNaturePhotos",
+  "userURL": "https://pixabay.com/users/11966122/",
+  "pageURL": "https://pixabay.com/photos/sad-man-person-atmosphere-mood-4209944/",
+  "reason": "Trees and park path with people walking in morning fog, natural photo"
+ },
+ "everyday/cubbon/04": {
+  "unit": "everyday/cubbon",
+  "pixabayId": 4211946,
+  "user": "wal_172619",
+  "userURL": "https://pixabay.com/users/12138562/",
+  "pageURL": "https://pixabay.com/photos/jogging-fitness-jogger-movement-4211946/",
+  "reason": "Main subject is trees in park with morning light and jogging people."
+ },
+ "everyday/cubbon/05": {
+  "unit": "everyday/cubbon",
+  "pixabayId": 4800810,
+  "user": "unitea",
+  "userURL": "https://pixabay.com/users/14714150/",
+  "pageURL": "https://pixabay.com/photos/man-runner-running-fitness-canal-4800810/",
+  "reason": "Morning park scene with trees and a person jogging along water path."
+ },
+ "everyday/cubbon/06": {
+  "unit": "everyday/cubbon",
+  "pixabayId": 7347041,
+  "user": "Michael_Pointner",
+  "userURL": "https://pixabay.com/users/28601164/",
+  "pageURL": "https://pixabay.com/photos/deer-sunset-park-trees-shilouette-7347041/",
+  "reason": "Trees visible, morning light, no people, looks natural and well-exposed."
+ },
+ "everyday/dessert/01": {
+  "unit": "everyday/dessert",
+  "pixabayId": 1935187,
+  "user": "Michelle-Maria",
+  "userURL": "https://pixabay.com/users/165491/",
+  "pageURL": "https://pixabay.com/photos/dessert-case-chocolate-food-gourmet-1935187/",
+  "reason": "Main subject is pastries in a cafe display, well-lit and clear."
+ },
+ "everyday/dessert/02": {
+  "unit": "everyday/dessert",
+  "pixabayId": 282313,
+  "user": "jarmoluk",
+  "userURL": "https://pixabay.com/users/143740/",
+  "pageURL": "https://pixabay.com/photos/bananas-dessert-sweets-282313/",
+  "reason": "Close-up of dessert items fitting a café pastry scene, no people visible.",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "everyday/dessert/03": {
+  "unit": "everyday/dessert",
+  "pixabayId": 398966,
+  "user": "JESHOOTS-com",
+  "userURL": "https://pixabay.com/users/264599/",
+  "pageURL": "https://pixabay.com/photos/orange-cake-dessert-pastry-food-398966/",
+  "reason": "Main subject is a pastry dessert, well-lit and natural phone photo style.",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "everyday/dessert/04": {
+  "unit": "everyday/dessert",
+  "pixabayId": 1194524,
+  "user": "biancamentil",
+  "userURL": "https://pixabay.com/users/2023852/",
+  "pageURL": "https://pixabay.com/photos/sachertorte-cake-cakes-sweet-dish-1194524/",
+  "reason": "Close-up of chocolate cake with whipped cream, no visible cafe context",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "everyday/dessert/05": {
+  "unit": "everyday/dessert",
+  "pixabayId": 3975569,
+  "user": "Brida_staright",
+  "userURL": "https://pixabay.com/users/3115170/",
+  "pageURL": "https://pixabay.com/photos/strawberry-cake-cafe-cake-italy-3975569/",
+  "reason": "Main subject is a pastry, well-lit and focused, no people visible."
+ },
+ "everyday/dessert/06": {
+  "unit": "everyday/dessert",
+  "pixabayId": 6851675,
+  "user": "24457758",
+  "userURL": "https://pixabay.com/users/24457758/",
+  "pageURL": "https://pixabay.com/photos/sweets-macaroon-sweetness-tea-6851675/",
+  "reason": "Main subject is chocolate dessert in a cafe-like setting, no people visible."
+ },
+ "everyday/flat-sunset/01": {
+  "unit": "everyday/flat-sunset",
+  "pixabayId": 5544630,
+  "user": "Sammy-Sander",
+  "userURL": "https://pixabay.com/users/10634669/",
+  "pageURL": "https://pixabay.com/photos/street-city-urban-sunset-houses-5544630/",
+  "reason": "Photo shows city view from balcony at sunset, no people visible."
+ },
+ "everyday/flat-sunset/02": {
+  "unit": "everyday/flat-sunset",
+  "pixabayId": 7070605,
+  "user": "17831348",
+  "userURL": "https://pixabay.com/users/17831348/",
+  "pageURL": "https://pixabay.com/photos/buildings-balcony-sunset-outlook-7070605/",
+  "reason": "Clear sunset city view from balcony, no people visible, natural lighting"
+ },
+ "everyday/flat-sunset/03": {
+  "unit": "everyday/flat-sunset",
+  "pixabayId": 5569242,
+  "user": "zapCulture",
+  "userURL": "https://pixabay.com/users/17422764/",
+  "pageURL": "https://pixabay.com/photos/building-apartments-structure-5569242/",
+  "reason": "Photo shows city and balcony at sunset, no people visible."
+ },
+ "everyday/flat-sunset/04": {
+  "unit": "everyday/flat-sunset",
+  "pixabayId": 6017233,
+  "user": "LYUCHI",
+  "userURL": "https://pixabay.com/users/13956529/",
+  "pageURL": "https://pixabay.com/photos/building-balcony-city-haze-fog-6017233/",
+  "reason": "Main subject fits; good lighting and composition; no people visible."
+ },
+ "everyday/flat-sunset/05": {
+  "unit": "everyday/flat-sunset",
+  "pixabayId": 5488418,
+  "user": "Arshadwazir",
+  "userURL": "https://pixabay.com/users/16071262/",
+  "pageURL": "https://pixabay.com/photos/sunrise-urban-daw-clouds-sun-sky-5488418/",
+  "reason": "Main subject is sunset from balcony; no city or people clearly visible."
+ },
+ "everyday/flat-sunset/06": {
+  "unit": "everyday/flat-sunset",
+  "pixabayId": 5539,
+  "user": "Hans",
+  "userURL": "https://pixabay.com/users/2/",
+  "pageURL": "https://pixabay.com/photos/sunset-heaven-clouds-5539/",
+  "reason": "Clear sunset, city building with balconies, no people visible"
+ },
+ "everyday/flat-sunset/07": {
+  "unit": "everyday/flat-sunset",
+  "pixabayId": 7480116,
+  "user": "NguyenHoangThach",
+  "userURL": "https://pixabay.com/users/28935668/",
+  "pageURL": "https://pixabay.com/photos/building-dawn-sunrise-sky-morning-7480116/",
+  "reason": "Clear sunset city view from balcony, no people visible, natural lighting"
+ },
+ "everyday/flat-sunset/08": {
+  "unit": "everyday/flat-sunset",
+  "pixabayId": 1834990,
+  "user": "Pexels",
+  "userURL": "https://pixabay.com/users/2286921/",
+  "pageURL": "https://pixabay.com/photos/balcony-woman-standing-sunshine-1834990/",
+  "reason": "Main subject is city at sunset from balcony with person silhouette."
+ },
+ "everyday/food/01": {
+  "unit": "everyday/food",
+  "pixabayId": 8281116,
+  "user": "u_8miblmpc6h",
+  "userURL": "https://pixabay.com/users/36946482/",
+  "pageURL": "https://pixabay.com/photos/indian-restaurant-food-dish-8281116/",
+  "reason": "Main subject is food; no clear restaurant context or people visible."
+ },
+ "everyday/food/02": {
+  "unit": "everyday/food",
+  "pixabayId": 1481494,
+  "user": "GOLDINPIC",
+  "userURL": "https://pixabay.com/users/2820402/",
+  "pageURL": "https://pixabay.com/photos/india-indian-indian-food-chicken-1481494/",
+  "reason": "Main subject is food; no visible people or branding; good lighting and focus."
+ },
+ "everyday/food/03": {
+  "unit": "everyday/food",
+  "pixabayId": 8266144,
+  "user": "u_8miblmpc6h",
+  "userURL": "https://pixabay.com/users/36946482/",
+  "pageURL": "https://pixabay.com/photos/indian-restaurant-food-cafe-rice-8266144/",
+  "reason": "Close-up of plated food, no visible people or restaurant context"
+ },
+ "everyday/food/04": {
+  "unit": "everyday/food",
+  "pixabayId": 3856052,
+  "user": "ArtificialOG",
+  "userURL": "https://pixabay.com/users/1886751/",
+  "pageURL": "https://pixabay.com/photos/gulab-jamun-indian-food-3856052/",
+  "reason": "Clear food focus, hand holding dish, no visible people or branding"
+ },
+ "everyday/food/05": {
+  "unit": "everyday/food",
+  "pixabayId": 1768906,
+  "user": "nurabooo",
+  "userURL": "https://pixabay.com/users/3603217/",
+  "pageURL": "https://pixabay.com/photos/indian-vegetarian-food-hong-kong-1768906/",
+  "reason": "Clear photo of food on a restaurant-style metal tray, no people visible."
+ },
+ "everyday/food/06": {
+  "unit": "everyday/food",
+  "pixabayId": 7201670,
+  "user": "2SIF",
+  "userURL": "https://pixabay.com/users/26811215/",
+  "pageURL": "https://pixabay.com/photos/biryani-south-indian-masala-7201670/",
+  "reason": "Main subject is food; no clear restaurant context but fits shot description."
+ },
+ "everyday/food/07": {
+  "unit": "everyday/food",
+  "pixabayId": 1481498,
+  "user": "GOLDINPIC",
+  "userURL": "https://pixabay.com/users/2820402/",
+  "pageURL": "https://pixabay.com/photos/india-indian-indian-food-chicken-1481498/",
+  "reason": "Main subject is food on a plate, no people or branding visible."
+ },
+ "everyday/food/08": {
+  "unit": "everyday/food",
+  "pixabayId": 315691,
+  "user": "PublicDomainPictures",
+  "userURL": "https://pixabay.com/users/14/",
+  "pageURL": "https://pixabay.com/photos/buffet-indian-food-spices-lunch-315691/",
+  "reason": "Main subject is food; setting suggests restaurant but no people visible."
+ },
+ "everyday/food/09": {
+  "unit": "everyday/food",
+  "pixabayId": 1481499,
+  "user": "GOLDINPIC",
+  "userURL": "https://pixabay.com/users/2820402/",
+  "pageURL": "https://pixabay.com/photos/india-indian-indian-food-chicken-1481499/",
+  "reason": "Main subject is food on a plate, no people or branding visible."
+ },
+ "everyday/food/10": {
+  "unit": "everyday/food",
+  "pixabayId": 139165,
+  "user": "Thacreations",
+  "userURL": "https://pixabay.com/users/39403/",
+  "pageURL": "https://pixabay.com/photos/shrimp-curry-spices-taste-meal-139165/",
+  "reason": "Close-up of food on a plate, no people or branding visible"
+ },
+ "everyday/food/11": {
+  "unit": "everyday/food",
+  "pixabayId": 8991043,
+  "user": "u_yzh9bcc8mz",
+  "userURL": "https://pixabay.com/users/45577180/",
+  "pageURL": "https://pixabay.com/photos/bowl-dish-paneer-indian-recipe-8991043/",
+  "reason": "Main subject is a plate of food; no visible restaurant context or people"
+ },
+ "everyday/food/12": {
+  "unit": "everyday/food",
+  "pixabayId": 3856045,
+  "user": "ArtificialOG",
+  "userURL": "https://pixabay.com/users/1886751/",
+  "pageURL": "https://pixabay.com/photos/tandoori-chicken-tikka-indian-food-3856045/",
+  "reason": "Clear food focus, no visible people, natural lighting, typical phone photo style."
+ },
+ "everyday/food/13": {
+  "unit": "everyday/food",
+  "pixabayId": 139166,
+  "user": "Thacreations",
+  "userURL": "https://pixabay.com/users/39403/",
+  "pageURL": "https://pixabay.com/photos/shrimp-curry-spices-taste-meal-139166/",
+  "reason": "Main subject is a plate of food; no restaurant context visible"
+ },
+ "everyday/food/14": {
+  "unit": "everyday/food",
+  "pixabayId": 3856050,
+  "user": "ArtificialOG",
+  "userURL": "https://pixabay.com/users/1886751/",
+  "pageURL": "https://pixabay.com/photos/indian-food-indian-kitchen-meal-3856050/",
+  "reason": "Main subject is food in restaurant-style serving dishes, no people visible."
+ },
+ "everyday/food/15": {
+  "unit": "everyday/food",
+  "pixabayId": 1481497,
+  "user": "GOLDINPIC",
+  "userURL": "https://pixabay.com/users/2820402/",
+  "pageURL": "https://pixabay.com/photos/india-indian-indian-food-chicken-1481497/",
+  "reason": "Main subject is food on a plate, no visible restaurant context or people."
+ },
+ "everyday/office/01": {
+  "unit": "everyday/office",
+  "pixabayId": 1846277,
+  "user": "Pexels",
+  "userURL": "https://pixabay.com/users/2286921/",
+  "pageURL": "https://pixabay.com/photos/laptop-apple-computer-desk-macbook-1846277/",
+  "reason": "Clear laptop on desk in office, no people visible, natural photo quality."
+ },
+ "everyday/office/02": {
+  "unit": "everyday/office",
+  "pixabayId": 2846221,
+  "user": "6689062",
+  "userURL": "https://pixabay.com/users/6689062/",
+  "pageURL": "https://pixabay.com/photos/business-computer-mobile-smartphone-2846221/",
+  "reason": "Clear laptop and desk, no people visible, natural phone photo style."
+ },
+ "everyday/office/03": {
+  "unit": "everyday/office",
+  "pixabayId": 4840790,
+  "user": "bossytutu",
+  "userURL": "https://pixabay.com/users/15226678/",
+  "pageURL": "https://pixabay.com/photos/laptop-camera-desk-blogging-blog-4840790/",
+  "reason": "Main subject is a desk with a laptop; photo looks natural and phone-like."
+ },
+ "everyday/selfie/01": {
+  "unit": "everyday/selfie",
+  "pixabayId": 9456008,
+  "user": "Surprising_Media",
+  "userURL": "https://pixabay.com/users/11873433/",
+  "pageURL": "https://pixabay.com/photos/woman-phone-selfie-girl-portrait-9456008/",
+  "reason": "Clear selfie with South Asian woman, natural lighting, no visible branding"
+ },
+ "everyday/selfie/02": {
+  "unit": "everyday/selfie",
+  "pixabayId": 6857083,
+  "user": "TieuBaoTruong",
+  "userURL": "https://pixabay.com/users/9985330/",
+  "pageURL": "https://pixabay.com/photos/woman-model-portrait-smartphone-6857083/",
+  "reason": "Clear selfie of a young woman, natural pose and lighting"
+ },
+ "everyday/selfie/03": {
+  "unit": "everyday/selfie",
+  "pixabayId": 970042,
+  "user": "1475341",
+  "userURL": "https://pixabay.com/users/1475341/",
+  "pageURL": "https://pixabay.com/photos/selfie-woman-young-selfie-stick-970042/",
+  "reason": "Main subject is taking a selfie, natural setting, clear South Asian face"
+ },
+ "everyday/selfie/04": {
+  "unit": "everyday/selfie",
+  "pixabayId": 970044,
+  "user": "1475341",
+  "userURL": "https://pixabay.com/users/1475341/",
+  "pageURL": "https://pixabay.com/photos/selfie-woman-young-selfie-stick-970044/",
+  "reason": "Main subject is a person taking a selfie outdoors, natural pose and lighting."
+ },
+ "everyday/selfie/05": {
+  "unit": "everyday/selfie",
+  "pixabayId": 3653320,
+  "user": "F1Digitals",
+  "userURL": "https://pixabay.com/users/1568321/",
+  "pageURL": "https://pixabay.com/photos/girl-bean-bag-couch-sitting-people-3653320/",
+  "reason": "Main subject is taking a selfie, natural pose and setting"
+ },
+ "everyday/selfie/06": {
+  "unit": "everyday/selfie",
+  "pixabayId": 6930081,
+  "user": "mahbubhasan2550",
+  "userURL": "https://pixabay.com/users/25080953/",
+  "pageURL": "https://pixabay.com/photos/woman-model-portrait-pose-phone-6930081/",
+  "reason": "Main subject is taking a selfie; looks like a casual phone photo."
+ },
+ "everyday/selfie/07": {
+  "unit": "everyday/selfie",
+  "pixabayId": 6920625,
+  "user": "mahbubhasan2550",
+  "userURL": "https://pixabay.com/users/25080953/",
+  "pageURL": "https://pixabay.com/photos/girl-woman-female-ginger-red-6920625/",
+  "reason": "Main subject is taking a selfie; looks like a casual phone photo."
+ },
+ "everyday/selfie/08": {
+  "unit": "everyday/selfie",
+  "pixabayId": 6930087,
+  "user": "mahbubhasan2550",
+  "userURL": "https://pixabay.com/users/25080953/",
+  "pageURL": "https://pixabay.com/photos/woman-model-portrait-pose-phone-6930087/",
+  "reason": "Main subject is taking a selfie, but not South Asian."
+ },
+ "everyday/selfie/09": {
+  "unit": "everyday/selfie",
+  "pixabayId": 6930085,
+  "user": "mahbubhasan2550",
+  "userURL": "https://pixabay.com/users/25080953/",
+  "pageURL": "https://pixabay.com/photos/woman-model-portrait-pose-phone-6930085/",
+  "reason": "Main subject is taking a selfie, but person is not South Asian."
+ },
+ "everyday/selfie/10": {
+  "unit": "everyday/selfie",
+  "pixabayId": 3013487,
+  "user": "isacatelas",
+  "userURL": "https://pixabay.com/users/7357404/",
+  "pageURL": "https://pixabay.com/photos/selfie-model-woman-young-cellular-3013487/",
+  "reason": "Woman taking selfie, clear face, natural setting, good photo quality"
+ },
+ "everyday/team-lunch/01": {
+  "unit": "everyday/team-lunch",
+  "pixabayId": 3315963,
+  "user": "igorovsyannykov",
+  "userURL": "https://pixabay.com/users/6222956/",
+  "pageURL": "https://pixabay.com/photos/dumplings-chinese-food-appetizer-3315963/",
+  "reason": "Close-up of home-cooked food with a hand preparing it, natural lighting.",
+  "visible": [
+   "food",
+   "home",
+   "people"
+  ]
+ },
+ "everyday/team-lunch/02": {
+  "unit": "everyday/team-lunch",
+  "pixabayId": 6833014,
+  "user": "SwastikArora",
+  "userURL": "https://pixabay.com/users/16423446/",
+  "pageURL": "https://pixabay.com/photos/tea-chai-street-street-food-6833014/",
+  "reason": "Main subject chai pouring; street food context implied; no rain visible",
+  "visible": [
+   "chai",
+   "food",
+   "people"
+  ]
+ },
+ "everyday/team-lunch/03": {
+  "unit": "everyday/team-lunch",
+  "pixabayId": 6765031,
+  "user": "SwastikArora",
+  "userURL": "https://pixabay.com/users/16423446/",
+  "pageURL": "https://pixabay.com/photos/india-indian-food-indian-cuisine-6765031/",
+  "reason": "Main subject is food at a restaurant with a person serving it.",
+  "visible": [
+   "food",
+   "people"
+  ]
+ },
+ "fever-2023/medicine/01": {
+  "unit": "fever-2023/medicine",
+  "pixabayId": 257336,
+  "user": "jarmoluk",
+  "userURL": "https://pixabay.com/users/143740/",
+  "pageURL": "https://pixabay.com/photos/medications-tablets-medicine-cure-257336/",
+  "reason": "Clear close-up of medicine strips, natural phone photo style."
+ },
+ "fever-2023/medicine/02": {
+  "unit": "fever-2023/medicine",
+  "pixabayId": 6127501,
+  "user": "HeungSoon",
+  "userURL": "https://pixabay.com/users/4523762/",
+  "pageURL": "https://pixabay.com/photos/pills-supplement-medicine-treatment-6127501/",
+  "reason": "Clear close-up of medicine tablets spilling from bottle, realistic phone photo"
+ },
+ "fever-2023/thermometer/01": {
+  "unit": "fever-2023/thermometer",
+  "pixabayId": 1935504,
+  "user": "Myriams-Fotos",
+  "userURL": "https://pixabay.com/users/1627417/",
+  "pageURL": "https://pixabay.com/photos/clinical-thermometer-thermometer-1935504/",
+  "reason": "Clear digital thermometer as main subject, no people, good phone photo quality."
+ },
+ "goa-2021/beach/01": {
+  "unit": "goa-2021/beach",
+  "pixabayId": 2355883,
+  "user": "Sumit_T",
+  "userURL": "https://pixabay.com/users/5497154/",
+  "pageURL": "https://pixabay.com/photos/goa-india-beach-sunset-2355883/",
+  "reason": "Sunset beach scene with sea, sand, and people silhouettes fits Goa beach."
+ },
+ "goa-2021/beach/02": {
+  "unit": "goa-2021/beach",
+  "pixabayId": 2543393,
+  "user": "bhimsingh29",
+  "userURL": "https://pixabay.com/users/5971029/",
+  "pageURL": "https://pixabay.com/photos/glasses-beach-goa-2543393/",
+  "reason": "Sunglasses on sandy beach, no people, fits Goa beach context."
+ },
+ "goa-2021/beach/03": {
+  "unit": "goa-2021/beach",
+  "pixabayId": 2355885,
+  "user": "Sumit_T",
+  "userURL": "https://pixabay.com/users/5497154/",
+  "pageURL": "https://pixabay.com/photos/goa-india-beach-sunset-2355885/",
+  "reason": "Sunset beach scene with silhouettes fits a Goa beach day well."
+ },
+ "goa-2021/beach/04": {
+  "unit": "goa-2021/beach",
+  "pixabayId": 4987314,
+  "user": "elysianconsultancy04",
+  "userURL": "https://pixabay.com/users/15825297/",
+  "pageURL": "https://pixabay.com/photos/sunset-goa-beach-nature-water-4987314/",
+  "reason": "Sunset beach scene with sea and sand, no people visible"
+ },
+ "goa-2021/beach/05": {
+  "unit": "goa-2021/beach",
+  "pixabayId": 2614857,
+  "user": "the_darker_knight",
+  "userURL": "https://pixabay.com/users/4315932/",
+  "pageURL": "https://pixabay.com/photos/travel-travelphotography-goa-2614857/",
+  "reason": "Main subject is a person and dog on a beach at sunset, fitting the scene."
+ },
+ "goa-2021/beach/06": {
+  "unit": "goa-2021/beach",
+  "pixabayId": 4878501,
+  "user": "mirkosajkov",
+  "userURL": "https://pixabay.com/users/14973806/",
+  "pageURL": "https://pixabay.com/photos/goa-anjuna-india-travel-asia-4878501/",
+  "reason": "Main subject and setting clearly a beach in India with South Asian people visible"
+ },
+ "goa-2021/beach/07": {
+  "unit": "goa-2021/beach",
+  "pixabayId": 4878503,
+  "user": "mirkosajkov",
+  "userURL": "https://pixabay.com/users/14973806/",
+  "pageURL": "https://pixabay.com/photos/goa-anjuna-india-travel-asia-4878503/",
+  "reason": "Woman on sandy beach carrying basket, typical Goa beach scene."
+ },
+ "goa-2021/beach/08": {
+  "unit": "goa-2021/beach",
+  "pixabayId": 4092844,
+  "user": "travelphotographer",
+  "userURL": "https://pixabay.com/users/3989469/",
+  "pageURL": "https://pixabay.com/photos/india-goa-vacator-woman-sunset-4092844/",
+  "reason": "Main subject fits beach scene; natural lighting and shadows"
+ },
+ "goa-2021/beach/09": {
+  "unit": "goa-2021/beach",
+  "pixabayId": 1028432,
+  "user": "Peggy_Marco",
+  "userURL": "https://pixabay.com/users/1553824/",
+  "pageURL": "https://pixabay.com/photos/cow-beach-goa-india-cows-water-1028432/",
+  "reason": "Beach scene with sea, sand, cow, and people in water fits Goa beach day."
+ },
+ "goa-2021/beach/10": {
+  "unit": "goa-2021/beach",
+  "pixabayId": 827200,
+  "user": "justorace",
+  "userURL": "https://pixabay.com/users/1166684/",
+  "pageURL": "https://pixabay.com/photos/cow-beach-visitor-birds-india-goa-827200/",
+  "reason": "Beach scene with sea, sand, and animals; no people visible."
+ },
+ "goa-2021/cafe/01": {
+  "unit": "goa-2021/cafe",
+  "pixabayId": 7671950,
+  "user": "marlonvaldes",
+  "userURL": "https://pixabay.com/users/32265576/",
+  "pageURL": "https://pixabay.com/photos/biscuits-christmas-cookies-food-7671950/",
+  "reason": "Close-up of coffee and cookies fits cafe food and coffee scene well."
+ },
+ "goa-2021/cafe/02": {
+  "unit": "goa-2021/cafe",
+  "pixabayId": 5434034,
+  "user": "fahrullaharslan",
+  "userURL": "https://pixabay.com/users/11252363/",
+  "pageURL": "https://pixabay.com/photos/breakfast-food-jam-istanbul-5434034/",
+  "reason": "Food and coffee at a cafe by water fits the scene well."
+ },
+ "goa-2021/cafe/03": {
+  "unit": "goa-2021/cafe",
+  "pixabayId": 4929729,
+  "user": "minhthai0105",
+  "userURL": "https://pixabay.com/users/15470079/",
+  "pageURL": "https://pixabay.com/photos/coffee-coffeetime-breakfast-food-4929729/",
+  "reason": "Clear coffee and food, no people, natural phone photo style"
+ },
+ "goa-2021/cafe/04": {
+  "unit": "goa-2021/cafe",
+  "pixabayId": 3203625,
+  "user": "Rebeccaburg",
+  "userURL": "https://pixabay.com/users/2961165/",
+  "pageURL": "https://pixabay.com/photos/food-sweet-refreshment-breakfast-3203625/",
+  "reason": "Clear food and coffee, casual setting, no people visible"
+ },
+ "goa-2021/cafe/05": {
+  "unit": "goa-2021/cafe",
+  "pixabayId": 2100299,
+  "user": "cromaconceptovisual",
+  "userURL": "https://pixabay.com/users/4595909/",
+  "pageURL": "https://pixabay.com/photos/coffee-breakfast-food-cafe-hot-2100299/",
+  "reason": "Close-up of coffee being stirred, typical casual café photo."
+ },
+ "goa-2021/cafe/06": {
+  "unit": "goa-2021/cafe",
+  "pixabayId": 10099140,
+  "user": "kumarsu6745_",
+  "userURL": "https://pixabay.com/users/4844249/",
+  "pageURL": "https://pixabay.com/photos/indian-sweets-indian-sweet-10099140/",
+  "reason": "Clear photo of Diwali sweets on a plate, no people visible.",
+  "visible": [
+   "sweets",
+   "food"
+  ]
+ },
+ "goa-2021/friends/01": {
+  "unit": "goa-2021/friends",
+  "pixabayId": 1868130,
+  "user": "Pexels",
+  "userURL": "https://pixabay.com/users/2286921/",
+  "pageURL": "https://pixabay.com/photos/beach-women-shore-seashore-sand-1868130/",
+  "reason": "Three friends on beach, casual photo, faces not visible, natural lighting"
+ },
+ "goa-2021/friends/02": {
+  "unit": "goa-2021/friends",
+  "pixabayId": 8208513,
+  "user": "NamikazeMinato",
+  "userURL": "https://pixabay.com/users/38342073/",
+  "pageURL": "https://pixabay.com/photos/young-sea-friend-outdoors-beach-8208513/",
+  "reason": "Group of friends walking on beach fits scene; faces not clearly visible."
+ },
+ "goa-2021/friends/03": {
+  "unit": "goa-2021/friends",
+  "pixabayId": 3266211,
+  "user": "FotografieLink",
+  "userURL": "https://pixabay.com/users/6316043/",
+  "pageURL": "https://pixabay.com/photos/women-friends-beach-sea-summer-3266211/",
+  "reason": "Two people at beach, but only two friends visible, unclear ethnicity"
+ },
+ "goa-2021/friends/04": {
+  "unit": "goa-2021/friends",
+  "pixabayId": 2565956,
+  "user": "StockSnap",
+  "userURL": "https://pixabay.com/users/894430/",
+  "pageURL": "https://pixabay.com/photos/sea-ocean-blue-water-waves-nature-2565956/",
+  "reason": "Crowded beach scene with many people, no clear friend groups visible"
+ },
+ "goa-2021/friends/05": {
+  "unit": "goa-2021/friends",
+  "pixabayId": 1664925,
+  "user": "baluda",
+  "userURL": "https://pixabay.com/users/399381/",
+  "pageURL": "https://pixabay.com/photos/women-beach-water-woman-sea-india-1664925/",
+  "reason": "Clear beach scene with South Asian women walking, natural phone photo style.",
+  "visible": [
+   "beach",
+   "sea",
+   "sand",
+   "people"
+  ]
+ },
+ "goa-2021/market/01": {
+  "unit": "goa-2021/market",
+  "pixabayId": 2494520,
+  "user": "mailanmaik",
+  "userURL": "https://pixabay.com/users/4340251/",
+  "pageURL": "https://pixabay.com/photos/market-lamps-light-person-hoi-an-2494520/",
+  "reason": "Colorful lanterns and silhouette of person at night market scene"
+ },
+ "goa-2021/market/02": {
+  "unit": "goa-2021/market",
+  "pixabayId": 6564496,
+  "user": "NguyenDo",
+  "userURL": "https://pixabay.com/users/16137250/",
+  "pageURL": "https://pixabay.com/photos/hoi-an-vietnam-lanterns-store-shop-6564496/",
+  "reason": "Night market with many lights and people, natural phone photo style."
+ },
+ "goa-2021/market/03": {
+  "unit": "goa-2021/market",
+  "pixabayId": 4670035,
+  "user": "tathanhtuan",
+  "userURL": "https://pixabay.com/users/10219403/",
+  "pageURL": "https://pixabay.com/photos/lantern-street-hoi-an-night-4670035/",
+  "reason": "Night market scene with lights and people, realistic phone photo quality."
+ },
+ "goa-2021/sunset/01": {
+  "unit": "goa-2021/sunset",
+  "pixabayId": 1846235,
+  "user": "Pexels",
+  "userURL": "https://pixabay.com/users/2286921/",
+  "pageURL": "https://pixabay.com/photos/beach-horizon-reflection-1846235/",
+  "reason": "Main subject matches; natural lighting and silhouettes at sunset over sea."
+ },
+ "goa-2021/sunset/02": {
+  "unit": "goa-2021/sunset",
+  "pixabayId": 10117989,
+  "user": "dpaolaphoto",
+  "userURL": "https://pixabay.com/users/47437666/",
+  "pageURL": "https://pixabay.com/photos/ipanema-copacabana-leblon-arpoador-10117989/",
+  "reason": "Silhouettes on beach at sunset over sea, natural phone photo style."
+ },
+ "goa-2021/sunset/03": {
+  "unit": "goa-2021/sunset",
+  "pixabayId": 2203720,
+  "user": "PublicCo",
+  "userURL": "https://pixabay.com/users/5009832/",
+  "pageURL": "https://pixabay.com/photos/ocean-sunset-person-silhouette-2203720/",
+  "reason": "Main subject is sunset over sea with beach and silhouette person visible."
+ },
+ "goa-2021/sunset/04": {
+  "unit": "goa-2021/sunset",
+  "pixabayId": 7087722,
+  "user": "Duncan_Dao",
+  "userURL": "https://pixabay.com/users/26280627/",
+  "pageURL": "https://pixabay.com/photos/beach-couple-sunset-scenery-7087722/",
+  "reason": "Main subject fits; natural lighting and composition; silhouettes visible"
+ },
+ "goa-2021/sunset/05": {
+  "unit": "goa-2021/sunset",
+  "pixabayId": 593401,
+  "user": "Republica",
+  "userURL": "https://pixabay.com/users/24347/",
+  "pageURL": "https://pixabay.com/photos/beach-sunset-boardwalk-sand-593401/",
+  "reason": "Main subject is sunset over sea with beach and silhouettes on beach."
+ },
+ "goa-2021/sunset/06": {
+  "unit": "goa-2021/sunset",
+  "pixabayId": 1854081,
+  "user": "Pexels",
+  "userURL": "https://pixabay.com/users/2286921/",
+  "pageURL": "https://pixabay.com/photos/couple-silhouette-beach-sunset-1854081/",
+  "reason": "Main subject fits; silhouettes at sunset on beach by sea."
+ },
+ "gokarna-2023/beach/01": {
+  "unit": "gokarna-2023/beach",
+  "pixabayId": 6292382,
+  "user": "Kanenori",
+  "userURL": "https://pixabay.com/users/4749850/",
+  "pageURL": "https://pixabay.com/photos/beach-sea-footprints-sand-6292382/",
+  "reason": "Clear beach scene with sea and sand, no people visible"
+ },
+ "gokarna-2023/beach/02": {
+  "unit": "gokarna-2023/beach",
+  "pixabayId": 3369140,
+  "user": "stux",
+  "userURL": "https://pixabay.com/users/12364/",
+  "pageURL": "https://pixabay.com/photos/beach-sand-sea-sandy-beach-3369140/",
+  "reason": "Clear beach scene with sea, sand, no people visible, natural photo"
+ },
+ "gokarna-2023/beach/03": {
+  "unit": "gokarna-2023/beach",
+  "pixabayId": 1761410,
+  "user": "Walkerssk",
+  "userURL": "https://pixabay.com/users/1409366/",
+  "pageURL": "https://pixabay.com/photos/beach-paradise-island-palm-trees-1761410/",
+  "reason": "Clear beach scene but no people visible; looks like a typical beach photo."
+ },
+ "gokarna-2023/beach/04": {
+  "unit": "gokarna-2023/beach",
+  "pixabayId": 9179589,
+  "user": "breaklessbiker",
+  "userURL": "https://pixabay.com/users/27735510/",
+  "pageURL": "https://pixabay.com/photos/crab-beach-wildlife-sand-nature-9179589/",
+  "reason": "Main subject is a crab on sand, fitting a beach scene well."
+ },
+ "gokarna-2023/beach/05": {
+  "unit": "gokarna-2023/beach",
+  "pixabayId": 3098951,
+  "user": "7060673",
+  "userURL": "https://pixabay.com/users/7060673/",
+  "pageURL": "https://pixabay.com/photos/valentines-day-background-couple-3098951/",
+  "reason": "Couple on beach with sea and sand fits Gokarna beach scene well"
+ },
+ "gokarna-2023/beach/06": {
+  "unit": "gokarna-2023/beach",
+  "pixabayId": 1845311,
+  "user": "Pexels",
+  "userURL": "https://pixabay.com/users/2286921/",
+  "pageURL": "https://pixabay.com/photos/woman-beach-beach-chair-feet-1845311/",
+  "reason": "Main subject is beach with sand and people; no sea visible"
+ },
+ "gokarna-2023/beach/07": {
+  "unit": "gokarna-2023/beach",
+  "pixabayId": 1751455,
+  "user": "12019",
+  "userURL": "https://pixabay.com/users/12019/",
+  "pageURL": "https://pixabay.com/photos/beach-sea-sunset-sun-sunlight-1751455/",
+  "reason": "Beach scene with sea and sand, no people, looks like a natural photo."
+ },
+ "gokarna-2023/beach/08": {
+  "unit": "gokarna-2023/beach",
+  "pixabayId": 4591457,
+  "user": "Aussiepics",
+  "userURL": "https://pixabay.com/users/5161106/",
+  "pageURL": "https://pixabay.com/photos/beach-waves-sea-ocean-rocky-4591457/",
+  "reason": "Natural beach scene with sea and sand, no people visible"
+ },
+ "gokarna-2023/beach/09": {
+  "unit": "gokarna-2023/beach",
+  "pixabayId": 778246,
+  "user": "PatricioHurtado",
+  "userURL": "https://pixabay.com/users/907697/",
+  "pageURL": "https://pixabay.com/photos/beach-sea-people-playing-game-778246/",
+  "reason": "Main subject is a beach with children playing, fits the scene well."
+ },
+ "gokarna-2023/beach/10": {
+  "unit": "gokarna-2023/beach",
+  "pixabayId": 8588842,
+  "user": "roadcarrier",
+  "userURL": "https://pixabay.com/users/34153013/",
+  "pageURL": "https://pixabay.com/photos/iguana-lizard-reptile-beach-sand-8588842/",
+  "reason": "Main subject is a lizard on a sandy beach, no sea or people visible."
+ },
+ "gokarna-2023/friends/01": {
+  "unit": "gokarna-2023/friends",
+  "pixabayId": 4878504,
+  "user": "mirkosajkov",
+  "userURL": "https://pixabay.com/users/14973806/",
+  "pageURL": "https://pixabay.com/photos/goa-anjuna-india-travel-asia-4878504/",
+  "reason": "Main subject is a woman on a sandy beach with sea in background.",
+  "visible": [
+   "beach",
+   "sea",
+   "sand",
+   "people"
+  ]
+ },
+ "gokarna-2023/friends/02": {
+  "unit": "gokarna-2023/friends",
+  "pixabayId": 1841316,
+  "user": "Walkerssk",
+  "userURL": "https://pixabay.com/users/1409366/",
+  "pageURL": "https://pixabay.com/photos/port-de-soller-soles-mallorca-1841316/",
+  "reason": "Beach and sea at sunset with people; looks like a casual photo.",
+  "visible": [
+   "beach",
+   "sea",
+   "people"
+  ]
+ },
+ "gokarna-2023/friends/03": {
+  "unit": "gokarna-2023/friends",
+  "pixabayId": 420173,
+  "user": "Jade0626",
+  "userURL": "https://pixabay.com/users/206225/",
+  "pageURL": "https://pixabay.com/photos/beach-sand-girl-shore-sunbathing-420173/",
+  "reason": "Beach scene with people relaxing; no clear South Asian faces visible",
+  "visible": [
+   "beach",
+   "sand",
+   "people"
+  ]
+ },
+ "gokarna-2023/friends/04": {
+  "unit": "gokarna-2023/friends",
+  "pixabayId": 4900403,
+  "user": "Missingstripy",
+  "userURL": "https://pixabay.com/users/14529266/",
+  "pageURL": "https://pixabay.com/photos/bull-cow-beach-goa-india-cattle-4900403/",
+  "reason": "Cow on sandy beach with blurred people in background fits Goa beach scene.",
+  "visible": [
+   "beach",
+   "sand",
+   "people"
+  ]
+ },
+ "gokarna-2023/sunset/01": {
+  "unit": "gokarna-2023/sunset",
+  "pixabayId": 4538160,
+  "user": "ansgarscheffold",
+  "userURL": "https://pixabay.com/users/12599326/",
+  "pageURL": "https://pixabay.com/photos/etretat-beach-sunrise-normandy-4538160/",
+  "reason": "Photo shows sea, beach, cliffs, and sunset, fitting the scene well."
+ },
+ "gokarna-2023/sunset/02": {
+  "unit": "gokarna-2023/sunset",
+  "pixabayId": 5954980,
+  "user": "Rudy1412",
+  "userURL": "https://pixabay.com/users/16923700/",
+  "pageURL": "https://pixabay.com/photos/cliff-coast-beach-island-coastline-5954980/",
+  "reason": "Photo shows sunset over sea from cliffs, no people visible, natural look."
+ },
+ "gokarna-2023/sunset/03": {
+  "unit": "gokarna-2023/sunset",
+  "pixabayId": 2663528,
+  "user": "iansmaskell",
+  "userURL": "https://pixabay.com/users/6221293/",
+  "pageURL": "https://pixabay.com/photos/beach-sunset-cliff-2663528/",
+  "reason": "Photo shows sunset over sea from cliffs, no people visible, natural look."
+ },
+ "gokarna-2023/sunset/04": {
+  "unit": "gokarna-2023/sunset",
+  "pixabayId": 1462388,
+  "user": "diego_torres",
+  "userURL": "https://pixabay.com/users/1118992/",
+  "pageURL": "https://pixabay.com/photos/seven-sisters-ocean-cliffs-sea-1462388/",
+  "reason": "Natural sunset over sea with cliffs and beach, no people visible."
+ },
+ "holi-2025/colours/01": {
+  "unit": "holi-2025/colours",
+  "pixabayId": 2416686,
+  "user": "murtaza_ali",
+  "userURL": "https://pixabay.com/users/5604618/",
+  "pageURL": "https://pixabay.com/photos/holi-girl-indian-india-dance-fun-2416686/",
+  "reason": "Clear Holi colors, group of friends, natural phone photo style"
+ },
+ "holi-2025/colours/02": {
+  "unit": "holi-2025/colours",
+  "pixabayId": 7426792,
+  "user": "PavanPrasad_IND",
+  "userURL": "https://pixabay.com/users/22614562/",
+  "pageURL": "https://pixabay.com/photos/kids-festival-colour-contest-7426792/",
+  "reason": "Clear group of friends covered in Holi colors, natural phone photo style."
+ },
+ "holi-2025/colours/03": {
+  "unit": "holi-2025/colours",
+  "pixabayId": 7842780,
+  "user": "picturism",
+  "userURL": "https://pixabay.com/users/6708294/",
+  "pageURL": "https://pixabay.com/photos/girl-happy-smile-colorful-festival-7842780/",
+  "reason": "Clear Holi colors on friends in a group, natural phone photo style."
+ },
+ "holi-2025/colours/04": {
+  "unit": "holi-2025/colours",
+  "pixabayId": 7842785,
+  "user": "picturism",
+  "userURL": "https://pixabay.com/users/6708294/",
+  "pageURL": "https://pixabay.com/photos/girl-happy-smile-colorful-festival-7842785/",
+  "reason": "Main subject is a person covered in Holi colors, joyful expression."
+ },
+ "holi-2025/colours/05": {
+  "unit": "holi-2025/colours",
+  "pixabayId": 5900410,
+  "user": "yogendras31",
+  "userURL": "https://pixabay.com/users/12827898/",
+  "pageURL": "https://pixabay.com/photos/old-man-pagri-indian-turban-smile-5900410/",
+  "reason": "Group of people with Holi colors, smiling and interacting indoors."
+ },
+ "holi-2025/colours/06": {
+  "unit": "holi-2025/colours",
+  "pixabayId": 594333,
+  "user": "shekharchopra85",
+  "userURL": "https://pixabay.com/users/692031/",
+  "pageURL": "https://pixabay.com/photos/holi-india-children-color-culture-594333/",
+  "reason": "Group of children with Holi colors, smiling and posing naturally."
+ },
+ "holi-2025/colours/07": {
+  "unit": "holi-2025/colours",
+  "pixabayId": 438139,
+  "user": "GLady",
+  "userURL": "https://pixabay.com/users/768/",
+  "pageURL": "https://pixabay.com/photos/girl-painted-colorful-funny-438139/",
+  "reason": "Close-up of friends with Holi colors, faces visible, natural photo style."
+ },
+ "holi-2025/colours/08": {
+  "unit": "holi-2025/colours",
+  "pixabayId": 438152,
+  "user": "GLady",
+  "userURL": "https://pixabay.com/users/768/",
+  "pageURL": "https://pixabay.com/photos/girls-colorful-smile-funny-438152/",
+  "reason": "Three friends covered in colors, smiling, but not South Asian."
+ },
+ "jaipur-2022/amer-fort/01": {
+  "unit": "jaipur-2022/amer-fort",
+  "pixabayId": 6772812,
+  "user": "mkumar123",
+  "userURL": "https://pixabay.com/users/17145500/",
+  "pageURL": "https://pixabay.com/photos/fort-travel-tourism-amer-rajasthan-6772812/",
+  "reason": "Clear fort on hill, natural photo with some people visible"
+ },
+ "jaipur-2022/hawa-mahal/01": {
+  "unit": "jaipur-2022/hawa-mahal",
+  "pixabayId": 6156123,
+  "user": "dedishari",
+  "userURL": "https://pixabay.com/users/21029972/",
+  "pageURL": "https://pixabay.com/photos/hawa-mahal-palace-architecture-6156123/",
+  "reason": "Main subject is the pink façade of Hawa Mahal with many small windows."
+ },
+ "jaipur-2022/hawa-mahal/02": {
+  "unit": "jaipur-2022/hawa-mahal",
+  "pixabayId": 4697399,
+  "user": "hhach",
+  "userURL": "https://pixabay.com/users/146898/",
+  "pageURL": "https://pixabay.com/photos/hawa-mahal-palace-of-winds-building-4697399/",
+  "reason": "Main subject is Hawa Mahal; photo looks clear and natural."
+ },
+ "kabir-bday-2021/cake/01": {
+  "unit": "kabir-bday-2021/cake",
+  "pixabayId": 3544640,
+  "user": "guvo59",
+  "userURL": "https://pixabay.com/users/9285194/",
+  "pageURL": "https://pixabay.com/photos/cake-birthday-cake-yummy-3544640/",
+  "reason": "Heart-shaped chocolate cake with chocolate curls fits birthday cake scene.",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "kabir-bday-2021/cake/02": {
+  "unit": "kabir-bday-2021/cake",
+  "pixabayId": 2583211,
+  "user": "StockSnap",
+  "userURL": "https://pixabay.com/users/894430/",
+  "pageURL": "https://pixabay.com/photos/food-dessert-cake-chocolate-2583211/",
+  "reason": "Main subject is a chocolate cake with candles, well-focused and natural.",
+  "visible": [
+   "cake",
+   "chocolate",
+   "candles",
+   "dessert"
+  ]
+ },
+ "kavya-wedding-2024/pheras/01": {
+  "unit": "kavya-wedding-2024/pheras",
+  "pixabayId": 1846114,
+  "user": "Pexels",
+  "userURL": "https://pixabay.com/users/2286921/",
+  "pageURL": "https://pixabay.com/photos/wedding-aisle-flower-arrangement-1846114/",
+  "reason": "Clear mandap and flowers, no people visible, good phone photo style"
+ },
+ "lockdown-2020/family/01": {
+  "unit": "lockdown-2020/family",
+  "pixabayId": 6570410,
+  "user": "anoop1992",
+  "userURL": "https://pixabay.com/users/21360884/",
+  "pageURL": "https://pixabay.com/photos/indian-wedding-family-groom-asia-6570410/",
+  "reason": "Happy family indoors, natural expressions, typical home setting"
+ },
+ "lockdown-2020/family/02": {
+  "unit": "lockdown-2020/family",
+  "pixabayId": 3798312,
+  "user": "designisback",
+  "userURL": "https://pixabay.com/users/9593583/",
+  "pageURL": "https://pixabay.com/photos/family-indian-child-young-people-3798312/",
+  "reason": "Mother and child outdoors, natural look, fits family time concept."
+ },
+ "lockdown-2020/family/03": {
+  "unit": "lockdown-2020/family",
+  "pixabayId": 2610205,
+  "user": "smpratt90",
+  "userURL": "https://pixabay.com/users/6113802/",
+  "pageURL": "https://pixabay.com/photos/family-newborn-baby-child-infant-2610205/",
+  "reason": "Family with baby at home, but people do not look South Asian."
+ },
+ "lockdown-2020/family/04": {
+  "unit": "lockdown-2020/family",
+  "pixabayId": 6875069,
+  "user": "MurrrPhoto",
+  "userURL": "https://pixabay.com/users/7908956/",
+  "pageURL": "https://pixabay.com/photos/family-happiness-christmas-6875069/",
+  "reason": "Family decorating Christmas tree at home, faces visible, not South Asian."
+ },
+ "lockdown-2020/food/01": {
+  "unit": "lockdown-2020/food",
+  "pixabayId": 456351,
+  "user": "stevepb",
+  "userURL": "https://pixabay.com/users/282134/",
+  "pageURL": "https://pixabay.com/photos/breakfast-toast-food-fried-eggs-456351/",
+  "reason": "Home-cooked meal of eggs on toast, typical homemade food."
+ },
+ "lockdown-2020/food/02": {
+  "unit": "lockdown-2020/food",
+  "pixabayId": 2652561,
+  "user": "JamesHills",
+  "userURL": "https://pixabay.com/users/3245241/",
+  "pageURL": "https://pixabay.com/photos/ukrainian-dill-potatoes-potatoes-2652561/",
+  "reason": "Close-up of home-cooked potatoes, typical home setting, no people visible."
+ },
+ "lockdown-2020/food/03": {
+  "unit": "lockdown-2020/food",
+  "pixabayId": 4020028,
+  "user": "JillWellington",
+  "userURL": "https://pixabay.com/users/334088/",
+  "pageURL": "https://pixabay.com/photos/breakfast-fried-egg-table-4020028/",
+  "reason": "Simple home-cooked meal with egg and toast on a table indoors."
+ },
+ "lockdown-2020/food/04": {
+  "unit": "lockdown-2020/food",
+  "pixabayId": 2132874,
+  "user": "Daria-Yakovleva",
+  "userURL": "https://pixabay.com/users/3938704/",
+  "pageURL": "https://pixabay.com/photos/cooking-pies-vareniki-pelmeni-cook-2132874/",
+  "reason": "Shows homemade food preparation in a home setting, no people visible."
+ },
+ "lockdown-2020/food/05": {
+  "unit": "lockdown-2020/food",
+  "pixabayId": 5463050,
+  "user": "balouriarajesh",
+  "userURL": "https://pixabay.com/users/6205857/",
+  "pageURL": "https://pixabay.com/photos/flaky-poli-food-dish-fried-cooked-5463050/",
+  "reason": "Close-up of home-cooked food, no people or branding visible."
+ },
+ "lockdown-2020/food/06": {
+  "unit": "lockdown-2020/food",
+  "pixabayId": 1900529,
+  "user": "RitaE",
+  "userURL": "https://pixabay.com/users/19628/",
+  "pageURL": "https://pixabay.com/photos/lasagna-cheese-tomatoes-noodles-1900529/",
+  "reason": "Close-up of home-cooked baked dish with garnish, typical phone photo."
+ },
+ "lockdown-2020/food/07": {
+  "unit": "lockdown-2020/food",
+  "pixabayId": 2169305,
+  "user": "RitaE",
+  "userURL": "https://pixabay.com/users/19628/",
+  "pageURL": "https://pixabay.com/photos/asparagus-steak-veal-steak-veal-2169305/",
+  "reason": "Close-up of home-cooked meal with meat and vegetables, no people visible."
+ },
+ "lockdown-2020/food/08": {
+  "unit": "lockdown-2020/food",
+  "pixabayId": 527286,
+  "user": "congerdesign",
+  "userURL": "https://pixabay.com/users/509903/",
+  "pageURL": "https://pixabay.com/photos/pasta-noodles-cuisine-meal-527286/",
+  "reason": "Close-up of home-cooked pasta, typical phone photo style."
+ },
+ "lockdown-2020/plants/01": {
+  "unit": "lockdown-2020/plants",
+  "pixabayId": 7391504,
+  "user": "AnhNguyenPhotography",
+  "userURL": "https://pixabay.com/users/29174868/",
+  "pageURL": "https://pixabay.com/photos/tree-rock-lotus-lotus-plant-flower-7391504/",
+  "reason": "Succulent plants on balcony railing, natural lighting, no people visible."
+ },
+ "lockdown-2020/plants/02": {
+  "unit": "lockdown-2020/plants",
+  "pixabayId": 3426685,
+  "user": "congerdesign",
+  "userURL": "https://pixabay.com/users/509903/",
+  "pageURL": "https://pixabay.com/photos/cactus-cacti-plant-pot-balcony-3426685/",
+  "reason": "Main subject is potted plants; balcony not clearly visible but plausible."
+ },
+ "lockdown-2020/plants/03": {
+  "unit": "lockdown-2020/plants",
+  "pixabayId": 7165184,
+  "user": "neelam279",
+  "userURL": "https://pixabay.com/users/9820894/",
+  "pageURL": "https://pixabay.com/photos/flower-pots-planting-pots-7165184/",
+  "reason": "Main subject is potted plants; balcony not clearly visible but plausible"
+ },
+ "lockdown-2020/terrace/01": {
+  "unit": "lockdown-2020/terrace",
+  "pixabayId": 2362804,
+  "user": "colin21",
+  "userURL": "https://pixabay.com/users/5517648/",
+  "pageURL": "https://pixabay.com/photos/woman-sunset-dancing-city-rooftop-2362804/",
+  "reason": "Silhouette on terrace at sunset with cityscape and sky visible"
+ },
+ "lockdown-2020/terrace/02": {
+  "unit": "lockdown-2020/terrace",
+  "pixabayId": 2577945,
+  "user": "StockSnap",
+  "userURL": "https://pixabay.com/users/894430/",
+  "pageURL": "https://pixabay.com/photos/people-man-silhouette-shadow-alone-2577945/",
+  "reason": "Silhouette on terrace at sunset with visible sky and cityscape"
+ },
+ "lockdown-2020/terrace/03": {
+  "unit": "lockdown-2020/terrace",
+  "pixabayId": 4296611,
+  "user": "innokurnia",
+  "userURL": "https://pixabay.com/users/12209033/",
+  "pageURL": "https://pixabay.com/photos/sunset-city-architecture-cityscape-4296611/",
+  "reason": "Clear terrace view with sunset and sky, no people visible"
+ },
+ "lockdown-2020/terrace/04": {
+  "unit": "lockdown-2020/terrace",
+  "pixabayId": 2584184,
+  "user": "StockSnap",
+  "userURL": "https://pixabay.com/users/894430/",
+  "pageURL": "https://pixabay.com/photos/people-man-woman-couple-love-2584184/",
+  "reason": "Silhouettes on terrace at sunset with cityscape background"
+ },
+ "lockdown-2020/terrace/05": {
+  "unit": "lockdown-2020/terrace",
+  "pixabayId": 2569550,
+  "user": "StockSnap",
+  "userURL": "https://pixabay.com/users/894430/",
+  "pageURL": "https://pixabay.com/photos/urban-city-buildings-skyline-2569550/",
+  "reason": "Clear terrace and sunset sky, no people visible, good phone photo quality."
+ },
+ "manali-2022/cafe/01": {
+  "unit": "manali-2022/cafe",
+  "pixabayId": 7183474,
+  "user": "KailashKumarPhotography",
+  "userURL": "https://pixabay.com/users/27264478/",
+  "pageURL": "https://pixabay.com/photos/sweet-food-cuisine-sugary-dessert-7183474/",
+  "reason": "Clear photo of traditional Diwali sweets on a plate, well-lit and focused.",
+  "visible": [
+   "sweets",
+   "food"
+  ]
+ },
+ "manali-2022/cafe/02": {
+  "unit": "manali-2022/cafe",
+  "pixabayId": 5885584,
+  "user": "Jaye28",
+  "userURL": "https://pixabay.com/users/19754532/",
+  "pageURL": "https://pixabay.com/photos/food-dish-indian-dessert-dessert-5885584/",
+  "reason": "Main subject is Diwali sweets, natural lighting, no people visible",
+  "visible": [
+   "sweets",
+   "food"
+  ]
+ },
+ "manali-2022/cafe/03": {
+  "unit": "manali-2022/cafe",
+  "pixabayId": 7405204,
+  "user": "RavendraSingh",
+  "userURL": "https://pixabay.com/users/3351372/",
+  "pageURL": "https://pixabay.com/photos/almonds-aroma-cream-fatty-7405204/",
+  "reason": "Clear photo of Diwali sweets, no people, good lighting and focus.",
+  "visible": [
+   "sweets",
+   "food"
+  ]
+ },
+ "manali-2022/friends/01": {
+  "unit": "manali-2022/friends",
+  "pixabayId": 8509637,
+  "user": "Surprising_Media",
+  "userURL": "https://pixabay.com/users/11873433/",
+  "pageURL": "https://pixabay.com/photos/women-beauty-outdoors-casual-8509637/",
+  "reason": "Two friends in winter jackets, clear faces, natural photo style."
+ },
+ "manali-2022/friends/02": {
+  "unit": "manali-2022/friends",
+  "pixabayId": 4707539,
+  "user": "ottawagraphics",
+  "userURL": "https://pixabay.com/users/3815775/",
+  "pageURL": "https://pixabay.com/photos/women-snow-friends-happy-playing-4707539/",
+  "reason": "Two friends in winter jackets playing in snow, clear faces, natural photo"
+ },
+ "manali-2022/mountains/01": {
+  "unit": "manali-2022/mountains",
+  "pixabayId": 9643430,
+  "user": "arjayneyra",
+  "userURL": "https://pixabay.com/users/50159643/",
+  "pageURL": "https://pixabay.com/photos/mountains-nature-landscape-mountain-9643430/",
+  "reason": "Clear mountain and sky, no people, natural lighting, good phone photo quality"
+ },
+ "manali-2022/mountains/02": {
+  "unit": "manali-2022/mountains",
+  "pixabayId": 2064522,
+  "user": "12019",
+  "userURL": "https://pixabay.com/users/12019/",
+  "pageURL": "https://pixabay.com/photos/ama-dablam-snow-mountain-peak-2064522/",
+  "reason": "Clear mountain and sky, no people or text, realistic photo quality."
+ },
+ "manali-2022/mountains/03": {
+  "unit": "manali-2022/mountains",
+  "pixabayId": 7858482,
+  "user": "wholesome_manik",
+  "userURL": "https://pixabay.com/users/28435390/",
+  "pageURL": "https://pixabay.com/photos/mountain-fishtail-himalaya-nepal-7858482/",
+  "reason": "Clear mountain and sky, no people, natural lighting, good phone photo quality"
+ },
+ "manali-2022/mountains/04": {
+  "unit": "manali-2022/mountains",
+  "pixabayId": 6043079,
+  "user": "pehrlich",
+  "userURL": "https://pixabay.com/users/2330591/",
+  "pageURL": "https://pixabay.com/photos/mountains-summit-landscape-trees-6043079/",
+  "reason": "Clear mountain and trees, no people, natural lighting, good phone photo quality."
+ },
+ "manali-2022/mountains/05": {
+  "unit": "manali-2022/mountains",
+  "pixabayId": 7775867,
+  "user": "balajisrinivasan",
+  "userURL": "https://pixabay.com/users/14527430/",
+  "pageURL": "https://pixabay.com/photos/mountain-himalaya-snow-7775867/",
+  "reason": "Clear mountain landscape, natural lighting, no people visible, realistic photo quality."
+ },
+ "manali-2022/snow/01": {
+  "unit": "manali-2022/snow",
+  "pixabayId": 4766495,
+  "user": "Ri_Ya",
+  "userURL": "https://pixabay.com/users/12911237/",
+  "pageURL": "https://pixabay.com/photos/skiing-mountain-winter-snow-4766495/",
+  "reason": "Two people in snow with mountains, faces not clearly South Asian"
+ },
+ "manali-2022/snow/02": {
+  "unit": "manali-2022/snow",
+  "pixabayId": 2124113,
+  "user": "Kanenori",
+  "userURL": "https://pixabay.com/users/4749850/",
+  "pageURL": "https://pixabay.com/photos/mountain-climbing-5-dragon-peak-2124113/",
+  "reason": "Group climbing snowy mountain, faces not clearly visible, natural photo quality"
+ },
+ "manali-2022/snow/03": {
+  "unit": "manali-2022/snow",
+  "pixabayId": 6657399,
+  "user": "Mariakray",
+  "userURL": "https://pixabay.com/users/23567841/",
+  "pageURL": "https://pixabay.com/photos/chairlift-snow-mountain-fog-winter-6657399/",
+  "reason": "Skiers on chairlift in snowy mountain, faces visible but unclear ethnicity.",
+  "visible": [
+   "snow",
+   "mountain",
+   "people"
+  ]
+ },
+ "manali-2022/snow/04": {
+  "unit": "manali-2022/snow",
+  "pixabayId": 4766510,
+  "user": "Ri_Ya",
+  "userURL": "https://pixabay.com/users/12911237/",
+  "pageURL": "https://pixabay.com/photos/alps-snow-girls-skiers-friends-4766510/",
+  "reason": "Clear snow, mountain, group of friends; faces visible but not South Asian."
+ },
+ "manali-2022/snow/05": {
+  "unit": "manali-2022/snow",
+  "pixabayId": 15958,
+  "user": "PublicDomainPictures",
+  "userURL": "https://pixabay.com/users/14/",
+  "pageURL": "https://pixabay.com/photos/active-downhill-fun-lifestyle-15958/",
+  "reason": "Skiers on snowy mountain; no clear group of friends visible",
+  "visible": [
+   "snow",
+   "mountain",
+   "people"
+  ]
+ },
+ "move-blr-2021/flat/01": {
+  "unit": "move-blr-2021/flat",
+  "pixabayId": 2481718,
+  "user": "congerdesign",
+  "userURL": "https://pixabay.com/users/509903/",
+  "pageURL": "https://pixabay.com/photos/move-key-new-apartment-catchment-2481718/",
+  "reason": "Close-up of moving box with key, fits moving boxes in new flat scene."
+ },
+ "move-blr-2021/flat/02": {
+  "unit": "move-blr-2021/flat",
+  "pixabayId": 3992896,
+  "user": "sweetlouise",
+  "userURL": "https://pixabay.com/users/3967705/",
+  "pageURL": "https://pixabay.com/photos/cans-containers-cardboard-boxes-3992896/",
+  "reason": "Boxes stacked indoors, fitting moving boxes in a new flat scene.",
+  "visible": [
+   "boxes",
+   "room"
+  ]
+ },
+ "move-blr-2021/flat/03": {
+  "unit": "move-blr-2021/flat",
+  "pixabayId": 2718523,
+  "user": "chowbins",
+  "userURL": "https://pixabay.com/users/5082622/",
+  "pageURL": "https://pixabay.com/photos/boxes-card-flaps-box-packaging-2718523/",
+  "reason": "Empty boxes visible, fitting moving boxes context, no people or room visible.",
+  "visible": [
+   "boxes"
+  ]
+ },
+ "move-blr-2021/flat/05": {
+  "unit": "move-blr-2021/flat",
+  "pixabayId": 8252172,
+  "user": "AshirvadPackers",
+  "userURL": "https://pixabay.com/users/39436147/",
+  "pageURL": "https://pixabay.com/photos/moving-apartment-packing-8252172/",
+  "reason": "Couple carrying boxes in a room with moving boxes visible"
+ },
+ "move-blr-2021/flat/06": {
+  "unit": "move-blr-2021/flat",
+  "pixabayId": 2732363,
+  "user": "ArtisticOperations",
+  "userURL": "https://pixabay.com/users/4161274/",
+  "pageURL": "https://pixabay.com/photos/houston-texas-washing-machine-moving-2732363/",
+  "reason": "Person carrying boxes on balcony fits moving boxes in new flat scene."
+ },
+ "move-hsr-2023/flat/01": {
+  "unit": "move-hsr-2023/flat",
+  "pixabayId": 1931740,
+  "user": "congerdesign",
+  "userURL": "https://pixabay.com/users/509903/",
+  "pageURL": "https://pixabay.com/photos/wrapping-paper-fragile-wrap-up-move-1931740/",
+  "reason": "Box with packing paper fits moving flat; no room or people visible"
+ },
+ "neha-bday-2023/cake/01": {
+  "unit": "neha-bday-2023/cake",
+  "pixabayId": 847915,
+  "user": "onanacha",
+  "userURL": "https://pixabay.com/users/1211373/",
+  "pageURL": "https://pixabay.com/photos/sweets-cake-gift-dessert-chocolate-847915/",
+  "reason": "Main subject is a chocolate cake, well-lit and natural phone photo style.",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "neha-bday-2023/cake/02": {
+  "unit": "neha-bday-2023/cake",
+  "pixabayId": 6290100,
+  "user": "refuser0786",
+  "userURL": "https://pixabay.com/users/21097093/",
+  "pageURL": "https://pixabay.com/photos/cakes-chocolate-frosting-icing-6290100/",
+  "reason": "Chocolate cakes clearly visible; no candles or people present.",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "pondy-2024/beach/01": {
+  "unit": "pondy-2024/beach",
+  "pixabayId": 1985086,
+  "user": "12019",
+  "userURL": "https://pixabay.com/users/12019/",
+  "pageURL": "https://pixabay.com/photos/sunset-rocks-beach-dusk-twilight-1985086/",
+  "reason": "Rocky shore and sea visible; no people; natural lighting and colors"
+ },
+ "pondy-2024/beach/02": {
+  "unit": "pondy-2024/beach",
+  "pixabayId": 8016782,
+  "user": "wal_172619",
+  "userURL": "https://pixabay.com/users/12138562/",
+  "pageURL": "https://pixabay.com/photos/men-run-sprint-competition-sports-8016782/",
+  "reason": "Main subject is a beach with people running; no sea visible but fits scene."
+ },
+ "pondy-2024/beach/03": {
+  "unit": "pondy-2024/beach",
+  "pixabayId": 4967176,
+  "user": "MatthewZheng",
+  "userURL": "https://pixabay.com/users/14079471/",
+  "pageURL": "https://pixabay.com/photos/beach-marine-water-travel-relax-4967176/",
+  "reason": "Main subject is a rocky shore and beach, no people visible, natural photo"
+ },
+ "pondy-2024/beach/04": {
+  "unit": "pondy-2024/beach",
+  "pixabayId": 9280759,
+  "user": "JulianShen",
+  "userURL": "https://pixabay.com/users/38456014/",
+  "pageURL": "https://pixabay.com/photos/sunset-nature-sky-dusk-seascape-9280759/",
+  "reason": "Main subject is a rocky shore beach with sea and pier at sunset"
+ },
+ "pondy-2024/beach/05": {
+  "unit": "pondy-2024/beach",
+  "pixabayId": 7345735,
+  "user": "Peggychoucair",
+  "userURL": "https://pixabay.com/users/1130890/",
+  "pageURL": "https://pixabay.com/photos/to-stage-surf-breakwater-beach-7345735/",
+  "reason": "Main subject is a rocky shore with sea and beach, no people visible."
+ },
+ "pondy-2024/beach/06": {
+  "unit": "pondy-2024/beach",
+  "pixabayId": 1850059,
+  "user": "Pexels",
+  "userURL": "https://pixabay.com/users/2286921/",
+  "pageURL": "https://pixabay.com/photos/beach-sunset-rocks-shore-seashore-1850059/",
+  "reason": "Rocks on shore with sea and sky, no people, natural colors"
+ },
+ "pondy-2024/beach/07": {
+  "unit": "pondy-2024/beach",
+  "pixabayId": 355596,
+  "user": "Stevebidmead",
+  "userURL": "https://pixabay.com/users/249424/",
+  "pageURL": "https://pixabay.com/photos/deckchairs-beach-sea-coast-shore-355596/",
+  "reason": "Main subject is rocky shore and sea, no people visible, natural photo"
+ },
+ "pondy-2024/beach/08": {
+  "unit": "pondy-2024/beach",
+  "pixabayId": 6822823,
+  "user": "davidvives90",
+  "userURL": "https://pixabay.com/users/13400040/",
+  "pageURL": "https://pixabay.com/photos/beach-ocean-sea-spain-water-6822823/",
+  "reason": "Main subject is a rocky shore beach with people, fitting the description well."
+ },
+ "pondy-2024/street/01": {
+  "unit": "pondy-2024/street",
+  "pixabayId": 2095414,
+  "user": "p2beijing",
+  "userURL": "https://pixabay.com/users/1099859/",
+  "pageURL": "https://pixabay.com/photos/old-colonial-house-cuba-2095414/",
+  "reason": "Main subject is yellow colonial houses on a street, well-lit and clear."
+ },
+ "pondy-2024/street/02": {
+  "unit": "pondy-2024/street",
+  "pixabayId": 4430675,
+  "user": "fernandozhiminaicela",
+  "userURL": "https://pixabay.com/users/6246704/",
+  "pageURL": "https://pixabay.com/photos/cathedral-street-travel-4430675/",
+  "reason": "Yellow colonial buildings and street visible; no people present."
+ },
+ "pondy-2024/street/03": {
+  "unit": "pondy-2024/street",
+  "pixabayId": 2584620,
+  "user": "loilamtan",
+  "userURL": "https://pixabay.com/users/4659988/",
+  "pageURL": "https://pixabay.com/photos/old-man-poor-person-building-bike-2584620/",
+  "reason": "Yellow colonial houses and street scene with a person sitting visible"
+ },
+ "pondy-2024/street/04": {
+  "unit": "pondy-2024/street",
+  "pixabayId": 10119091,
+  "user": "Jupilu",
+  "userURL": "https://pixabay.com/users/9196359/",
+  "pageURL": "https://pixabay.com/photos/classic-bike-old-house-kiss-love-10119091/",
+  "reason": "Yellow colonial houses and street visible; couple in wedding attire present."
+ },
+ "pondy-2024/sunset/01": {
+  "unit": "pondy-2024/sunset",
+  "pixabayId": 4271798,
+  "user": "Peggychoucair",
+  "userURL": "https://pixabay.com/users/1130890/",
+  "pageURL": "https://pixabay.com/photos/sunset-dusk-evening-light-4271798/",
+  "reason": "Photo shows sunset over sea and beach by promenade, no people visible."
+ },
+ "pondy-2024/sunset/02": {
+  "unit": "pondy-2024/sunset",
+  "pixabayId": 4267121,
+  "user": "vrolanas",
+  "userURL": "https://pixabay.com/users/7124588/",
+  "pageURL": "https://pixabay.com/photos/sea-tenerife-water-nature-4267121/",
+  "reason": "Photo shows sunset over sea from cliffs, natural and phone-like quality.",
+  "visible": [
+   "sea",
+   "sunset",
+   "beach"
+  ]
+ },
+ "pondy-2024/sunset/03": {
+  "unit": "pondy-2024/sunset",
+  "pixabayId": 821578,
+  "user": "fancycrave1",
+  "userURL": "https://pixabay.com/users/1115284/",
+  "pageURL": "https://pixabay.com/photos/rocks-coast-sand-beach-sunset-821578/",
+  "reason": "Main subject is sunset over sea from cliffs, no people visible",
+  "visible": [
+   "sunset",
+   "sea",
+   "beach"
+  ]
+ },
+ "pondy-2024/sunset/04": {
+  "unit": "pondy-2024/sunset",
+  "pixabayId": 5560658,
+  "user": "Peggy_Marco",
+  "userURL": "https://pixabay.com/users/1553824/",
+  "pageURL": "https://pixabay.com/photos/sunset-volleyball-beach-silhouette-5560658/",
+  "reason": "Main subject matches; silhouettes at beach during sunset over sea.",
+  "visible": [
+   "beach",
+   "sunset",
+   "sea",
+   "people"
+  ]
+ },
+ "pune-monsoon-2019/friends/01": {
+  "unit": "pune-monsoon-2019/friends",
+  "pixabayId": 402142,
+  "user": "Antranias",
+  "userURL": "https://pixabay.com/users/50356/",
+  "pageURL": "https://pixabay.com/photos/walk-rain-rainy-people-few-402142/",
+  "reason": "Two people under umbrella in rain, walking closely, natural photo",
+  "visible": [
+   "friends",
+   "rain",
+   "umbrella",
+   "people"
+  ]
+ },
+ "pune-monsoon-2019/friends/02": {
+  "unit": "pune-monsoon-2019/friends",
+  "pixabayId": 4683198,
+  "user": "pasja1000",
+  "userURL": "https://pixabay.com/users/6355831/",
+  "pageURL": "https://pixabay.com/photos/umbrella-rain-wet-street-city-4683198/",
+  "reason": "Group of friends under umbrellas in rain, casual phone photo style.",
+  "visible": [
+   "friends",
+   "rain",
+   "umbrella",
+   "people"
+  ]
+ },
+ "pune-monsoon-2019/street/01": {
+  "unit": "pune-monsoon-2019/street",
+  "pixabayId": 5843476,
+  "user": "trilemedia",
+  "userURL": "https://pixabay.com/users/18833692/",
+  "pageURL": "https://pixabay.com/photos/person-road-street-buildings-rain-5843476/",
+  "reason": "Rainy street with one person walking, fits main subject well."
+ },
+ "pune-monsoon-2019/street/02": {
+  "unit": "pune-monsoon-2019/street",
+  "pixabayId": 6753797,
+  "user": "trongdat15",
+  "userURL": "https://pixabay.com/users/7654036/",
+  "pageURL": "https://pixabay.com/photos/scooter-delivery-man-payment-6753797/",
+  "reason": "Rainy street scene with people exchanging money, typical urban setting."
+ },
+ "pune-monsoon-2019/street/03": {
+  "unit": "pune-monsoon-2019/street",
+  "pixabayId": 5298578,
+  "user": "Anrita1705",
+  "userURL": "https://pixabay.com/users/11109462/",
+  "pageURL": "https://pixabay.com/photos/rainy-day-umbrella-walk-rain-5298578/",
+  "reason": "Rainy street scene with umbrella and blurred person holding yellow umbrella"
+ },
+ "pune-monsoon-2019/street/04": {
+  "unit": "pune-monsoon-2019/street",
+  "pixabayId": 4602505,
+  "user": "Horacio30",
+  "userURL": "https://pixabay.com/users/14168832/",
+  "pageURL": "https://pixabay.com/photos/couple-pedestrian-rain-raining-4602505/",
+  "reason": "Rainy street scene with people crossing; city context visible, natural photo"
+ },
+ "pune-visit-2022/rain/01": {
+  "unit": "pune-visit-2022/rain",
+  "pixabayId": 4768502,
+  "user": "RahulPandit",
+  "userURL": "https://pixabay.com/users/10453326/",
+  "pageURL": "https://pixabay.com/photos/street-rain-traffic-umbrella-4768502/",
+  "reason": "Night rain on street with umbrellas and people fits monsoon Pune scene."
+ },
+ "pune-visit-2022/rain/02": {
+  "unit": "pune-visit-2022/rain",
+  "pixabayId": 1867665,
+  "user": "Pexels",
+  "userURL": "https://pixabay.com/users/2286921/",
+  "pageURL": "https://pixabay.com/photos/adult-blur-bokeh-city-evening-1867665/",
+  "reason": "Rainy street scene with umbrella and people, typical phone photo style."
+ },
+ "pune-visit-2022/rain/03": {
+  "unit": "pune-visit-2022/rain",
+  "pixabayId": 4425160,
+  "user": "holdmypixels",
+  "userURL": "https://pixabay.com/users/13369295/",
+  "pageURL": "https://pixabay.com/photos/umbrella-rain-wet-weather-cold-4425160/",
+  "reason": "Clear rain on umbrella, street visible, silhouettes of people in rain",
+  "visible": [
+   "rain",
+   "street",
+   "umbrella",
+   "people"
+  ]
+ },
+ "pune-visit-2022/rain/04": {
+  "unit": "pune-visit-2022/rain",
+  "pixabayId": 4421893,
+  "user": "nikondian",
+  "userURL": "https://pixabay.com/users/5969191/",
+  "pageURL": "https://pixabay.com/photos/rain-umbrella-pavement-red-black-4421893/",
+  "reason": "Red umbrella on wet street with rain visible, no people present.",
+  "visible": [
+   "rain",
+   "street",
+   "umbrella"
+  ]
+ },
+ "pune-visit-2022/rain/05": {
+  "unit": "pune-visit-2022/rain",
+  "pixabayId": 4807339,
+  "user": "binmassam",
+  "userURL": "https://pixabay.com/users/15041405/",
+  "pageURL": "https://pixabay.com/photos/woman-umbrella-street-weather-4807339/",
+  "reason": "Main subject is a person with umbrella on street in rain, fits monsoon scene.",
+  "visible": [
+   "rain",
+   "street",
+   "umbrella",
+   "people"
+  ]
+ },
+ "pune-visit-2022/street/01": {
+  "unit": "pune-visit-2022/street",
+  "pixabayId": 6372164,
+  "user": "TRDStudios",
+  "userURL": "https://pixabay.com/users/13026538/",
+  "pageURL": "https://pixabay.com/photos/man-vendor-worker-street-market-6372164/",
+  "reason": "Man pulling cart on street fits busy Pune street scene well"
+ },
+ "pune-visit-2022/street/02": {
+  "unit": "pune-visit-2022/street",
+  "pixabayId": 2181892,
+  "user": "Pexels",
+  "userURL": "https://pixabay.com/users/2286921/",
+  "pageURL": "https://pixabay.com/photos/asia-street-bicycle-bike-busy-2181892/",
+  "reason": "Narrow street with people and typical urban elements, looks natural"
+ },
+ "pune-visit-2022/street/03": {
+  "unit": "pune-visit-2022/street",
+  "pixabayId": 2592859,
+  "user": "StockSnap",
+  "userURL": "https://pixabay.com/users/894430/",
+  "pageURL": "https://pixabay.com/photos/bokeh-lights-wet-gutter-2592859/",
+  "reason": "Rain and street visible; no people or umbrellas; urban night scene.",
+  "visible": [
+   "rain",
+   "street"
+  ]
+ },
+ "riya-bday-2019/cake/01": {
+  "unit": "riya-bday-2019/cake",
+  "pixabayId": 2338813,
+  "user": "JillWellington",
+  "userURL": "https://pixabay.com/users/334088/",
+  "pageURL": "https://pixabay.com/photos/birthday-cake-candles-bithday-cake-2338813/",
+  "reason": "Main subject is a birthday cake with candles, well-lit and natural."
+ },
+ "riya-bday-2019/cake/02": {
+  "unit": "riya-bday-2019/cake",
+  "pixabayId": 4020334,
+  "user": "NoName_13",
+  "userURL": "https://pixabay.com/users/2364555/",
+  "pageURL": "https://pixabay.com/photos/brownie-cakes-greeting-card-4020334/",
+  "reason": "Close-up of birthday cake with candle and flowers, no people visible."
+ },
+ "riya-bday-2019/friends/01": {
+  "unit": "riya-bday-2019/friends",
+  "pixabayId": 3016615,
+  "user": "Elkaaaaaaa",
+  "userURL": "https://pixabay.com/users/7348147/",
+  "pageURL": "https://pixabay.com/photos/birthday-company-candles-smiles-3016615/",
+  "reason": "Group of friends at party with cake and sparklers, fits birthday party scene."
+ },
+ "riya-bday-2019/friends/02": {
+  "unit": "riya-bday-2019/friends",
+  "pixabayId": 8080105,
+  "user": "Irfanshah33",
+  "userURL": "https://pixabay.com/users/37237906/",
+  "pageURL": "https://pixabay.com/photos/party-reunion-celebration-birthday-8080105/",
+  "reason": "Group of friends at a party, but no South Asian faces visible.",
+  "visible": [
+   "friends",
+   "group",
+   "people"
+  ]
+ },
+ "riya-bday-2020/cake/01": {
+  "unit": "riya-bday-2020/cake",
+  "pixabayId": 8233676,
+  "user": "PixelPerfectMom",
+  "userURL": "https://pixabay.com/users/39067011/",
+  "pageURL": "https://pixabay.com/photos/cake-berries-dessert-sweet-8233676/",
+  "reason": "Main subject is a homemade cake, well photographed, no people visible.",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "riya-bday-2020/cake/02": {
+  "unit": "riya-bday-2020/cake",
+  "pixabayId": 775426,
+  "user": "TesaPhotography",
+  "userURL": "https://pixabay.com/users/947707/",
+  "pageURL": "https://pixabay.com/photos/cake-maple-walnut-sweet-dessert-775426/",
+  "reason": "Clear homemade cake, no candles or people, good phone-style photo",
+  "visible": [
+   "cake",
+   "dessert"
+  ]
+ },
+ "riya-bday-2020/family/01": {
+  "unit": "riya-bday-2020/family",
+  "pixabayId": 8281558,
+  "user": "shubham_photogrophy_rbg",
+  "userURL": "https://pixabay.com/users/24949928/",
+  "pageURL": "https://pixabay.com/photos/smile-boy-happiness-baby-child-8281558/",
+  "reason": "Happy child with family indoors, natural candid moment"
+ },
+ "riya-bday-2020/family/02": {
+  "unit": "riya-bday-2020/family",
+  "pixabayId": 457234,
+  "user": "460273",
+  "userURL": "https://pixabay.com/users/460273/",
+  "pageURL": "https://pixabay.com/photos/brothers-boys-affection-kids-baby-457234/",
+  "reason": "Family at home, affectionate moment, but not South Asian ethnicity.",
+  "visible": [
+   "family",
+   "home",
+   "people"
+  ]
+ },
+ "riya-bday-2021/cake/01": {
+  "unit": "riya-bday-2021/cake",
+  "pixabayId": 1971552,
+  "user": "Daria-Yakovleva",
+  "userURL": "https://pixabay.com/users/3938704/",
+  "pageURL": "https://pixabay.com/photos/cake-piece-plate-dessert-pastry-1971552/",
+  "reason": "Chocolate dessert cake clearly shown, no candles or people visible.",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "riya-bday-2021/cake/02": {
+  "unit": "riya-bday-2021/cake",
+  "pixabayId": 3163117,
+  "user": "manfredrichter",
+  "userURL": "https://pixabay.com/users/4055600/",
+  "pageURL": "https://pixabay.com/photos/cake-cream-cake-cherry-pie-3163117/",
+  "reason": "Close-up of a chocolate cake with cream and cherries, no candles or people.",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "riya-bday-2021/friends/01": {
+  "unit": "riya-bday-2021/friends",
+  "pixabayId": 2295052,
+  "user": "StarFlames",
+  "userURL": "https://pixabay.com/users/5196428/",
+  "pageURL": "https://pixabay.com/photos/people-joy-smile-holiday-friends-2295052/",
+  "reason": "Group of friends toasting at a dinner, but not South Asian faces.",
+  "visible": [
+   "friends",
+   "group",
+   "people"
+  ]
+ },
+ "riya-bday-2022/cake/01": {
+  "unit": "riya-bday-2022/cake",
+  "pixabayId": 4516387,
+  "user": "manfredrichter",
+  "userURL": "https://pixabay.com/users/4055600/",
+  "pageURL": "https://pixabay.com/photos/cake-cream-cake-chocolate-cake-4516387/",
+  "reason": "Clear chocolate cake, no people, good phone photo style",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "riya-bday-2022/cake/02": {
+  "unit": "riya-bday-2022/cake",
+  "pixabayId": 1850011,
+  "user": "Pexels",
+  "userURL": "https://pixabay.com/users/2286921/",
+  "pageURL": "https://pixabay.com/photos/cake-chocolate-chocolate-cake-1850011/",
+  "reason": "Close-up of chocolate cake slice with strawberry, no candles or people visible.",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "riya-bday-2023/cake/01": {
+  "unit": "riya-bday-2023/cake",
+  "pixabayId": 3544619,
+  "user": "guvo59",
+  "userURL": "https://pixabay.com/users/9285194/",
+  "pageURL": "https://pixabay.com/photos/cakes-baked-to-bake-cute-calories-3544619/",
+  "reason": "Homemade cake with chocolate, no people, clear and natural photo",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "riya-bday-2023/cake/02": {
+  "unit": "riya-bday-2023/cake",
+  "pixabayId": 4695734,
+  "user": "MrGajowy3",
+  "userURL": "https://pixabay.com/users/7396567/",
+  "pageURL": "https://pixabay.com/photos/cake-delicious-chocolate-birthday-4695734/",
+  "reason": "Clear homemade cake, no people, good lighting, typical phone photo style",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "riya-bday-2024/cake/01": {
+  "unit": "riya-bday-2024/cake",
+  "pixabayId": 2853307,
+  "user": "Zozz_",
+  "userURL": "https://pixabay.com/users/2628741/",
+  "pageURL": "https://pixabay.com/photos/esterhazy-esterhazy-cake-cake-2853307/",
+  "reason": "Close-up of a decorated cake, no people or text visible.",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "riya-bday-2024/cake/02": {
+  "unit": "riya-bday-2024/cake",
+  "pixabayId": 6133059,
+  "user": "albertoadan",
+  "userURL": "https://pixabay.com/users/3864702/",
+  "pageURL": "https://pixabay.com/photos/cake-chocolate-bakery-sweet-6133059/",
+  "reason": "Clear chocolate cake slice, no people, good phone-style photo",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "rohan-wedding-2023/haldi/group-01": {
+  "unit": "rohan-wedding-2023/haldi#group",
+  "pixabayId": 7640653,
+  "user": "Jigneshvsv",
+  "userURL": "https://pixabay.com/users/31593816/",
+  "pageURL": "https://pixabay.com/photos/indian-wedding-haldi-pose-bride-7640653/",
+  "reason": "Main subject is a woman in yellow at a haldi ceremony, natural photo style."
+ },
+ "rohan-wedding-2023/haldi/group-02": {
+  "unit": "rohan-wedding-2023/haldi#group",
+  "pixabayId": 9325558,
+  "user": "fotographiya",
+  "userURL": "https://pixabay.com/users/40990751/",
+  "pageURL": "https://pixabay.com/photos/wedding-couple-marriage-culture-9325558/",
+  "reason": "Main subjects in yellow with haldi, smiling and close, fitting the scene."
+ },
+ "rohan-wedding-2023/haldi/ritual-01": {
+  "unit": "rohan-wedding-2023/haldi#ritual",
+  "pixabayId": 5050550,
+  "user": "Natalye2409",
+  "userURL": "https://pixabay.com/users/9583829/",
+  "pageURL": "https://pixabay.com/photos/haldi-ceremony-rituals-india-5050550/",
+  "reason": "Main subject is turmeric paste and marigolds at haldi ceremony, natural phone photo."
+ },
+ "rohan-wedding-2023/haldi/ritual-02": {
+  "unit": "rohan-wedding-2023/haldi#ritual",
+  "pixabayId": 5050547,
+  "user": "Natalye2409",
+  "userURL": "https://pixabay.com/users/9583829/",
+  "pageURL": "https://pixabay.com/photos/haldi-ceremony-rituals-india-5050547/",
+  "reason": "Hands with turmeric paste and marigold flowers at haldi ceremony"
+ },
+ "rohan-wedding-2023/haldi/ritual-03": {
+  "unit": "rohan-wedding-2023/haldi#ritual",
+  "pixabayId": 2932548,
+  "user": "SwadhinManov",
+  "userURL": "https://pixabay.com/users/6587893/",
+  "pageURL": "https://pixabay.com/photos/indian-rituals-during-marriage-2932548/",
+  "reason": "Clear haldi ritual with turmeric, marigolds, and South Asian participants",
+  "visible": [
+   "haldi",
+   "yellow",
+   "flowers",
+   "people"
+  ]
+ },
+ "rohan-wedding-2023/haldi/ritual-04": {
+  "unit": "rohan-wedding-2023/haldi#ritual",
+  "pixabayId": 6615901,
+  "user": "yogendras31",
+  "userURL": "https://pixabay.com/users/12827898/",
+  "pageURL": "https://pixabay.com/photos/outdoor-bihar-ganges-celebration-6615901/",
+  "reason": "Main subject in yellow at haldi ceremony with group, natural phone photo style.",
+  "visible": [
+   "group",
+   "haldi",
+   "yellow",
+   "people"
+  ]
+ },
+ "rohan-wedding-2023/haldi/ritual-05": {
+  "unit": "rohan-wedding-2023/haldi#ritual",
+  "pixabayId": 4004294,
+  "user": "ApertureWorks",
+  "userURL": "https://pixabay.com/users/11640334/",
+  "pageURL": "https://pixabay.com/photos/mehendi-hands-wedding-bangles-4004294/",
+  "reason": "Close-up of hands with mehndi and yellow attire fits haldi event well.",
+  "visible": [
+   "haldi",
+   "yellow",
+   "people"
+  ]
+ },
+ "rohan-wedding-2023/pheras/couple-01": {
+  "unit": "rohan-wedding-2023/pheras#couple",
+  "pixabayId": 6595090,
+  "user": "vatsalrbhatt",
+  "userURL": "https://pixabay.com/users/20189575/",
+  "pageURL": "https://pixabay.com/photos/wedding-couple-hands-wedding-rings-6595090/",
+  "reason": "Close-up of couple with mehndi and wedding attire, fitting wedding scene."
+ },
+ "rohan-wedding-2023/pheras/couple-02": {
+  "unit": "rohan-wedding-2023/pheras#couple",
+  "pixabayId": 6570391,
+  "user": "anoop1992",
+  "userURL": "https://pixabay.com/users/21360884/",
+  "pageURL": "https://pixabay.com/photos/couple-wedding-indian-wedding-india-6570391/",
+  "reason": "Couple with garlands at wedding, clear hands and attire visible"
+ },
+ "rohan-wedding-2023/pheras/couple-03": {
+  "unit": "rohan-wedding-2023/pheras#couple",
+  "pixabayId": 6888615,
+  "user": "drakcode",
+  "userURL": "https://pixabay.com/users/14159460/",
+  "pageURL": "https://pixabay.com/photos/bride-groom-wedding-day-6888615/",
+  "reason": "Clear couple with garlands, traditional attire, well-lit phone photo style."
+ },
+ "rohan-wedding-2023/pheras/group-01": {
+  "unit": "rohan-wedding-2023/pheras#group",
+  "pixabayId": 3081931,
+  "user": "huynhthientu",
+  "userURL": "https://pixabay.com/users/6494547/",
+  "pageURL": "https://pixabay.com/photos/wedding-wedding-photography-3081931/",
+  "reason": "Couple holding hands fits group photo with couple; no South Asian appearance."
+ },
+ "rohan-wedding-2023/pheras/group-02": {
+  "unit": "rohan-wedding-2023/pheras#group",
+  "pixabayId": 7743478,
+  "user": "snapitostudio",
+  "userURL": "https://pixabay.com/users/32186395/",
+  "pageURL": "https://pixabay.com/photos/couple-marriage-wedding-love-heart-7743478/",
+  "reason": "Couple holding hands on beach fits group photo with couple scene.",
+  "visible": [
+   "people"
+  ]
+ },
+ "rohan-wedding-2023/pheras/group-03": {
+  "unit": "rohan-wedding-2023/pheras#group",
+  "pixabayId": 4615557,
+  "user": "OlcayErtem",
+  "userURL": "https://pixabay.com/users/2028938/",
+  "pageURL": "https://pixabay.com/photos/happy-valentines-day-couple-wedding-4615557/",
+  "reason": "Couple main subject, intimate pose, no group or family visible",
+  "visible": [
+   "couple",
+   "people"
+  ]
+ },
+ "rohan-wedding-2023/sangeet/dance-01": {
+  "unit": "rohan-wedding-2023/sangeet#dance",
+  "pixabayId": 92449,
+  "user": "12019",
+  "userURL": "https://pixabay.com/users/12019/",
+  "pageURL": "https://pixabay.com/photos/bodoland-india-women-girls-dancing-92449/",
+  "reason": "Group dance in yellow saris, faces visible, plausible South Asian, no haldi visible",
+  "visible": [
+   "dance",
+   "yellow",
+   "group",
+   "people"
+  ]
+ },
+ "rohan-wedding-2023/sangeet/dance-02": {
+  "unit": "rohan-wedding-2023/sangeet#dance",
+  "pixabayId": 5321562,
+  "user": "clarencealford",
+  "userURL": "https://pixabay.com/users/5516293/",
+  "pageURL": "https://pixabay.com/photos/dance-dancers-performance-art-5321562/",
+  "reason": "Group dance visible but no clear stage or performance context",
+  "visible": [
+   "dance",
+   "group",
+   "people"
+  ]
+ },
+ "rohan-wedding-2023/sangeet/dance-03": {
+  "unit": "rohan-wedding-2023/sangeet#dance",
+  "pixabayId": 4906807,
+  "user": "Chuotanhls",
+  "userURL": "https://pixabay.com/users/12868140/",
+  "pageURL": "https://pixabay.com/photos/black-group-crowd-dancing-crew-4906807/",
+  "reason": "Group of people posed in dance formation, no clear stage visible",
+  "visible": [
+   "dance",
+   "group",
+   "people"
+  ]
+ },
+ "rohan-wedding-2023/sangeet/stage-01": {
+  "unit": "rohan-wedding-2023/sangeet#stage",
+  "pixabayId": 1056764,
+  "user": "Activedia",
+  "userURL": "https://pixabay.com/users/665768/",
+  "pageURL": "https://pixabay.com/photos/crowd-concert-music-festival-party-1056764/",
+  "reason": "Crowd and stage visible, performance implied, faces not clear",
+  "visible": [
+   "stage",
+   "crowd",
+   "people"
+  ]
+ },
+ "rohan-wedding-2023/sangeet/stage-02": {
+  "unit": "rohan-wedding-2023/sangeet#stage",
+  "pixabayId": 3084876,
+  "user": "mikewallimages",
+  "userURL": "https://pixabay.com/users/7712218/",
+  "pageURL": "https://pixabay.com/photos/concert-crowd-silhouette-3084876/",
+  "reason": "Silhouettes of crowd and performers on stage with lighting visible",
+  "visible": [
+   "stage",
+   "performance",
+   "lights",
+   "crowd",
+   "people"
+  ]
+ },
+ "rohan-wedding-2023/sangeet/stage-03": {
+  "unit": "rohan-wedding-2023/sangeet#stage",
+  "pixabayId": 5644247,
+  "user": "JanBrzezinski",
+  "userURL": "https://pixabay.com/users/4271387/",
+  "pageURL": "https://pixabay.com/photos/performers-dancing-silhouette-dance-5644247/",
+  "reason": "Silhouettes on stage with performance lights, fits college fest scene.",
+  "visible": [
+   "stage",
+   "performance",
+   "lights",
+   "people"
+  ]
+ },
+ "rohan-wedding-2023/sangeet/stage-04": {
+  "unit": "rohan-wedding-2023/sangeet#stage",
+  "pixabayId": 1868137,
+  "user": "Pexels",
+  "userURL": "https://pixabay.com/users/2286921/",
+  "pageURL": "https://pixabay.com/photos/audience-backlit-band-battle-1868137/",
+  "reason": "Crowd and stage visible, but faces not clear; fits performance scene.",
+  "visible": [
+   "stage",
+   "performance",
+   "lights",
+   "crowd",
+   "people"
+  ]
+ },
+ "sana-bday-2024/cake/01": {
+  "unit": "sana-bday-2024/cake",
+  "pixabayId": 827399,
+  "user": "jsbaw7160",
+  "userURL": "https://pixabay.com/users/828420/",
+  "pageURL": "https://pixabay.com/photos/cake-chocolate-coffee-827399/",
+  "reason": "Clear chocolate cake slice, no candles or people visible",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "sana-bday-2024/cake/02": {
+  "unit": "sana-bday-2024/cake",
+  "pixabayId": 3347905,
+  "user": "leppäkerttu",
+  "userURL": "https://pixabay.com/users/6331387/",
+  "pageURL": "https://pixabay.com/photos/dessert-chocolate-tart-suede-pieces-3347905/",
+  "reason": "Main subject is chocolate cake, no people, good phone photo quality.",
+  "visible": [
+   "cake",
+   "chocolate",
+   "dessert"
+  ]
+ },
+ "sana-bday-2024/group/01": {
+  "unit": "sana-bday-2024/group",
+  "pixabayId": 1903348,
+  "user": "3194556",
+  "userURL": "https://pixabay.com/users/3194556/",
+  "pageURL": "https://pixabay.com/photos/sweet-sixteen-girls-sweet-sixteen-1903348/",
+  "reason": "Group of girls in formal dresses celebrating, fitting birthday scene."
+ }
+}

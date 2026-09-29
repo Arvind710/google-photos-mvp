@@ -14,32 +14,44 @@
  * text. Real photos and rendered documents replace these at P5 without
  * changing a single id, date or tag.
  *
- * Usage: npx tsx scripts/build-index.ts [--no-images]
+ * Usage: npx tsx scripts/build-index.ts [--no-images] [--with-photos]
+ *   --with-photos  use approved real photos from scripts/cache/original (after PM sign-off)
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
-import { GROUPS, PEOPLE, PLACES, flatOn, type ShotGroup, type ShotOverride } from "./plan/shots";
+import { GROUPS, PEOPLE, PLACES, flatOn, shotIdOf, type ShotGroup, type ShotOverride } from "./plan/shots";
 import { CANONICAL_THINGS, EVENT_TYPES, MONTHS, STOPWORDS, SUB_EVENTS, SYNONYMS } from "../lib/engine/lexicon";
 import { DEMO_TODAY, SEED } from "../lib/engine/constants";
 import { dayNumber, fromDayNumber, hashString, istTimestamp, partsOf, randInt, seededRandom, shuffled } from "../lib/seeded";
 import type { Item, Library, Vocabulary } from "../lib/engine/types";
 
 const withImages = !process.argv.includes("--no-images");
+// Real photos are used only when asked for, after the PM has approved the contact sheet
+// (architecture §11.2: nothing reaches the app unreviewed). Default: placeholders.
+const withPhotos = process.argv.includes("--with-photos");
+
+// Real photos (P5): a stock shot uses its approved Pixabay photo when the pipeline
+// has selected AND downloaded it (scripts/photos.ts); otherwise it keeps a placeholder.
+type Selection = { pixabayId: number; user: string; pageURL: string; visible?: string[] };
+const selections: Record<string, Selection> = existsSync("scripts/plan/selections.json")
+  ? JSON.parse(readFileSync("scripts/plan/selections.json", "utf8"))
+  : {};
+const WHERE_VISIBLE_TAGS = new Set(["candles"]); // mirrors scripts/photos.ts WHERE_VISIBLE
+const originalOf = (key: string) => {
+  if (!withPhotos) return null;
+  const s = selections[key];
+  const path = s ? `scripts/cache/original/${s.pixabayId}.jpg` : "";
+  return s && existsSync(path) ? { ...s, path } : null;
+};
 
 // ---- 1. Expand every group into shots ----------------------------------------------
 
-type Draft = Omit<Item, "id" | "src" | "thumb"> & { groupId: string; label: string };
+type Draft = Omit<Item, "id" | "src" | "thumb"> & { groupId: string; label: string; stock: boolean };
 
-const pad2 = (n: number) => String(n).padStart(2, "0");
 const eventLabel = (base: string, start: string) => {
   const { year, month } = partsOf(`${start}T00:00`);
   return `${base} · ${MONTHS[month - 1]} ${year}`;
 };
-
-function shotIdOf(group: ShotGroup, index: number): string {
-  if (group.singleton) return group.id;
-  return group.shotName ? `${group.id}/${group.shotName}-${pad2(index)}` : `${group.id}/${pad2(index)}`;
-}
 
 /** Evenly spread shot days across the group's range: shot i of n sits in the middle of its slice. */
 function spreadDay(group: ShotGroup, index: number): string {
@@ -86,7 +98,9 @@ for (const group of GROUPS) {
     }
     people = PEOPLE.filter((p) => people.includes(p)); // canonical order, stable output
 
-    const things = [...(o?.things ?? group.things)];
+    // "Candles where visible" (spec App. A): with a real photo, keep such a tag only if the photo shows it.
+    const chosen = group.source.type === "pixabay" ? originalOf(shotIdOf(group, i)) : null;
+    const things = (o?.things ?? group.things).filter((t) => !(chosen && WHERE_VISIBLE_TAGS.has(t) && !chosen.visible?.includes(t)));
     const text = o?.doc?.text ?? [];
     const isTitled = group.kind === "document" || things.includes("whiteboard");
     const event = group.event
@@ -95,6 +109,7 @@ for (const group of GROUPS) {
 
     drafts.push({
       groupId: group.id,
+      stock: group.source.type === "pixabay",
       label: event ? event.label : group.id.split("/")[0],
       kind: group.kind,
       takenAt,
@@ -117,6 +132,7 @@ drafts.sort((a, b) => (a.takenAt < b.takenAt ? -1 : a.takenAt > b.takenAt ? 1 : 
 
 const items: Item[] = drafts.map((d, n) => {
   const id = `p${String(n + 1).padStart(4, "0")}`;
+  const real = d.stock ? originalOf(d.shotId) : null;
   return {
     id,
     src: `/library/full/${id}.webp`,
@@ -132,8 +148,11 @@ const items: Item[] = drafts.map((d, n) => {
     title: d.title,
     caption: d.caption,
     shotId: d.shotId,
+    ...(real ? { credit: { source: "pixabay" as const, id: real.pixabayId, photographer: real.user, url: real.pageURL } } : {}),
   };
 });
+const stockCount = drafts.filter((d) => d.stock).length;
+const realCount = items.filter((it) => it.credit).length;
 
 // ---- 3. Vocabulary (spec §8.3, plus D16 place aliases) ---------------------------------
 
@@ -222,7 +241,7 @@ for (const [id, title, kind] of [["documents", "Documents", "document"], ["scree
 // ---- 5. Write the library ------------------------------------------------------------------
 
 const library: Library = {
-  version: "placeholder",
+  version: realCount === stockCount ? "real-photos" : "placeholder",
   demoToday: DEMO_TODAY,
   persona: {
     name: "Riya Sharma",
@@ -236,7 +255,10 @@ const library: Library = {
 
 mkdirSync("data", { recursive: true });
 writeFileSync("data/library.json", JSON.stringify(library, null, 1) + "\n");
-writeFileSync("data/credits.json", "[]\n");
+writeFileSync(
+  "data/credits.json",
+  JSON.stringify(items.flatMap((it) => (it.credit ? [{ itemId: it.id, shotId: it.shotId, ...it.credit }] : [])), null, 1) + "\n",
+);
 
 // ---- 6. Placeholder images (spec §6.8, placeholder mode) -------------------------------------
 
@@ -284,18 +306,37 @@ async function writeImages() {
   mkdirSync("public/people", { recursive: true });
   const groupKeyOf = new Map(drafts.map((d, n) => [items[n].id, d.event?.id ?? d.groupId]));
   for (const item of items) {
-    const svg = Buffer.from(placeholderSvg(item, groupKeyOf.get(item.id)!));
-    const png = await sharp(svg).png().toBuffer();
-    await sharp(png).webp({ quality: 78 }).toFile(`public/library/full/${item.id}.webp`);
-    await sharp(png).resize(256, 256, { fit: "cover" }).webp({ quality: 70 }).toFile(`public/library/thumb/${item.id}.webp`);
+    const real = item.credit ? originalOf(item.shotId) : null;
+    const source = real
+      ? await sharp(real.path).rotate().toBuffer()
+      : await sharp(Buffer.from(placeholderSvg(item, groupKeyOf.get(item.id)!))).png().toBuffer();
+    // Full size: long side 1,080 px, WebP quality 78 (spec §6.8.2).
+    await sharp(source).resize(1080, 1080, { fit: "inside", withoutEnlargement: true }).webp({ quality: 78 }).toFile(`public/library/full/${item.id}.webp`);
+    await writeThumb(source, `public/library/thumb/${item.id}.webp`);
   }
   for (const person of people) {
+    const real = originalOf(`avatar:${person.name}`);
+    if (real) {
+      await sharp(real.path).rotate().resize(256, 256, { fit: "cover", position: "attention" }).webp({ quality: 75 }).toFile(`public${person.avatar}`);
+      continue;
+    }
     const hue = hashString(person.name) % 360;
     const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256">
       <rect width="256" height="256" fill="hsl(${hue},40%,55%)"/>
       <text x="128" y="160" font-size="110" text-anchor="middle" fill="#ffffff">${person.name[0]}</text>
     </svg>`);
     await sharp(svg).webp({ quality: 75 }).toFile(`public${person.avatar}`);
+  }
+}
+
+/** 256×256 centre crop (spec §6.8.2), quality 70, stepped down until ≤ 25 KB (spec §6.8.2, §15.3). */
+async function writeThumb(source: Buffer, path: string) {
+  for (let quality = 70; quality >= 40; quality -= 10) {
+    const buf = await sharp(source).resize(256, 256, { fit: "cover" }).webp({ quality }).toBuffer();
+    if (buf.length <= 25 * 1024 || quality === 40) {
+      writeFileSync(path, buf);
+      return;
+    }
   }
 }
 
@@ -326,5 +367,6 @@ function stats() {
 (async () => {
   if (withImages) await writeImages();
   stats();
-  console.log(`\n✓ wrote data/library.json${withImages ? " and placeholder images" : " (images skipped)"}`);
+  console.log(`  ${"real stock photos".padEnd(34)} ${realCount}/${stockCount}${realCount === stockCount ? "" : " (the rest are placeholders)"}`);
+  console.log(`\n✓ wrote data/library.json${withImages ? " and images" : " (images skipped)"}`);
 })();

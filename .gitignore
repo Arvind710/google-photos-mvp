@@ -28,3 +28,6 @@ npm-debug.log*
 
 # Vercel
 .vercel
+
+# Photo pipeline working files (previews, full downloads). Selections and vision results are committed.
+scripts/cache/
