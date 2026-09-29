@@ -51,8 +51,14 @@ Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4, Vitest, Playwri
 - **Simplest thing that holds.** Log any simplification in `DECISIONS.md`.
 - **No browser dialogs** (`confirm`, `alert`): they block claude-in-chrome and feel hostile on a phone.
 
+## Keys (30 Sep: both in place and verified)
+
+- `OPENAI_API_KEY`: in local `.env` and in Vercel (Production + Preview, sensitive). Server-side only.
+- `PIXABAY_API_KEY`: local `.env` only; build scripts use it, the app never does.
+- `.env` is gitignored. Never print either value; read them with `set -a; . ./.env; set +a` in scripts.
+- `vercel env pull` writes `.env.local`, not `.env`, so it can't clobber the keys.
+
 ## Waiting on the PM
 
 - iOS screenshots, batch 1 (Photos tab, Search tab: empty / typing / results / no results / Ask bar) by **noon Thu 1 Oct**; batch 2 (viewer, info sheet, account sheet, Collections, filter chips) that evening.
-- `OPENAI_API_KEY` (a separate project, $10 hard limit) and `PIXABAY_API_KEY` at the start of P1 (Pexels paused new keys; see D21).
 - Recruiting at least 3 Assisted Typers for 4–6 Oct.
