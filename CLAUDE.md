@@ -20,7 +20,7 @@ The model this follows is the Myntra MVP at `~/Downloads/Myntra Project MVP` (re
 
 | Phase | State |
 |---|---|
-| P0 Scaffold and pipeline | in progress |
+| P0 Scaffold and pipeline | **done**, tagged `p0-scaffold`. Eval E0 green: 12/12 e2e against production, push-to-deploy proven, 0 console errors |
 | P1 Library (placeholder) | |
 | P2 Engine | |
 | P3 Google Photos shell (needs iOS screenshots) | |
