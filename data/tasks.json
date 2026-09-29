@@ -1,0 +1,125 @@
+[
+  {
+    "id": "P0",
+    "set": "practice",
+    "title": "A family outing",
+    "targetShotId": "jaipur-2022/hawa-mahal/01",
+    "card": [
+      "You took this on a family outing in Jaipur.",
+      "You remember a pink building with lots of small windows."
+    ],
+    "failingQueries": [],
+    "successQueries": ["hawa mahal", "hawa mahal jaipur"],
+    "pinpointPath": [{ "type": "type", "text": "hawa mahal" }, { "type": "submit" }]
+  },
+  {
+    "id": "T1",
+    "set": "X",
+    "title": "Birthday cake",
+    "targetShotId": "aarav-bday-2020/cake/01",
+    "card": [
+      "It's from your nephew Aarav's birthday at your sister Meera's place.",
+      "A chocolate cake with candles.",
+      "You don't remember which birthday it was."
+    ],
+    "failingQueries": ["cake", "birthday cake", "chocolate cake"],
+    "pinpointPath": [
+      { "type": "type", "text": "cake" },
+      { "type": "tapHint", "label": "Aarav's birthday" },
+      { "type": "submit" }
+    ]
+  },
+  {
+    "id": "T2",
+    "set": "X",
+    "title": "Goa sunset",
+    "targetShotId": "goa-2021/sunset/03",
+    "card": [
+      "A sunset on the beach during your Goa trip with college friends.",
+      "You're fairly sure it was 2022."
+    ],
+    "failingQueries": ["goa sunset 2022", "goa beach 2022", "beach sunset 2022"],
+    "pinpointPath": [
+      { "type": "type", "text": "goa sunset 2022" },
+      { "type": "rescue", "action": "maybe" },
+      { "type": "submit" }
+    ]
+  },
+  {
+    "id": "T3",
+    "set": "Y",
+    "title": "AC repair bill",
+    "targetShotId": "bills/ac-repair-2024",
+    "card": [
+      "The bill from when the AC repair person came to your flat.",
+      "You think it was in March."
+    ],
+    "failingQueries": ["ac repair bill march", "ac repair march", "ac bill march 2024"],
+    "pinpointPath": [
+      { "type": "type", "text": "ac repair bill march" },
+      { "type": "check", "label": "Feb" },
+      { "type": "submit" }
+    ]
+  },
+  {
+    "id": "T4",
+    "set": "Y",
+    "title": "Planning whiteboard",
+    "targetShotId": "sprint-2024-01/board/02",
+    "card": [
+      "A whiteboard from one of the planning meetings at work.",
+      "The board had a big title across the top.",
+      "You don't remember when it was."
+    ],
+    "failingQueries": ["whiteboard", "office whiteboard", "notes"],
+    "pinpointPath": [
+      { "type": "type", "text": "whiteboard" },
+      { "type": "moreAdd", "facet": "words", "label": "“ROADMAP 2024”" },
+      { "type": "submit" }
+    ]
+  },
+  {
+    "id": "T5",
+    "set": "X",
+    "title": "Wedding dance",
+    "targetShotId": "rohan-wedding-2023/haldi/dance-02",
+    "card": [
+      "The group dance at your friend Rohan's wedding.",
+      "You think it was at the sangeet."
+    ],
+    "failingQueries": ["rohan wedding sangeet dance", "sangeet dance", "rohan sangeet"],
+    "pinpointPath": [
+      { "type": "type", "text": "rohan wedding sangeet dance" },
+      { "type": "check", "label": "Haldi" },
+      { "type": "submit" }
+    ]
+  },
+  {
+    "id": "T6",
+    "set": "Y",
+    "title": "Snow in Manali",
+    "targetShotId": "manali-2022/snow/04",
+    "card": [
+      "Playing in the snow on your Manali trip with Ananya and Kabir.",
+      "You think it was December 2022."
+    ],
+    "failingQueries": ["manali snow december 2022", "manali december 2022", "snow december 2022"],
+    "pinpointPath": [
+      { "type": "type", "text": "manali snow december 2022" },
+      { "type": "rescue", "action": "maybe" },
+      { "type": "submit" }
+    ]
+  },
+  {
+    "id": "C1",
+    "set": "control",
+    "title": "Prescription",
+    "targetShotId": "fever-2023/prescription",
+    "card": [
+      "The prescription from when you had a fever, soon after you moved into your new flat."
+    ],
+    "failingQueries": [],
+    "successQueries": ["prescription", "fever prescription"],
+    "pinpointPath": [{ "type": "type", "text": "prescription" }, { "type": "submit" }]
+  }
+]

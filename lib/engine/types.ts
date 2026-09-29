@@ -36,8 +36,9 @@ export type Item = {
   text: string[];                     // text lines visible in the image; [] if none
   title: string | null;               // text[0] for documents, whiteboards, notes; else null
   caption: string;                    // one sentence
-  shotId: string;                     // e.g. "goa-2021/sunset/03"
-  credit?: { source: 'pexels'; id: number; photographer: string; url: string };
+  shotId: string;                     // e.g. "goa-2021/beach/04" (not a target: evals.md A3)
+  // D21: Pixabay replaces Pexels; AI-generated gap images are credited as such.
+  credit?: { source: 'pixabay' | 'ai'; id: number | string; photographer: string; url: string };
 };
 
 export type Vocabulary = {
