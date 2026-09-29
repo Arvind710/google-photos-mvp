@@ -54,5 +54,5 @@ Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4, Vitest, Playwri
 ## Waiting on the PM
 
 - iOS screenshots, batch 1 (Photos tab, Search tab: empty / typing / results / no results / Ask bar) by **noon Thu 1 Oct**; batch 2 (viewer, info sheet, account sheet, Collections, filter chips) that evening.
-- `OPENAI_API_KEY` (a separate project, $10 hard limit) and `PEXELS_API_KEY` at the start of P1.
+- `OPENAI_API_KEY` (a separate project, $10 hard limit) and `PIXABAY_API_KEY` at the start of P1 (Pexels paused new keys; see D21).
 - Recruiting at least 3 Assisted Typers for 4–6 Oct.

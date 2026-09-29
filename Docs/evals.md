@@ -320,7 +320,7 @@ Playwright runs **WebKit** (iPhone 13, 390×844, and iPhone SE) and **Chromium**
 | 11 | Task mode: a wrong pick → `toast.wrong`, and the attempt continues | |
 | 12 | Task mode never shows "Pinpoint", "Today's search" or "baseline" (a DOM text scan at every step) | |
 | 13 | No `OPENAI_API_KEY` → everything works; Under the hood shows "AI parser off" | *(was Anthropic)* |
-| 14 | No `PEXELS_API_KEY` → placeholder library; all validations pass | |
+| 14 | No `PIXABAY_API_KEY` (D21) → placeholder library; all validations pass | |
 | 15 | At 390×844 the results screen shows 24 thumbnails without scrolling | |
 | 16 | **Amended (D1, D2):** the disclaimer is present on `/about`, `/credits` and the consent screen; the Google Photos branding renders from local assets | |
 

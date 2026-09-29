@@ -9,7 +9,7 @@
  */
 export const COPY = {
   "footer.disclaimer":
-    "Concept prototype for a product case study. Not affiliated with or endorsed by Google. Photos: Pexels. Documents are fictional samples.",
+    "Concept prototype for a product case study. Not affiliated with or endorsed by Google. Photos: Pixabay; any AI-generated images are marked on the credits page. Documents are fictional samples.",
   "search.placeholder": "Search your photos",
 
   "status.empty": "Type anything you remember — who, where, what, or roughly when.",

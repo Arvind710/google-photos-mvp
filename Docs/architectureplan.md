@@ -521,7 +521,7 @@ local ─▶ git push ─▶ GitHub (private) ─▶ Vercel build (validate-libr
 | `OPENAI_API_KEY` | server, build scripts | For the AI parser and the vision check | none (AI off) |
 | `PARSE_MODEL` / `VISION_MODEL` | server / build | No | Chosen at P5, recorded in `DECISIONS.md` |
 | `PARSE_ENABLED` | server | No | `true` (the kill switch) |
-| `PEXELS_API_KEY` | build scripts only | For real photos | none (placeholder mode) |
+| `PIXABAY_API_KEY` | build scripts only | For real photos (D21: Pexels paused new keys) | none (placeholder mode) |
 | `LOG_WEBHOOK_URL` | server | No | none (download only) |
 
 - **Guards:**
@@ -619,6 +619,7 @@ pinpoint/
 | D18 | Check applies to any sure guess-prone term | Only recalled chips (`typed`/`ai`); a replaced sibling isn't re-checked; hint tie-break by label | Avoids nagging after a hint tap and ping-pong (`edgecase.md` §5–6). |
 | D19 | Rescue considers sure terms only | Includes maybe-date terms; new "Show closest in time" action | Otherwise the wrong culprit is blamed (`edgecase.md` §7). |
 | D20 | — | Resume restarts the current attempt (`task_restarted`); the memory moment pauses while hidden; Back swallowed; no `confirm()`; offline viewer uses an upscaled thumbnail | Test validity and demo robustness (`edgecase.md` §11–12). |
+| D21 | Stock photos only from Pexels (§6.7, §6.8), `PEXELS_API_KEY` | **Pixabay** (API key, Pixabay Content License) for stock photos; **OpenAI-generated images only for gaps the PM approves** on the contact sheet (e.g. haldi, sangeet), each flagged on `/credits`. Env var `PIXABAY_API_KEY`. Wherever the planning docs say Pexels, read Pixabay. | Pexels paused new API-key issuance (30 Sep 2026). Pixabay's licence allows downloading and self-hosting, which the no-runtime-network rule needs (architecture P2); Unsplash's API terms require hotlinking. |
 
 ---
 

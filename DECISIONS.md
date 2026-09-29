@@ -26,6 +26,7 @@ Every deviation from the spec (`Docs/10_pinpoint_prototype_spec.md`) and every j
 | D18 | Check applies to any sure guess-prone term | Only recalled chips (`typed`/`ai`); a replaced sibling isn't re-checked; hint tie-break by label | Avoids nagging after a hint tap and ping-pong (`edgecase.md` §5–6). |
 | D19 | Rescue considers sure terms only | Includes maybe-date terms; new "Show closest in time" action | Otherwise the wrong culprit is blamed (`edgecase.md` §7). |
 | D20 | — | Resume restarts the current attempt (`task_restarted`); the memory moment pauses while hidden; Back swallowed; no `confirm()`; offline viewer uses an upscaled thumbnail | Test validity and demo robustness (`edgecase.md` §11–12). |
+| D21 | Stock photos only from Pexels (§6.7, §6.8), `PEXELS_API_KEY` | **Pixabay** (API key, Pixabay Content License) for stock photos; **OpenAI-generated images only for gaps the PM approves** on the contact sheet (e.g. haldi, sangeet), each flagged on `/credits`. Env var `PIXABAY_API_KEY`. Wherever the planning docs say Pexels, read Pixabay. | Pexels paused new API-key issuance (30 Sep 2026). Pixabay's licence allows downloading and self-hosting, which the no-runtime-network rule needs (architecture P2); Unsplash's API terms require hotlinking. |
 
 ## Approved copy additions
 
@@ -46,3 +47,5 @@ Every deviation from the spec (`Docs/10_pinpoint_prototype_spec.md`) and every j
 | 30 Sep 2026 | P0 | The P0 page is a blank surface, not an empty tab bar as `implementationplan.md` §4 says. | Rule I6: no shell element before its screenshot. A guessed tab bar would be a reconstructed value. |
 | 30 Sep 2026 | P0 | `status.fits` split into `status.fits` and `status.fitsOne`; `pref.options` split into three keys. | The spec gives both forms in one row; separate keys keep `fill()` simple. The strings are verbatim. |
 | 30 Sep 2026 | P0 | Playwright projects: WebKit iPhone 13 and desktop Chromium. More devices (SE, Pixel 7) are added at P7's device matrix. | The spec's iOS-first testing, without slowing every run. |
+| 30 Sep 2026 | P0 | Photo source switched to Pixabay + PM-approved AI gaps (D21). | Pexels paused new API keys; the PM chose this over all-AI, Unsplash and Openverse. |
+| 30 Sep 2026 | P0 | `footer.disclaimer` now reads "Photos: Pixabay; any AI-generated images are marked on the credits page." instead of "Photos: Pexels." | The spec's string would be false after D21; the disclaimer must stay true. |

@@ -1,6 +1,6 @@
 # Pinpoint — Google Photos search prototype
 
-A concept prototype for a product case study: a Google Photos iOS clone with one new search capability, Pinpoint, which helps people who only partly remember a photo find it on their first search. **Not affiliated with or endorsed by Google.** Photos from Pexels; documents are fictional samples.
+A concept prototype for a product case study: a Google Photos iOS clone with one new search capability, Pinpoint, which helps people who only partly remember a photo find it on their first search. **Not affiliated with or endorsed by Google.** Photos from Pixabay; documents are fictional samples.
 
 **Live:** https://google-photos-pinpoint.vercel.app
 
@@ -21,7 +21,7 @@ npm run dev                              # http://localhost:3000
 
 ## Deploy
 
-Push to `main`; Vercel builds and deploys production. Keys (`OPENAI_API_KEY`, `LOG_WEBHOOK_URL`) live in Vercel's environment settings and never in git. `PEXELS_API_KEY` is only needed locally, to rebuild the photo library.
+Push to `main`; Vercel builds and deploys production. Keys (`OPENAI_API_KEY`, `LOG_WEBHOOK_URL`) live in Vercel's environment settings and never in git. `PIXABAY_API_KEY` is only needed locally, to rebuild the photo library.
 
 ## Docs
 
