@@ -17,6 +17,7 @@ for (const [query, status, extra] of cases) {
     const errors: string[] = [];
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
     await page.goto("/dev/search");
+    await page.waitForLoadState("networkidle"); // type only once React owns the input
     await page.getByTestId("dev-query").fill(query);
     await expect(page.getByTestId("dev-status")).toContainText(status);
     await expect(page.getByTestId("dev-output")).toContainText(extra);

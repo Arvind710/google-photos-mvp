@@ -11,7 +11,7 @@ test.describe("E0 · scaffold", () => {
     const errors: string[] = [];
     page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
     await page.goto("/");
-    await expect(page.getByTestId("p0-surface")).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Main" })).toBeVisible();
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     expect(errors).toEqual([]);
   });
@@ -32,11 +32,11 @@ test.describe("E0 · scaffold", () => {
   }
 
   for (const width of [768, 1440]) {
-    test(`desktop width ${width}: a 390px phone frame with the QR pill`, async ({ page }) => {
+    test(`desktop width ${width}: a 402px phone frame (iPhone 17, D29) with the QR pill`, async ({ page }) => {
       await page.setViewportSize({ width, height: 1000 });
       await page.goto("/");
       const frame = await page.getByTestId("device-frame").boundingBox();
-      expect(Math.round(frame?.width ?? 0)).toBe(390);
+      expect(Math.round(frame?.width ?? 0)).toBe(402);
       await page.getByTestId("qr-toggle").click();
       await expect(page.getByTestId("qr-code")).toHaveAttribute("aria-label", /google-photos-pinpoint\.vercel\.app/);
     });

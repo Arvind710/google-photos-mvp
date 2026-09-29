@@ -9,18 +9,21 @@
 @theme inline {
   --color-primary: var(--primary);
   --color-on-primary: var(--on-primary);
-  --color-primary-container: var(--primary-container);
-  --color-on-primary-container: var(--on-primary-container);
+  --color-tonal: var(--tonal);
+  --color-tonal-strong: var(--tonal-strong);
+  --color-on-tonal: var(--on-tonal);
 
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
-  --color-text-muted: var(--text-muted);
+  --color-text-placeholder: var(--text-placeholder);
+  --color-text-title: var(--text-title);
 
   --color-surface: var(--surface);
-  --color-surface-container: var(--surface-container);
-  --color-surface-container-high: var(--surface-container-high);
-  --color-outline: var(--outline);
-  --color-outline-variant: var(--outline-variant);
+  --color-glass: var(--glass);
+  --color-tile-neutral: var(--tile-neutral);
+  --color-divider: var(--divider);
+  --color-viewer: var(--viewer-bg);
+  --color-badge: var(--badge-red);
   --color-success: var(--success);
 
   --font-app: var(--font-app);
@@ -54,6 +57,32 @@ body {
  * A missing image is a grey tile, never a broken-image glyph (edgecase.md §9).
  * Loaded photos are opaque and cover this completely.
  */
-img {
-  background: var(--image-placeholder);
+@layer base {
+  /* In the base layer so utilities (e.g. bg-transparent on the logo) can override it. */
+  img {
+    background: var(--image-placeholder);
+  }
 }
+
+/* Glass: the translucent floating surfaces of the 2025–26 iOS design (capture §1). */
+.glass {
+  background: var(--glass-translucent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: var(--glass-shadow);
+}
+.glass-photo {
+  background: var(--glass-over-photo);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Not built: rendered, never tappable (architecture §5). */
+[data-inert] {
+  pointer-events: none;
+  cursor: default;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }

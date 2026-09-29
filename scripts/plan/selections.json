@@ -1,4 +1,22 @@
 {
+ "aarav-bday-2020/cake/01": {
+  "unit": "aarav-bday-2020/cake",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "cake",
+   "chocolate",
+   "candles",
+   "child"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-aarav-bday-2020-cake-01.png",
+  "model": "gpt-image-1",
+  "prompt": "a first birthday at home in Jaipur: a one-year-old Indian boy on his mother's lap leaning towards a round chocolate birthday cake and blowing at the lit candles, a number-1 candle among them, relatives' hands at the edge of the frame, warm evening light. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
  "aarav-bday-2020/cake/02": {
   "unit": "aarav-bday-2020/cake",
   "pixabayId": 1114056,
@@ -103,6 +121,24 @@
    "people"
   ]
  },
+ "aarav-bday-2022/cake/01": {
+  "unit": "aarav-bday-2022/cake",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "cake",
+   "chocolate",
+   "candles",
+   "child"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-aarav-bday-2022-cake-01.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "a 3-year-old Indian boy blowing out the candles on his chocolate birthday cake at home, family around. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
  "aarav-bday-2022/cake/02": {
   "unit": "aarav-bday-2022/cake",
   "pixabayId": 7172587,
@@ -159,6 +195,24 @@
   "visible": [
    "child"
   ]
+ },
+ "aarav-bday-2023/cake/01": {
+  "unit": "aarav-bday-2023/cake",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "cake",
+   "chocolate",
+   "candles",
+   "child"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-aarav-bday-2023-cake-01.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "a 4-year-old Indian boy blowing out the candles on his chocolate birthday cake at home, family around. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
  },
  "aarav-bday-2023/cake/02": {
   "unit": "aarav-bday-2023/cake",
@@ -217,6 +271,24 @@
    "child",
    "people"
   ]
+ },
+ "aarav-bday-2024/cake/01": {
+  "unit": "aarav-bday-2024/cake",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "cake",
+   "chocolate",
+   "candles",
+   "child"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-aarav-bday-2024-cake-01.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "a 5-year-old Indian boy blowing out the candles on his chocolate birthday cake at home, family around. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
  },
  "aarav-bday-2024/cake/02": {
   "unit": "aarav-bday-2024/cake",
@@ -306,6 +378,22 @@
    "dessert"
   ]
  },
+ "ananya-bday-2022/group/01": {
+  "unit": "ananya-bday-2022/group",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "friends",
+   "group"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-ananya-bday-2022-group-01.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends celebrating a birthday together at a Bengaluru café or flat, candid and laughing. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
  "arjun-farewell-2024/cake/01": {
   "unit": "arjun-farewell-2024/cake",
   "pixabayId": 1227842,
@@ -336,6 +424,22 @@
   "visible": [
    "card"
   ]
+ },
+ "arjun-farewell-2024/card/02": {
+  "unit": "arjun-farewell-2024/card",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "card",
+   "gift"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-arjun-farewell-2024-card-02.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "a handwritten farewell card and a small wrapped gift on an office desk, no people. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
  },
  "arjun-farewell-2024/group/01": {
   "unit": "arjun-farewell-2024/group",
@@ -370,6 +474,22 @@
    "office",
    "people"
   ]
+ },
+ "arjun-farewell-2024/group/04": {
+  "unit": "arjun-farewell-2024/group",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "group",
+   "office"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-arjun-farewell-2024-group-04.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "a small team of young Indian colleagues posing together in a modern Bengaluru office for a farewell. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
  },
  "avatar:Aarav": {
   "unit": "avatar:Aarav",
@@ -609,6 +729,42 @@
   "pageURL": "https://pixabay.com/photos/ballerinas-dance-ballet-dancers-1376250/",
   "reason": "Group dance on stage, clear performance, but black and white artistic photo."
  },
+ "college-fest-2019/dance/02": {
+  "unit": "college-fest-2019/dance",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "dance",
+   "stage",
+   "performance",
+   "group"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-college-fest-2019-dance-02.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "Indian college students performing a group dance on a college fest stage in Pune at night, coloured lights. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "college-fest-2019/dance/03": {
+  "unit": "college-fest-2019/dance",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "dance",
+   "stage",
+   "performance",
+   "group"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-college-fest-2019-dance-03.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "Indian college students performing a group dance on a college fest stage in Pune at night, coloured lights. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
  "college-fest-2019/selfie/01": {
   "unit": "college-fest-2019/selfie",
   "pixabayId": 6992096,
@@ -703,6 +859,23 @@
    "lights"
   ]
  },
+ "diwali-2022/family/02": {
+  "unit": "diwali-2022/family",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "family",
+   "home",
+   "lights"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-diwali-2022-family-02.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "an Indian family together at home on Diwali night, festive clothes, diyas and string lights. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
  "diwali-2022/rangoli/01": {
   "unit": "diwali-2022/rangoli",
   "pixabayId": 344942,
@@ -754,6 +927,23 @@
    "family",
    "people"
   ]
+ },
+ "diwali-2023/family/02": {
+  "unit": "diwali-2023/family",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "family",
+   "home",
+   "lights"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-diwali-2023-family-02.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "an Indian family together at home on Diwali night, festive clothes, diyas and string lights. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
  },
  "diwali-2023/rangoli/01": {
   "unit": "diwali-2023/rangoli",
@@ -1836,6 +2026,109 @@
    "dessert"
   ]
  },
+ "kabir-bday-2021/group/01": {
+  "unit": "kabir-bday-2021/group",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "friends",
+   "group"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-kabir-bday-2021-group-01.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends celebrating a birthday together at a Bengaluru café or flat, candid and laughing. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "kavya-wedding-2024/haldi/01": {
+  "unit": "kavya-wedding-2024/haldi",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "dance",
+   "haldi",
+   "yellow",
+   "group"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-kavya-wedding-2024-haldi-01.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "a small family haldi at home in Jaipur: an Indian bride in yellow with female relatives, turmeric and marigolds in a courtyard. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "kavya-wedding-2024/haldi/02": {
+  "unit": "kavya-wedding-2024/haldi",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "dance",
+   "haldi",
+   "yellow",
+   "group"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-kavya-wedding-2024-haldi-02.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "a small family haldi at home in Jaipur: an Indian bride in yellow with female relatives, turmeric and marigolds in a courtyard. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "kavya-wedding-2024/haldi/03": {
+  "unit": "kavya-wedding-2024/haldi",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "haldi",
+   "yellow",
+   "flowers"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-kavya-wedding-2024-haldi-03.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "a small family haldi at home in Jaipur: an Indian bride in yellow with female relatives, turmeric and marigolds in a courtyard. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "kavya-wedding-2024/haldi/04": {
+  "unit": "kavya-wedding-2024/haldi",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "haldi",
+   "yellow",
+   "flowers"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-kavya-wedding-2024-haldi-04.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "a small family haldi at home in Jaipur: an Indian bride in yellow with female relatives, turmeric and marigolds in a courtyard. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "kavya-wedding-2024/haldi/05": {
+  "unit": "kavya-wedding-2024/haldi",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "haldi",
+   "yellow",
+   "flowers"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-kavya-wedding-2024-haldi-05.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "a small family haldi at home in Jaipur: an Indian bride in yellow with female relatives, turmeric and marigolds in a courtyard. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
  "kavya-wedding-2024/pheras/01": {
   "unit": "kavya-wedding-2024/pheras",
   "pixabayId": 1846114,
@@ -1843,6 +2136,111 @@
   "userURL": "https://pixabay.com/users/2286921/",
   "pageURL": "https://pixabay.com/photos/wedding-aisle-flower-arrangement-1846114/",
   "reason": "Clear mandap and flowers, no people visible, good phone photo style"
+ },
+ "kavya-wedding-2024/pheras/02": {
+  "unit": "kavya-wedding-2024/pheras",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "mandap",
+   "flowers",
+   "garland"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-kavya-wedding-2024-pheras-02.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "a home wedding mandap decorated with marigolds in a Jaipur courtyard at night. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "kavya-wedding-2024/sangeet/01": {
+  "unit": "kavya-wedding-2024/sangeet",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "dance",
+   "stage lights",
+   "group",
+   "night"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-kavya-wedding-2024-sangeet-01.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "a family sangeet at home in Jaipur at night: Indian women in festive clothes, string lights on the terrace. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "kavya-wedding-2024/sangeet/02": {
+  "unit": "kavya-wedding-2024/sangeet",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "dance",
+   "stage lights",
+   "group",
+   "night"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-kavya-wedding-2024-sangeet-02.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "a family sangeet at home in Jaipur at night: Indian women in festive clothes, string lights on the terrace. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "kavya-wedding-2024/sangeet/03": {
+  "unit": "kavya-wedding-2024/sangeet",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "dance",
+   "stage lights",
+   "group",
+   "night"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-kavya-wedding-2024-sangeet-03.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "a family sangeet at home in Jaipur at night: Indian women in festive clothes, string lights on the terrace. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "kavya-wedding-2024/sangeet/04": {
+  "unit": "kavya-wedding-2024/sangeet",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "group",
+   "lights",
+   "night"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-kavya-wedding-2024-sangeet-04.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "a family sangeet at home in Jaipur at night: Indian women in festive clothes, string lights on the terrace. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "kavya-wedding-2024/sangeet/05": {
+  "unit": "kavya-wedding-2024/sangeet",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "group",
+   "lights",
+   "night"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-kavya-wedding-2024-sangeet-05.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "a family sangeet at home in Jaipur at night: Indian women in festive clothes, string lights on the terrace. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
  },
  "lockdown-2020/family/01": {
   "unit": "lockdown-2020/family",
@@ -2127,11 +2525,20 @@
  },
  "manali-2022/snow/04": {
   "unit": "manali-2022/snow",
-  "pixabayId": 4766510,
-  "user": "Ri_Ya",
-  "userURL": "https://pixabay.com/users/12911237/",
-  "pageURL": "https://pixabay.com/photos/alps-snow-girls-skiers-friends-4766510/",
-  "reason": "Clear snow, mountain, group of friends; faces visible but not South Asian."
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "snow",
+   "mountain",
+   "friends"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-manali-2022-snow-04.png",
+  "model": "gpt-image-1",
+  "prompt": "two young Indian friends, a man and a woman, in winter jackets having a snowball fight in deep snow at Solang Valley, mid-throw, laughing, Himalayan peaks behind. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
  },
  "manali-2022/snow/05": {
   "unit": "manali-2022/snow",
@@ -2145,6 +2552,91 @@
    "mountain",
    "people"
   ]
+ },
+ "manali-2022/snow/06": {
+  "unit": "manali-2022/snow",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "snow",
+   "mountain",
+   "friends"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-manali-2022-snow-06.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends in winter jackets and woolly caps playing in fresh snow at Solang Valley, Himalayan mountains behind. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "manali-2022/snow/07": {
+  "unit": "manali-2022/snow",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "snow",
+   "mountain",
+   "friends"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-manali-2022-snow-07.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends in winter jackets and woolly caps playing in fresh snow at Solang Valley, Himalayan mountains behind. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "manali-2022/snow/08": {
+  "unit": "manali-2022/snow",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "snow",
+   "mountain",
+   "friends"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-manali-2022-snow-08.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends in winter jackets and woolly caps playing in fresh snow at Solang Valley, Himalayan mountains behind. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "manali-2022/snow/09": {
+  "unit": "manali-2022/snow",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "snow",
+   "mountain",
+   "friends"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-manali-2022-snow-09.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends in winter jackets and woolly caps playing in fresh snow at Solang Valley, Himalayan mountains behind. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "manali-2022/snow/10": {
+  "unit": "manali-2022/snow",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "snow",
+   "mountain",
+   "friends"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-manali-2022-snow-10.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends in winter jackets and woolly caps playing in fresh snow at Solang Valley, Himalayan mountains behind. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
  },
  "move-blr-2021/flat/01": {
   "unit": "move-blr-2021/flat",
@@ -2177,6 +2669,22 @@
    "boxes"
   ]
  },
+ "move-blr-2021/flat/04": {
+  "unit": "move-blr-2021/flat",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "boxes",
+   "room"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-move-blr-2021-flat-04.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "cardboard moving boxes stacked in an empty apartment room in Bengaluru, afternoon light, no people. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
  "move-blr-2021/flat/05": {
   "unit": "move-blr-2021/flat",
   "pixabayId": 8252172,
@@ -2200,6 +2708,86 @@
   "userURL": "https://pixabay.com/users/509903/",
   "pageURL": "https://pixabay.com/photos/wrapping-paper-fragile-wrap-up-move-1931740/",
   "reason": "Box with packing paper fits moving flat; no room or people visible"
+ },
+ "move-hsr-2023/flat/02": {
+  "unit": "move-hsr-2023/flat",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "boxes",
+   "room"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-move-hsr-2023-flat-02.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "cardboard moving boxes stacked in an empty apartment room in Bengaluru, afternoon light, no people. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "move-hsr-2023/flat/03": {
+  "unit": "move-hsr-2023/flat",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "boxes",
+   "room"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-move-hsr-2023-flat-03.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "cardboard moving boxes stacked in an empty apartment room in Bengaluru, afternoon light, no people. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "move-hsr-2023/flat/04": {
+  "unit": "move-hsr-2023/flat",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "boxes",
+   "room"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-move-hsr-2023-flat-04.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "cardboard moving boxes stacked in an empty apartment room in Bengaluru, afternoon light, no people. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "move-hsr-2023/flat/05": {
+  "unit": "move-hsr-2023/flat",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "boxes",
+   "room"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-move-hsr-2023-flat-05.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "cardboard moving boxes stacked in an empty apartment room in Bengaluru, afternoon light, no people. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "move-hsr-2023/flat/06": {
+  "unit": "move-hsr-2023/flat",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "boxes",
+   "room"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-move-hsr-2023-flat-06.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "cardboard moving boxes stacked in an empty apartment room in Bengaluru, afternoon light, no people. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
  },
  "neha-bday-2023/cake/01": {
   "unit": "neha-bday-2023/cake",
@@ -2226,6 +2814,22 @@
    "chocolate",
    "dessert"
   ]
+ },
+ "neha-bday-2023/group/01": {
+  "unit": "neha-bday-2023/group",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "friends",
+   "group"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-neha-bday-2023-group-01.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends celebrating a birthday together at a Bengaluru café or flat, candid and laughing. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
  },
  "pondy-2024/beach/01": {
   "unit": "pondy-2024/beach",
@@ -2370,6 +2974,40 @@
    "sea",
    "people"
   ]
+ },
+ "pune-monsoon-2019/chai/01": {
+  "unit": "pune-monsoon-2019/chai",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "chai",
+   "street food",
+   "food"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-pune-monsoon-2019-chai-01.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "masala chai in small glass cups at a roadside tea stall in Pune on a rainy monsoon day, no people. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "pune-monsoon-2019/chai/02": {
+  "unit": "pune-monsoon-2019/chai",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "chai",
+   "street food",
+   "food"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-pune-monsoon-2019-chai-02.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "masala chai in small glass cups at a roadside tea stall in Pune on a rainy monsoon day, no people. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
  },
  "pune-monsoon-2019/friends/01": {
   "unit": "pune-monsoon-2019/friends",
@@ -2638,6 +3276,22 @@
    "people"
   ]
  },
+ "riya-bday-2021/friends/02": {
+  "unit": "riya-bday-2021/friends",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "friends",
+   "group"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-riya-bday-2021-friends-02.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends celebrating a birthday together at a Bengaluru café or flat, candid and laughing. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
  "riya-bday-2022/cake/01": {
   "unit": "riya-bday-2022/cake",
   "pixabayId": 4516387,
@@ -2663,6 +3317,38 @@
    "chocolate",
    "dessert"
   ]
+ },
+ "riya-bday-2022/friends/01": {
+  "unit": "riya-bday-2022/friends",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "friends",
+   "group"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-riya-bday-2022-friends-01.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends celebrating a birthday together at a Bengaluru café or flat, candid and laughing. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "riya-bday-2022/friends/02": {
+  "unit": "riya-bday-2022/friends",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "friends",
+   "group"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-riya-bday-2022-friends-02.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends celebrating a birthday together at a Bengaluru café or flat, candid and laughing. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
  },
  "riya-bday-2023/cake/01": {
   "unit": "riya-bday-2023/cake",
@@ -2690,6 +3376,38 @@
    "dessert"
   ]
  },
+ "riya-bday-2023/friends/01": {
+  "unit": "riya-bday-2023/friends",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "friends",
+   "group"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-riya-bday-2023-friends-01.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends celebrating a birthday together at a Bengaluru café or flat, candid and laughing. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "riya-bday-2023/friends/02": {
+  "unit": "riya-bday-2023/friends",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "friends",
+   "group"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-riya-bday-2023-friends-02.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends celebrating a birthday together at a Bengaluru café or flat, candid and laughing. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
  "riya-bday-2024/cake/01": {
   "unit": "riya-bday-2024/cake",
   "pixabayId": 2853307,
@@ -2716,6 +3434,110 @@
    "dessert"
   ]
  },
+ "riya-bday-2024/friends/01": {
+  "unit": "riya-bday-2024/friends",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "friends",
+   "group"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-riya-bday-2024-friends-01.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends celebrating a birthday together at a Bengaluru café or flat, candid and laughing. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "riya-bday-2024/friends/02": {
+  "unit": "riya-bday-2024/friends",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "friends",
+   "group"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-riya-bday-2024-friends-02.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends celebrating a birthday together at a Bengaluru café or flat, candid and laughing. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "rohan-wedding-2023/haldi/dance-01": {
+  "unit": "rohan-wedding-2023/haldi#dance",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "dance",
+   "haldi",
+   "yellow",
+   "group"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-rohan-wedding-2023-haldi-dance-01.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "an Indian haldi ceremony on a lawn in Jaipur: young Indian friends in bright yellow kurtas and saris dancing together, marigold garlands, a little turmeric on faces, afternoon sun. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "rohan-wedding-2023/haldi/dance-02": {
+  "unit": "rohan-wedding-2023/haldi#dance",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "dance",
+   "haldi",
+   "yellow",
+   "group"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-rohan-wedding-2023-haldi-dance-02.png",
+  "model": "gpt-image-1",
+  "prompt": "an Indian haldi ceremony on a lawn: two young men and one young woman in bright yellow outfits dancing together in a group dance, marigold garlands, a little turmeric on their faces, afternoon sun. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "rohan-wedding-2023/haldi/dance-03": {
+  "unit": "rohan-wedding-2023/haldi#dance",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "dance",
+   "haldi",
+   "yellow",
+   "group"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-rohan-wedding-2023-haldi-dance-03.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "an Indian haldi ceremony on a lawn in Jaipur: young Indian friends in bright yellow kurtas and saris dancing together, marigold garlands, a little turmeric on faces, afternoon sun. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "rohan-wedding-2023/haldi/dance-04": {
+  "unit": "rohan-wedding-2023/haldi#dance",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "dance",
+   "haldi",
+   "yellow",
+   "group"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-rohan-wedding-2023-haldi-dance-04.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "an Indian haldi ceremony on a lawn in Jaipur: young Indian friends in bright yellow kurtas and saris dancing together, marigold garlands, a little turmeric on faces, afternoon sun. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
  "rohan-wedding-2023/haldi/group-01": {
   "unit": "rohan-wedding-2023/haldi#group",
   "pixabayId": 7640653,
@@ -2731,6 +3553,40 @@
   "userURL": "https://pixabay.com/users/40990751/",
   "pageURL": "https://pixabay.com/photos/wedding-couple-marriage-culture-9325558/",
   "reason": "Main subjects in yellow with haldi, smiling and close, fitting the scene."
+ },
+ "rohan-wedding-2023/haldi/group-03": {
+  "unit": "rohan-wedding-2023/haldi#group",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "group",
+   "haldi",
+   "yellow"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-rohan-wedding-2023-haldi-group-03.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends in yellow outfits posing and laughing together at a haldi ceremony, marigold backdrop. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "rohan-wedding-2023/haldi/group-04": {
+  "unit": "rohan-wedding-2023/haldi#group",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "group",
+   "haldi",
+   "yellow"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-rohan-wedding-2023-haldi-group-04.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends in yellow outfits posing and laughing together at a haldi ceremony, marigold backdrop. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
  },
  "rohan-wedding-2023/haldi/ritual-01": {
   "unit": "rohan-wedding-2023/haldi#ritual",
@@ -2789,6 +3645,23 @@
    "people"
   ]
  },
+ "rohan-wedding-2023/haldi/ritual-06": {
+  "unit": "rohan-wedding-2023/haldi#ritual",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "haldi",
+   "yellow",
+   "flowers"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-rohan-wedding-2023-haldi-ritual-06.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "an Indian haldi ritual: relatives applying turmeric paste to the groom's face, bowls of haldi, marigold petals, everyone in yellow. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
  "rohan-wedding-2023/pheras/couple-01": {
   "unit": "rohan-wedding-2023/pheras#couple",
   "pixabayId": 6595090,
@@ -2844,6 +3717,74 @@
    "people"
   ]
  },
+ "rohan-wedding-2023/pheras/mandap-01": {
+  "unit": "rohan-wedding-2023/pheras#mandap",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "mandap",
+   "flowers",
+   "garland"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-rohan-wedding-2023-pheras-mandap-01.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "a flower-decorated Hindu wedding mandap at night with a small ceremonial fire, marigold and rose garlands, no people. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "rohan-wedding-2023/pheras/mandap-02": {
+  "unit": "rohan-wedding-2023/pheras#mandap",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "mandap",
+   "flowers",
+   "garland"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-rohan-wedding-2023-pheras-mandap-02.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "a flower-decorated Hindu wedding mandap at night with a small ceremonial fire, marigold and rose garlands, no people. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "rohan-wedding-2023/pheras/mandap-03": {
+  "unit": "rohan-wedding-2023/pheras#mandap",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "mandap",
+   "flowers",
+   "garland"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-rohan-wedding-2023-pheras-mandap-03.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "a flower-decorated Hindu wedding mandap at night with a small ceremonial fire, marigold and rose garlands, no people. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "rohan-wedding-2023/pheras/mandap-04": {
+  "unit": "rohan-wedding-2023/pheras#mandap",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "mandap",
+   "flowers",
+   "garland"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-rohan-wedding-2023-pheras-mandap-04.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "a flower-decorated Hindu wedding mandap at night with a small ceremonial fire, marigold and rose garlands, no people. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
  "rohan-wedding-2023/sangeet/dance-01": {
   "unit": "rohan-wedding-2023/sangeet#dance",
   "pixabayId": 92449,
@@ -2883,6 +3824,162 @@
    "group",
    "people"
   ]
+ },
+ "rohan-wedding-2023/sangeet/dance-04": {
+  "unit": "rohan-wedding-2023/sangeet#dance",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "dance",
+   "stage lights",
+   "group",
+   "night"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-rohan-wedding-2023-sangeet-dance-04.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "an Indian wedding sangeet at night: friends in festive lehengas and kurtas dancing together on a stage under colourful stage lights. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "rohan-wedding-2023/sangeet/dance-05": {
+  "unit": "rohan-wedding-2023/sangeet#dance",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "dance",
+   "stage lights",
+   "group",
+   "night"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-rohan-wedding-2023-sangeet-dance-05.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "an Indian wedding sangeet at night: friends in festive lehengas and kurtas dancing together on a stage under colourful stage lights. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "rohan-wedding-2023/sangeet/dance-06": {
+  "unit": "rohan-wedding-2023/sangeet#dance",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "dance",
+   "stage lights",
+   "group",
+   "night"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-rohan-wedding-2023-sangeet-dance-06.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "an Indian wedding sangeet at night: friends in festive lehengas and kurtas dancing together on a stage under colourful stage lights. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "rohan-wedding-2023/sangeet/group-01": {
+  "unit": "rohan-wedding-2023/sangeet#group",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "group",
+   "friends",
+   "night"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-rohan-wedding-2023-sangeet-group-01.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends dressed up in festive wedding outfits posing together at night, fairy lights behind. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "rohan-wedding-2023/sangeet/group-02": {
+  "unit": "rohan-wedding-2023/sangeet#group",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "group",
+   "friends",
+   "night"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-rohan-wedding-2023-sangeet-group-02.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends dressed up in festive wedding outfits posing together at night, fairy lights behind. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "rohan-wedding-2023/sangeet/group-03": {
+  "unit": "rohan-wedding-2023/sangeet#group",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "group",
+   "friends",
+   "night"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-rohan-wedding-2023-sangeet-group-03.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends dressed up in festive wedding outfits posing together at night, fairy lights behind. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "rohan-wedding-2023/sangeet/group-04": {
+  "unit": "rohan-wedding-2023/sangeet#group",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "group",
+   "friends",
+   "night"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-rohan-wedding-2023-sangeet-group-04.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends dressed up in festive wedding outfits posing together at night, fairy lights behind. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "rohan-wedding-2023/sangeet/group-05": {
+  "unit": "rohan-wedding-2023/sangeet#group",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "group",
+   "friends",
+   "night"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-rohan-wedding-2023-sangeet-group-05.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends dressed up in festive wedding outfits posing together at night, fairy lights behind. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
+ },
+ "rohan-wedding-2023/sangeet/group-06": {
+  "unit": "rohan-wedding-2023/sangeet#group",
+  "pixabayId": 0,
+  "user": "AI-generated (gpt-image-1-mini)",
+  "userURL": "",
+  "pageURL": "",
+  "reason": "AI-generated for a gap the PM approved",
+  "visible": [
+   "group",
+   "friends",
+   "night"
+  ],
+  "source": "ai",
+  "file": "scripts/cache/original/ai-rohan-wedding-2023-sangeet-group-06.png",
+  "model": "gpt-image-1-mini",
+  "prompt": "young Indian friends dressed up in festive wedding outfits posing together at night, fairy lights behind. Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark."
  },
  "rohan-wedding-2023/sangeet/stage-01": {
   "unit": "rohan-wedding-2023/sangeet#stage",

@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Google_Sans } from "next/font/google";
 import { DeviceFrame } from "@/components/shell/DeviceFrame";
 import { ImageFallback } from "@/components/shell/ImageFallback";
+import { StatusBar } from "@/components/shell/StatusBar";
+import { AppStoreProvider } from "@/lib/store/AppStore";
 import "./globals.css";
 import "@/components/shell/device-frame.css";
 
@@ -22,6 +24,9 @@ const googleSans = Google_Sans({
 
 export const metadata: Metadata = {
   title: "Google Photos",
+  // Add to Home Screen runs full-screen like the native app (the demo phone).
+  appleWebApp: { capable: true, title: "Photos", statusBarStyle: "default" },
+  icons: { apple: "/brand/apple-touch-icon.png", icon: "/brand/pinwheel.png" },
   description: "Pinpoint — a concept prototype for a product case study",
   // A public URL for a case-study prototype serves nobody in a search index
   // (`architectureplan.md` §16).
@@ -47,7 +52,12 @@ export default function RootLayout({
     <html lang="en" className={googleSans.variable}>
       <body>
         <ImageFallback />
-        <DeviceFrame>{children}</DeviceFrame>
+        <AppStoreProvider>
+          <DeviceFrame>
+            <StatusBar />
+            {children}
+          </DeviceFrame>
+        </AppStoreProvider>
       </body>
     </html>
   );

@@ -1,0 +1,134 @@
+"use client";
+
+/**
+ * Session state (architecture §10): only what the user did. Everything else
+ * (results, counts, hints) is derived by the engine. Resets on reload, except
+ * the flags carried in the URL (?v= version, ?explore=1, ?ask=1), so a refresh
+ * is always a safe recovery move (edgecase §11).
+ */
+import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, type ReactNode } from "react";
+
+export type Version = "today" | "pinpoint";
+
+export type ViewerState = { ids: string[]; index: number } | null;
+
+type State = {
+  version: Version;
+  explore: boolean;
+  /** Ask Photos (Gemini) mode, switched by the results toggle (D24). */
+  ask: boolean;
+  /** The consent sheet was accepted once this session (capture §5). */
+  askConsented: boolean;
+  viewer: ViewerState;
+  recent: string[];
+};
+
+type Action =
+  | { type: "hydrate"; version: Version; explore: boolean; ask: boolean }
+  | { type: "setVersion"; version: Version }
+  | { type: "setAsk"; ask: boolean }
+  | { type: "consentAsk" }
+  | { type: "openViewer"; ids: string[]; index: number }
+  | { type: "moveViewer"; index: number }
+  | { type: "closeViewer" }
+  | { type: "addRecent"; query: string };
+
+const initial: State = { version: "today", explore: false, ask: false, askConsented: false, viewer: null, recent: ["Diwali", "screenshots"] };
+
+function reducer(state: State, action: Action): State {
+  switch (action.type) {
+    case "hydrate":
+      return { ...state, version: action.version, explore: action.explore, ask: action.ask, askConsented: action.ask };
+    case "setVersion":
+      return { ...state, version: action.version };
+    case "setAsk":
+      return { ...state, ask: action.ask };
+    case "consentAsk":
+      return { ...state, askConsented: true, ask: true };
+    case "openViewer":
+      return { ...state, viewer: { ids: action.ids, index: action.index } };
+    case "moveViewer":
+      return state.viewer ? { ...state, viewer: { ...state.viewer, index: action.index } } : state;
+    case "closeViewer":
+      return { ...state, viewer: null };
+    case "addRecent": {
+      const q = action.query.trim();
+      if (!q) return state;
+      return { ...state, recent: [q, ...state.recent.filter((r) => r.toLowerCase() !== q.toLowerCase())].slice(0, 2) };
+    }
+  }
+}
+
+type Store = State & {
+  setVersion: (v: Version) => void;
+  setAsk: (ask: boolean) => void;
+  consentAsk: () => void;
+  openViewer: (ids: string[], index: number) => void;
+  moveViewer: (index: number) => void;
+  closeViewer: () => void;
+  addRecent: (q: string) => void;
+};
+
+const Ctx = createContext<Store | null>(null);
+
+/** Keep ?v= / ?ask= in the URL so a refresh keeps them (edgecase §11). */
+function writeParam(name: string, value: string | null) {
+  const url = new URL(window.location.href);
+  if (value === null) url.searchParams.delete(name);
+  else url.searchParams.set(name, value);
+  window.history.replaceState(window.history.state, "", url);
+}
+
+export function AppStoreProvider({ children }: { children: ReactNode }) {
+  const [state, dispatch] = useReducer(reducer, initial);
+
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    dispatch({ type: "hydrate", version: p.get("v") === "pinpoint" ? "pinpoint" : "today", explore: p.get("explore") === "1", ask: p.get("ask") === "1" });
+  }, []);
+
+  // An open viewer owns one history entry, so the back swipe closes it (edgecase §9).
+  useEffect(() => {
+    if (!state.viewer) return;
+    window.history.pushState({ overlay: "viewer" }, "");
+    const onPop = () => dispatch({ type: "closeViewer" });
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [state.viewer === null]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const closeViewer = useCallback(() => {
+    if (window.history.state?.overlay === "viewer") window.history.back();
+    else dispatch({ type: "closeViewer" });
+  }, []);
+
+  const store = useMemo<Store>(
+    () => ({
+      ...state,
+      setVersion: (version) => {
+        writeParam("v", version === "pinpoint" ? "pinpoint" : null);
+        dispatch({ type: "setVersion", version });
+      },
+      setAsk: (ask) => {
+        writeParam("ask", ask ? "1" : null);
+        dispatch({ type: "setAsk", ask });
+      },
+      consentAsk: () => {
+        writeParam("ask", "1");
+        dispatch({ type: "consentAsk" });
+      },
+      openViewer: (ids, index) => dispatch({ type: "openViewer", ids, index }),
+      moveViewer: (index) => dispatch({ type: "moveViewer", index }),
+      closeViewer,
+      addRecent: (query) => dispatch({ type: "addRecent", query }),
+    }),
+    [state, closeViewer],
+  );
+
+  return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
+}
+
+export function useApp(): Store {
+  const s = useContext(Ctx);
+  if (!s) throw new Error("useApp outside AppStoreProvider");
+  return s;
+}

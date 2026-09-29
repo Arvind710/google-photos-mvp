@@ -296,7 +296,19 @@ export const WHERE_VISIBLE = new Set<string>(["candles"]);
 /** Close-up subjects: with nobody tagged, no faces may show (tagging rule, spec §6.2). */
 const CLOSEUP = new Set<string>(["cake", "food", "chai", "sweets", "medicine", "thermometer", "card", "rangoli", "diya", "balloons", "plant", "laptop", "desk", "boxes", "mandap", "coffee", "dessert"]);
 
-type Selection = { unit: string; pixabayId: number; user: string; userURL: string; pageURL: string; reason: string; visible: string[] };
+type Selection = {
+  unit: string;
+  pixabayId: number;          // 0 for AI images
+  user: string;
+  userURL: string;
+  pageURL: string;
+  reason: string;
+  visible: string[];
+  source?: "pixabay" | "ai";
+  file?: string;              // AI images: the generated original
+  model?: string;
+  prompt?: string;
+};
 type SelectionFile = Record<string, Selection>; // key: shotId or avatar:Name
 
 function select() {
@@ -361,6 +373,119 @@ function select() {
   if (gaps.length) console.log(`gaps (vision-check more candidates, add queries, or decide with the PM):\n  ${gaps.join("\n  ")}`);
 }
 
+// ---- AI images for the gaps the PM approved (D21, decision of 30 Sep) --------------------------
+
+/** Targets replaced by AI even though stock filled them (PM decision: T6 was European skiers). */
+const AI_REPLACE = new Set(["manali-2022/snow/04"]);
+const TARGET_MODEL = "gpt-image-1";
+const GAP_MODEL = "gpt-image-1-mini";
+const STYLE =
+  "Candid smartphone photo, natural light, slightly imperfect framing, realistic skin, fabric and textures, ordinary everyday snapshot, not a stock photo, not staged. No text, no logos, no watermark.";
+
+/** One scene description per group, written for a person in India in 2019–2025. */
+const SCENES: [RegExp, string][] = [
+  [/rohan-wedding-2023\/haldi#dance/, "an Indian haldi ceremony on a lawn in Jaipur: young Indian friends in bright yellow kurtas and saris dancing together, marigold garlands, a little turmeric on faces, afternoon sun"],
+  [/rohan-wedding-2023\/haldi#ritual/, "an Indian haldi ritual: relatives applying turmeric paste to the groom's face, bowls of haldi, marigold petals, everyone in yellow"],
+  [/rohan-wedding-2023\/haldi#group/, "young Indian friends in yellow outfits posing and laughing together at a haldi ceremony, marigold backdrop"],
+  [/rohan-wedding-2023\/sangeet#dance/, "an Indian wedding sangeet at night: friends in festive lehengas and kurtas dancing together on a stage under colourful stage lights"],
+  [/rohan-wedding-2023\/sangeet#stage/, "an empty decorated sangeet stage at night with fairy lights, flowers and coloured stage lights, no people"],
+  [/rohan-wedding-2023\/sangeet#group/, "young Indian friends dressed up in festive wedding outfits posing together at night, fairy lights behind"],
+  [/rohan-wedding-2023\/pheras#mandap/, "a flower-decorated Hindu wedding mandap at night with a small ceremonial fire, marigold and rose garlands, no people"],
+  [/rohan-wedding-2023\/pheras#couple/, "an Indian bride and groom in wedding clothes with flower garlands during the pheras"],
+  [/rohan-wedding-2023\/pheras#group/, "a family group photo with an Indian bride and groom at their wedding night"],
+  [/kavya-wedding-2024\/haldi/, "a small family haldi at home in Jaipur: an Indian bride in yellow with female relatives, turmeric and marigolds in a courtyard"],
+  [/kavya-wedding-2024\/sangeet/, "a family sangeet at home in Jaipur at night: Indian women in festive clothes, string lights on the terrace"],
+  [/kavya-wedding-2024\/pheras/, "a home wedding mandap decorated with marigolds in a Jaipur courtyard at night"],
+  [/manali-2022\/snow/, "young Indian friends in winter jackets and woolly caps playing in fresh snow at Solang Valley, Himalayan mountains behind"],
+  [/move-(hsr|blr)/, "cardboard moving boxes stacked in an empty apartment room in Bengaluru, afternoon light, no people"],
+  [/pune-monsoon-2019\/chai/, "masala chai in small glass cups at a roadside tea stall in Pune on a rainy monsoon day, no people"],
+  [/arjun-farewell-2024\/card/, "a handwritten farewell card and a small wrapped gift on an office desk, no people"],
+  [/arjun-farewell-2024\/group/, "a small team of young Indian colleagues posing together in a modern Bengaluru office for a farewell"],
+  [/college-farewell-2020\/group/, "a group of Indian college students posing together at their college farewell in Pune, festive clothes"],
+  [/college-fest-2019\/dance/, "Indian college students performing a group dance on a college fest stage in Pune at night, coloured lights"],
+  [/diwali-20\d\d\/family/, "an Indian family together at home on Diwali night, festive clothes, diyas and string lights"],
+  [/riya-bday-2020\/family/, "an Indian family at home celebrating a birthday, mother, father and two daughters around a homemade cake"],
+  [/bday-20\d\d\/(friends|group)/, "young Indian friends celebrating a birthday together at a Bengaluru café or flat, candid and laughing"],
+  [/\/(cake|dessert)/, "a chocolate cake on a table, close-up, no people"],
+];
+
+const AARAV_AGE: Record<string, number> = { "2020": 1, "2021": 2, "2022": 3, "2023": 4, "2024": 5 };
+
+function aiPrompt(shotId: string, unitKey: string, g: ShotGroup, index: number): string {
+  const o = g.shots?.[index];
+  const things = (o?.things ?? g.things) as string[];
+  const aarav = /aarav-bday-(\d{4})\/(cake|family)/.exec(shotId);
+  let scene: string;
+  if (aarav) {
+    const age = AARAV_AGE[aarav[1]];
+    scene =
+      shotId === "aarav-bday-2020/cake/01"
+        ? "a first birthday at home in Jaipur: a one-year-old Indian boy on his mother's lap leaning towards a round chocolate birthday cake and blowing at the lit candles, a number-1 candle among them, relatives' hands at the edge of the frame, warm evening light"
+        : aarav[2] === "cake" && things.includes("child")
+          ? `a ${age}-year-old Indian boy blowing out the candles on his chocolate birthday cake at home, family around`
+          : `an Indian family at a ${age}-year-old boy's birthday party at home in Jaipur, balloons, the boy in the middle`;
+  } else if (shotId === "manali-2022/snow/04") {
+    scene = "two young Indian friends, a man and a woman, in winter jackets having a snowball fight in deep snow at Solang Valley, mid-throw, laughing, Himalayan peaks behind";
+  } else if (shotId === "rohan-wedding-2023/haldi/dance-02") {
+    scene = "an Indian haldi ceremony on a lawn: two young men and one young woman in bright yellow outfits dancing together in a group dance, marigold garlands, a little turmeric on their faces, afternoon sun";
+  } else {
+    scene = (SCENES.find(([re]) => re.test(unitKey))?.[1]) ?? g.caption;
+  }
+  const people = o?.people?.length ?? g.peopleCount?.[1] ?? 0;
+  const who = people === 0 && !/people|friends|family|couple|boy|group|colleagues|students|bride/.test(scene) ? " No people visible." : "";
+  return `${scene}.${who} ${STYLE}`;
+}
+
+async function generate() {
+  const sharpLib = (await import("sharp")).default;
+  const openai = new OpenAI();
+  mkdirSync(ORIGINALS, { recursive: true });
+  mkdirSync(PREVIEWS, { recursive: true });
+  const sel = readJson<SelectionFile>(SELECTIONS, {});
+  const jobs: { shotId: string; unit: Unit; g: ShotGroup; index: number; target: boolean }[] = [];
+  for (const u of units()) {
+    if (!u.group) continue;
+    const g = u.group;
+    for (let i = 1; i <= g.count; i++) {
+      const shotId = shotIdOf(g, i);
+      const current = sel[shotId];
+      if (current?.source === "ai") continue; // already generated
+      if (current && !AI_REPLACE.has(shotId)) continue; // stock photo stays
+      jobs.push({ shotId, unit: u, g, index: i, target: g.target?.index === i });
+    }
+  }
+  console.log(`generate: ${jobs.length} images (${jobs.filter((j) => j.target).length} targets on ${TARGET_MODEL}, the rest on ${GAP_MODEL})`);
+  let done = 0;
+  const worker = async () => {
+    for (let job = jobs.shift(); job; job = jobs.shift()) {
+      const model = job.target ? TARGET_MODEL : GAP_MODEL;
+      const prompt = aiPrompt(job.shotId, job.unit.key, job.g, job.index);
+      const slug = job.shotId.replace(/[^a-z0-9]+/gi, "-");
+      try {
+        const r = await openai.images.generate({ model, prompt, size: "1024x1024", quality: "medium", n: 1 });
+        const png = Buffer.from(r.data![0].b64_json!, "base64");
+        const file = `${ORIGINALS}/ai-${slug}.png`;
+        writeFileSync(file, png);
+        await sharpLib(png).resize(640).jpeg({ quality: 80 }).toFile(`${PREVIEWS}/ai-${slug}.jpg`);
+        sel[job.shotId] = {
+          unit: job.unit.key, pixabayId: 0, user: `AI-generated (${model})`, userURL: "", pageURL: "",
+          reason: "AI-generated for a gap the PM approved", visible: [...new Set((job.g.shots?.[job.index]?.things ?? job.g.things) as string[])],
+          source: "ai", file, model, prompt,
+        };
+      } catch (e) {
+        console.warn(`  ${job.shotId}: ${(e as Error).message.slice(0, 120)}`);
+      }
+      if (++done % 5 === 0) {
+        writeFileSync(SELECTIONS, JSON.stringify(sortKeys(sel), null, 1) + "\n");
+        console.log(`  ${done} generated`);
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: 4 }, worker));
+  writeFileSync(SELECTIONS, JSON.stringify(sortKeys(sel), null, 1) + "\n");
+  console.log(`generate: done`);
+}
+
 // ---- The PM's contact sheet --------------------------------------------------------------------
 
 function sheet() {
@@ -371,13 +496,17 @@ function sheet() {
     const s = sel[shotId];
     if (!s) return `<figure class="gap ${big ? "big" : ""}"><div>GAP</div><figcaption>${shotId}</figcaption></figure>`;
     const v = verdicts[`${s.unit}::${s.pixabayId}`];
+    if (s.source === "ai") {
+      const slug = shotId.replace(/[^a-z0-9]+/gi, "-");
+      return `<figure class="${big ? "big" : ""} ai"><img src="preview/ai-${slug}.jpg" loading="lazy"><figcaption><b>${shotId}</b><br><span class="tag">AI-generated</span> ${s.model}<br><i>${s.prompt?.slice(0, 140)}…</i></figcaption></figure>`;
+    }
     return `<figure class="${big ? "big" : ""}"><a href="${s.pageURL}" target="_blank"><img src="preview/${s.pixabayId}.jpg" loading="lazy"></a><figcaption><b>${shotId}</b><br>#${s.pixabayId} · ${s.user}<br><i>${v?.reason ?? ""}</i></figcaption></figure>`;
   };
   let html = `<!doctype html><meta charset="utf-8"><title>Contact sheet — Riya's library</title><style>
     body{font:14px system-ui;margin:24px;color:#222} h2{margin-top:32px} .grid{display:flex;flex-wrap:wrap;gap:12px}
     figure{margin:0;width:200px} figure.big{width:420px} img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#eee}
     figcaption{font-size:12px;color:#555;margin-top:4px} .gap div{aspect-ratio:1;display:grid;place-items:center;background:#fde;border-radius:6px;font-weight:700}
-    .note{background:#f4f6fb;padding:12px 16px;border-radius:8px}</style>
+    .note{background:#f4f6fb;padding:12px 16px;border-radius:8px} .ai img{outline:3px solid #b18cf5} .tag{background:#efe7ff;color:#5b2bb5;padding:1px 6px;border-radius:6px;font-weight:600}</style>
     <h1>Contact sheet — Riya's library</h1>
     <p class="note">Review the <b>targets</b> first: each must match its memory card. For any photo you don't like, note its shot id and I'll swap it. Click a photo to open it on Pixabay.</p>
     <h2>Targets (what testers see in the memory moment)</h2><div class="grid">`;
@@ -397,6 +526,7 @@ async function download() {
   mkdirSync(ORIGINALS, { recursive: true });
   const sel = readJson<SelectionFile>(SELECTIONS, {});
   for (const s of Object.values(sel)) {
+    if (s.source === "ai") continue;
     const path = `${ORIGINALS}/${s.pixabayId}.jpg`;
     if (existsSync(path)) continue;
     const res = await pixabay({ id: String(s.pixabayId) });
@@ -417,13 +547,14 @@ const [cmd, arg] = process.argv.slice(2);
 const run: Record<string, () => unknown> = {
   search,
   refill,
+  generate,
   vision: () => vision(arg ? Number(arg) : undefined),
   select,
   sheet,
   download,
 };
 if (!run[cmd]) {
-  console.error("usage: npx tsx scripts/photos.ts search | refill | vision [perUnit|0=all] | select | sheet | download");
+  console.error("usage: npx tsx scripts/photos.ts search | refill | vision [perUnit|0=all] | select | generate | sheet | download");
   process.exit(1);
 }
 Promise.resolve(run[cmd]()).catch((e) => {

@@ -32,7 +32,7 @@ const withPhotos = process.argv.includes("--with-photos");
 
 // Real photos (P5): a stock shot uses its approved Pixabay photo when the pipeline
 // has selected AND downloaded it (scripts/photos.ts); otherwise it keeps a placeholder.
-type Selection = { pixabayId: number; user: string; pageURL: string; visible?: string[] };
+type Selection = { pixabayId: number; user: string; pageURL: string; visible?: string[]; source?: "pixabay" | "ai"; file?: string; model?: string };
 const selections: Record<string, Selection> = existsSync("scripts/plan/selections.json")
   ? JSON.parse(readFileSync("scripts/plan/selections.json", "utf8"))
   : {};
@@ -40,7 +40,7 @@ const WHERE_VISIBLE_TAGS = new Set(["candles"]); // mirrors scripts/photos.ts WH
 const originalOf = (key: string) => {
   if (!withPhotos) return null;
   const s = selections[key];
-  const path = s ? `scripts/cache/original/${s.pixabayId}.jpg` : "";
+  const path = s ? (s.source === "ai" && s.file ? s.file : `scripts/cache/original/${s.pixabayId}.jpg`) : "";
   return s && existsSync(path) ? { ...s, path } : null;
 };
 
@@ -148,7 +148,14 @@ const items: Item[] = drafts.map((d, n) => {
     title: d.title,
     caption: d.caption,
     shotId: d.shotId,
-    ...(real ? { credit: { source: "pixabay" as const, id: real.pixabayId, photographer: real.user, url: real.pageURL } } : {}),
+    ...(real
+      ? {
+          credit:
+            real.source === "ai"
+              ? { source: "ai" as const, id: real.model ?? "ai", photographer: `AI-generated (${real.model})`, url: "" }
+              : { source: "pixabay" as const, id: real.pixabayId, photographer: real.user, url: real.pageURL },
+        }
+      : {}),
   };
 });
 const stockCount = drafts.filter((d) => d.stock).length;
