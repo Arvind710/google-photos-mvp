@@ -12,7 +12,7 @@ import { AskGlyph } from "./AskGlyph";
  * "Create" isn't built: rendered, not tappable.
  */
 /** Routes switch on as their phase ships; until then the control is visible but inert (architecture §5). */
-const BUILT = new Set(["/", "/search"]);
+const BUILT = new Set(["/", "/search", "/collections"]);
 
 export function TabBar() {
   const path = usePathname();

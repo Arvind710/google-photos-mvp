@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AccountSheet } from "@/components/settings/AccountSheet";
 import { PhotosHeader } from "@/components/shell/PhotosHeader";
 import { TabBar } from "@/components/shell/TabBar";
+import { TopFade } from "@/components/shell/TopFade";
 import { Viewer } from "@/components/viewer/Viewer";
 import { newestFirst } from "@/lib/library";
 import { DatePill } from "./DatePill";
@@ -19,6 +20,7 @@ export function PhotosTab() {
       <Memories />
       <PhotoGrid items={newestFirst} />
       <DatePill />
+      <TopFade />
       <TabBar />
       <Viewer />
       {account && <AccountSheet onClose={() => setAccount(false)} />}
