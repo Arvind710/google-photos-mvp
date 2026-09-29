@@ -27,6 +27,12 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* The page fills the column and grows with its content; it must never shrink
+   to the frame's height, or a long page overflows its own background. */
+.device-viewport > main {
+  flex: 1 0 auto;
+}
+
 /* The drawn status bar exists only inside the desktop frame; a phone draws its own. */
 .frame-status-bar {
   display: none;

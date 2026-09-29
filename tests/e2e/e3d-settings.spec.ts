@@ -60,3 +60,15 @@ test.describe("E3 · Account sheet and settings", () => {
     await expect(inert).toHaveAttribute("aria-checked", "true");
   });
 });
+
+test.describe("E3 · long pages", () => {
+  test.use({ viewport: { width: 1280, height: 720 } });
+  test("a page taller than the frame keeps its background all the way down", async ({ page }) => {
+    await page.goto("/settings/preferences");
+    const [main, content] = await page.evaluate(() => {
+      const m = document.querySelector("main")!;
+      return [m.getBoundingClientRect().height, m.scrollHeight];
+    });
+    expect(main).toBeGreaterThanOrEqual(content - 1);
+  });
+});
