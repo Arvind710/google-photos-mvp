@@ -10,7 +10,7 @@ const DIR = "node_modules/@material-symbols/svg-400/outlined";
 const ICONS: Record<string, string> = {
   add: "add", bell: "notifications", search: "search", close: "close", back: "arrow_back_ios_new",
   more: "more_horiz", history: "history", clear: "cancel", textScan: "document_scanner", screenshot: "screenshot_frame",
-  animation: "animation", document: "description", selfie: "account_box", star: "star", share: "ios_share",
+  animation: "auto_awesome_motion", document: "description", selfie: "account_box", star: "star", share: "ios_share",
   edit: "tune", bin: "delete", info: "info", archive: "archive", cast: "cast", download: "download", pencil: "edit",
   place: "location_on", calendar: "calendar_month", backedUp: "cloud_done", filter: "filter_list", check: "check",
   chevronRight: "chevron_right", expandMore: "keyboard_arrow_down", expandLess: "keyboard_arrow_up", photo: "photo",

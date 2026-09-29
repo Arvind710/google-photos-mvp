@@ -34,6 +34,8 @@
   --switch-off-knob: #747775;       /* §2 */
   --badge-red: #e5484d;             /* §3: dot on the + button */
   --avatar-bg: #465560;             /* §3: account avatar disc */
+  --badge-lamp: #f2b72e;            /* §4.4: no-results lamp */
+  --lamp-cone: #fbeec4;             /* §4.4: lamp light cone */
   --viewer-bg: #000000;             /* §7 */
   --image-placeholder: #e8eaed;     /* missing-image grey (edgecase §9) */
   --ground: #eef0f3;                /* desktop ground behind the phone */
