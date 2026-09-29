@@ -11,7 +11,7 @@ import type { Item } from "@/lib/engine/types";
  */
 export const BEST_MATCH_TILES = 8;
 
-export function Results({ ranked }: { ranked: Item[] }) {
+export function Results({ ranked, variant = "classic", related = [], onRelated }: { ranked: Item[]; variant?: "classic" | "ask"; related?: { label: string; query: string }[]; onRelated?: (q: string) => void }) {
   const { openViewer } = useApp();
   const overflow = ranked.length > BEST_MATCH_TILES;
   const best = overflow ? ranked.slice(0, BEST_MATCH_TILES - 1) : ranked;
@@ -21,7 +21,11 @@ export function Results({ ranked }: { ranked: Item[] }) {
 
   return (
     <div data-testid="results">
-      <h2 className="px-[16px] pb-[14px] pt-[18px] text-[22px] leading-[28px] text-text-title">Best match</h2>
+      {variant === "classic" ? (
+        <h2 className="px-[16px] pb-[14px] pt-[18px] text-[22px] leading-[28px] text-text-title">Best match</h2>
+      ) : (
+        <div className="h-[16px]" />
+      )}
       <div className="grid grid-cols-4 gap-[var(--grid-gap)]" data-section="best">
         {best.map((it, i) => (
           <Tile key={it.id} item={it} onClick={() => openViewer(rankedIds, i)} />
@@ -40,6 +44,16 @@ export function Results({ ranked }: { ranked: Item[] }) {
           </button>
         )}
       </div>
+      {variant === "ask" && related.length > 0 && (
+        <div className="flex items-center gap-[10px] px-[16px] pt-[18px]">
+          <span className="text-[15px] text-text-primary">Related</span>
+          {related.map((r) => (
+            <button key={r.label} type="button" onClick={() => onRelated?.(r.query)} className="rounded-full bg-tile-neutral px-[14px] py-[8px] text-[15px] text-text-primary">
+              {r.label}
+            </button>
+          ))}
+        </div>
+      )}
       <h2 className="px-[16px] pb-[14px] pt-[26px] text-[22px] leading-[28px] text-text-title">Recent</h2>
       <div className="grid grid-cols-4 gap-[var(--grid-gap)]" data-section="recent">
         {recent.map((it, i) => (
