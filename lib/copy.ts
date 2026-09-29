@@ -45,6 +45,7 @@ export const COPY = {
   "results.best": "Best matches first",
   "results.narrow": "Narrow it:",
   "results.countPlain": "{N} results",
+  "results.countPlainOne": "1 result",
   "results.nonePlain": "No results",
 
   "explore.try": "Try:",
