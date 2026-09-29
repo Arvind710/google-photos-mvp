@@ -28,6 +28,6 @@ describe("P0 foundations", () => {
   });
 
   it("encodes the production URL that goes in the deck", () => {
-    expect(QR_URL).toBe("https://google-photos-mvp.vercel.app");
+    expect(QR_URL).toBe("https://google-photos-pinpoint.vercel.app");
   });
 });

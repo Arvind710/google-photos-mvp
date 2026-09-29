@@ -76,7 +76,7 @@ P0 scaffold ──▶ P1 library (placeholder) ──▶ P2 engine ──▶ P4 
 
 | # | Input | Needed by | Blocks |
 |---|---|---|---|
-| 1 | ~~GitHub repo name and Vercel project name~~. **Settled 30 Sep:** repo `Arvind710/google-photos-mvp` (private), Vercel project `google-photos-mvp` → **https://google-photos-mvp.vercel.app**. The URL goes into the deck once and never changes. | P0 | Everything |
+| 1 | ~~GitHub repo name and Vercel project name~~. **Settled 30 Sep:** repo `Arvind710/google-photos-mvp` (private), Vercel project `google-photos-mvp` → **https://google-photos-pinpoint.vercel.app**. The URL goes into the deck once and never changes. | P0 | Everything |
 | 2 | **`OPENAI_API_KEY`** from a separate project with a **$10 hard monthly budget limit**, and **`PEXELS_API_KEY`** (free) | Start of P1 | P5a, P5b |
 | 3 | **iOS screenshots, batch 1:** the Photos tab (top, and scrolled with date headers), Search landing, search while typing, results, no results, the Ask Photos bar and its states | **Noon Thu 1 Oct** | P3 |
 | 4 | **iOS screenshots, batch 2:** the viewer, the info sheet swiped up, the account sheet, Collections and one album, any filter chips on results | Evening Thu 1 Oct | P3 |

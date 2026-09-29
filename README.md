@@ -2,7 +2,7 @@
 
 A concept prototype for a product case study: a Google Photos iOS clone with one new search capability, Pinpoint, which helps people who only partly remember a photo find it on their first search. **Not affiliated with or endorsed by Google.** Photos from Pexels; documents are fictional samples.
 
-**Live:** https://google-photos-mvp.vercel.app
+**Live:** https://google-photos-pinpoint.vercel.app
 
 ## Run it
 

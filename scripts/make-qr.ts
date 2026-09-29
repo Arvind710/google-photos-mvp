@@ -11,7 +11,7 @@
 import QRCode from "qrcode";
 import { writeFileSync } from "node:fs";
 
-const URL = "https://google-photos-mvp.vercel.app";
+const URL = "https://google-photos-pinpoint.vercel.app";
 const QUIET = 4;
 
 const qr = QRCode.create(URL, { errorCorrectionLevel: "M" });

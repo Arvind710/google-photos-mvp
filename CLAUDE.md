@@ -38,7 +38,7 @@ Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4, Vitest, Playwri
 - `npm run e2e:prod`: Playwright against production, **one worker**
 - `npm run qr`: regenerates the QR for the production URL (only if the URL changes, which it must not)
 
-**Live at https://google-photos-mvp.vercel.app** (Vercel project `google-photos-mvp`, repo `Arvind710/google-photos-mvp`, private). A push to `main` deploys to production unattended, so **`main` must always be demo-able**.
+**Live at https://google-photos-pinpoint.vercel.app** (Vercel project `google-photos-mvp`, repo `Arvind710/google-photos-mvp`, private). A push to `main` deploys to production unattended, so **`main` must always be demo-able**.
 
 ## Rules that govern every change (`implementationplan.md` §1)
 

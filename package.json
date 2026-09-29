@@ -14,7 +14,7 @@
     "test": "npm run typecheck && npm run check:static && npm run test:unit && npm run test:e2e",
     "test:unit": "vitest run && TZ=America/Los_Angeles vitest run",
     "test:e2e": "playwright test",
-    "e2e:prod": "EVAL_BASE_URL=https://google-photos-mvp.vercel.app playwright test --workers=1",
+    "e2e:prod": "EVAL_BASE_URL=https://google-photos-pinpoint.vercel.app playwright test --workers=1",
     "qr": "tsx scripts/make-qr.ts"
   },
   "dependencies": {

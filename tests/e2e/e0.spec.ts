@@ -38,7 +38,7 @@ test.describe("E0 · scaffold", () => {
       const frame = await page.getByTestId("device-frame").boundingBox();
       expect(Math.round(frame?.width ?? 0)).toBe(390);
       await page.getByTestId("qr-toggle").click();
-      await expect(page.getByTestId("qr-code")).toHaveAttribute("aria-label", /google-photos-mvp\.vercel\.app/);
+      await expect(page.getByTestId("qr-code")).toHaveAttribute("aria-label", /google-photos-pinpoint\.vercel\.app/);
     });
   }
 });

@@ -39,7 +39,8 @@ Every deviation from the spec (`Docs/10_pinpoint_prototype_spec.md`) and every j
 
 | Date | Phase | Decision | Reason |
 |---|---|---|---|
-| 30 Sep 2026 | P0 | Repo `Arvind710/google-photos-mvp` (private); Vercel project `google-photos-mvp` → https://google-photos-mvp.vercel.app | Settled by the PM. The URL goes in the deck once and never changes. |
+| 30 Sep 2026 | P0 | Repo `Arvind710/google-photos-mvp` (private); Vercel project `google-photos-mvp`. **Production URL: https://google-photos-pinpoint.vercel.app**, attached as a project domain so every push to `main` updates it. | The PM chose `google-photos-mvp.vercel.app`, but that name belongs to another Vercel account (it serves an unrelated app, "Moments"), and Vercel refused the alias. The PM then chose `google-photos-pinpoint`. The URL goes in the deck once and never changes. |
+| 30 Sep 2026 | P0 | `vercel.json` declares `framework: nextjs`. | A project created with `vercel project add` defaulted to the "Other" preset and served `public/` (no page → 404) even though the build succeeded. Declaring it in the repo means no dashboard setting can drift. |
 | 30 Sep 2026 | P0 | **Google Sans** itself is self-hosted through `next/font/google` (weights 400/500/700). No fallback-metric font is generated (Next has none for it). | It's available on Google Fonts, so the real typeface costs nothing at runtime. To be confirmed against the iOS capture at P3. |
 | 30 Sep 2026 | P0 | Tokens are Material 3 baseline values, each marked PROVISIONAL, until `reference-capture.md` exists. | Something has to render before P3; nothing is presented as verified. |
 | 30 Sep 2026 | P0 | The P0 page is a blank surface, not an empty tab bar as `implementationplan.md` §4 says. | Rule I6: no shell element before its screenshot. A guessed tab bar would be a reconstructed value. |
