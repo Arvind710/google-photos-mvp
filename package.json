@@ -1,0 +1,40 @@
+{
+  "name": "google-photos-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pinpoint — a Google Photos iOS clone with one new search capability, for a product case study",
+  "scripts": {
+    "dev": "next dev",
+    "build": "npm run check:static && next build && npm run check:keys",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "check:static": "tsx scripts/checks/static.ts",
+    "check:keys": "tsx scripts/checks/keys.ts",
+    "test": "npm run typecheck && npm run check:static && npm run test:unit && npm run test:e2e",
+    "test:unit": "vitest run && TZ=America/Los_Angeles vitest run",
+    "test:e2e": "playwright test",
+    "e2e:prod": "EVAL_BASE_URL=https://google-photos-mvp.vercel.app playwright test --workers=1",
+    "qr": "tsx scripts/make-qr.ts"
+  },
+  "dependencies": {
+    "next": "16.3.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.3",
+    "qrcode": "^1.5.4",
+    "@types/qrcode": "^1.5.5",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.12",
+    "typescript": "^5",
+    "vitest": "^4.1.11"
+  }
+}

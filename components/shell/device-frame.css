@@ -1,0 +1,207 @@
+/* Paired with components/shell/DeviceFrame.tsx. Metrics from tokens.css.
+   Carried over from the Myntra MVP, where it was proven in front of leadership. */
+
+.device-ground {
+  min-height: 100dvh;
+  background: var(--surface);
+}
+
+.device-frame {
+  width: 100%;
+  min-height: 100dvh;
+  background: var(--surface);
+}
+
+/*
+ * A flex column with a floor, so a short screen's sticky bottom bar sits on the
+ * bottom of the phone rather than halfway up it. `min-height: 100%` on the page
+ * cannot do this under 640px: the frame's own height is a `min-height`, and a
+ * percentage height resolves against nothing.
+ */
+.device-viewport {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* Hidden unless a phone is held sideways — see the query at the bottom. */
+.rotate-prompt {
+  display: none;
+}
+
+/* ≥ 640px — the phone on a neutral ground. */
+@media (min-width: 640px) {
+  .device-ground {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    background: var(--ground);
+  }
+
+  .device-frame {
+    width: var(--frame-width);
+    min-height: 0;
+    height: var(--frame-height);
+    max-height: calc(100dvh - 64px);
+    border-radius: 28px;
+    box-shadow:
+      0 1px 2px var(--shadow-faint),
+      0 24px 60px var(--shadow-soft);
+    overflow: hidden;
+  }
+
+  .device-viewport {
+    /* Inside the frame the height *is* definite, so the floor above would
+       overshoot it and push the bottom bar past the phone. */
+    min-height: 0;
+    height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/*
+ * A phone held sideways. Rotation is refused, not reflowed (edgecase.md §9).
+ *
+ * All three conditions are load-bearing:
+ *   pointer: coarse    a laptop is landscape by definition and must keep the frame
+ *   orientation        only when actually turned
+ *   max-height: 600px  a phone on its side is 390–430px tall; a tablet on its
+ *                      side is ~750px+ and has room for the frame, so it is
+ *                      deliberately excluded
+ *
+ * Without this the 844px landscape width lands above the 640px breakpoint and
+ * the app draws a phone frame inside the phone, cropped — which reads as a bug
+ * rather than as a design decision.
+ */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
+  .device-ground {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    padding: 24px;
+    background: var(--surface);
+  }
+
+  .device-frame {
+    display: none;
+  }
+
+  .rotate-prompt {
+    display: block;
+    text-align: center;
+    color: var(--text-secondary);
+  }
+
+  .rotate-prompt-icon {
+    width: 32px;
+    height: 32px;
+    color: var(--text-muted);
+  }
+
+  .rotate-prompt-title {
+    margin: 12px 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .rotate-prompt-body {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+}
+
+/*
+ * The QR handoff — paired with components/shell/QrHandoff.tsx.
+ *
+ * Absent below 640px: there is no ground to sit on, and a code offering to open
+ * a link on a phone, shown on that phone, is a tell. Absent in the landscape
+ * refusal too — that state is one sentence on an empty ground, and the only
+ * thing it should say is "rotate".
+ */
+.qr-handoff {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .device-ground {
+    position: relative;
+  }
+
+  .qr-handoff {
+    display: flex;
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .qr-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 14px;
+    border: 1px solid var(--outline-variant);
+    border-radius: 19px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: var(--weight-bold);
+    cursor: pointer;
+  }
+
+  .qr-toggle:hover {
+    color: var(--text-primary);
+    border-color: var(--outline);
+  }
+
+  .qr-glyph {
+    width: 16px;
+    height: 16px;
+    color: var(--text-muted);
+  }
+
+  .qr-card {
+    padding: 14px;
+    border: 1px solid var(--outline-variant);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 8px 24px var(--shadow-soft);
+    text-align: center;
+  }
+
+  /*
+   * The app's near-black text colour; the grid is decoded before shipping
+   * (components/shell/qr-code.ts). 148px is 37 modules × 4px exactly — quiet
+   * zone included — so no module is rounded wider than its neighbour.
+   * `display: block` because an inline SVG sits on the text baseline and would
+   * leave a gap under the code.
+   */
+  .qr-code {
+    display: block;
+    width: 148px;
+    height: 148px;
+    color: var(--text-primary);
+  }
+
+  .qr-url {
+    margin: 10px 0 0;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+}
+
+/* The phone held sideways — see the refusal query above. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
+  .qr-handoff {
+    display: none;
+  }
+}

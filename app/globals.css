@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/*
+ * Tailwind theme extension. Every utility resolves to a custom property in
+ * tokens.css — no literal colours here, so the palette has exactly one place
+ * it can be corrected.
+ */
+@theme inline {
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-surface: var(--surface);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-success: var(--success);
+
+  --font-app: var(--font-app);
+}
+
+/*
+ * Light only (architectureplan.md D10). The projector, the phones and the
+ * reference screenshots must all show the same surfaces.
+ */
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-app);
+  font-weight: var(--weight-regular);
+  color: var(--text-primary);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Focus rings exist for keyboard-driven demoing (architectureplan.md §17). */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/*
+ * A missing image is a grey tile, never a broken-image glyph (edgecase.md §9).
+ * Loaded photos are opaque and cover this completely.
+ */
+img {
+  background: var(--image-placeholder);
+}

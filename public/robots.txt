@@ -1,0 +1,4 @@
+# A public URL for a case-study prototype serves nobody in a search index
+# (architectureplan.md §16).
+User-agent: *
+Disallow: /

@@ -1,0 +1,57 @@
+/*
+ * tokens.css — the single source of truth for colour, type and metrics.
+ *
+ * Every colour in this codebase goes through a token declared here
+ * (`architectureplan.md` §14.2; `evals.md` §6.2 forbids hex literals anywhere
+ * else). Correcting the palette means editing this file and nothing else.
+ *
+ * PROVISIONAL until `Docs/reference-capture.md` exists. The values below are
+ * Google's Material 3 baseline, used only so P0–P2 have something to render;
+ * every one is replaced at P3 by a value sampled from the PM's iOS screenshots,
+ * and each replacement cites the capture section it came from.
+ */
+
+:root {
+  /* ---- Brand · Google blue --------------------------------------------- */
+  --primary: #0b57d0;               /* PROVISIONAL */
+  --on-primary: #ffffff;            /* PROVISIONAL */
+  --primary-container: #d3e3fd;     /* PROVISIONAL */
+  --on-primary-container: #041e49;  /* PROVISIONAL */
+
+  /* ---- Text -------------------------------------------------------------- */
+  --text-primary: #1f1f1f;          /* PROVISIONAL */
+  --text-secondary: #444746;        /* PROVISIONAL */
+  --text-muted: #747775;            /* PROVISIONAL */
+
+  /* ---- Surfaces ---------------------------------------------------------- */
+  --surface: #ffffff;               /* PROVISIONAL */
+  --surface-container: #f0f4f9;     /* PROVISIONAL */
+  --surface-container-high: #e9eef6;/* PROVISIONAL */
+  --outline: #c4c7c5;               /* PROVISIONAL */
+  --outline-variant: #e1e3e1;       /* PROVISIONAL */
+  --ground: #f3f4f6;                /* desktop ground behind the phone frame */
+  --image-placeholder: #e8eaed;     /* missing-image grey (edgecase.md §9) */
+
+  /* ---- Status ------------------------------------------------------------ */
+  --success: #146c2e;               /* PROVISIONAL */
+
+  /* ---- Overlays ---------------------------------------------------------- */
+  --scrim: rgba(0, 0, 0, 0.32);
+  --shadow-faint: rgba(60, 64, 67, 0.15);
+  --shadow-soft: rgba(60, 64, 67, 0.3);
+
+  /* ---- Type -------------------------------------------------------------- */
+  /* Google Sans, self-hosted at build time by next/font (layout.tsx), so no
+     runtime font request. Confirmed against the capture at P3. */
+  --font-app: var(--font-google-sans), -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* ---- Device frame ------------------------------------------------------ */
+  /* Full-bleed under 640px; a 390×844 frame above (architectureplan.md §14.3). */
+  --frame-width: 390px;
+  --frame-height: 844px;
+  --tap-target-min: 44px;
+}

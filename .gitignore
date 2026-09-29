@@ -1,0 +1,30 @@
+# Reference screenshots of the PM's real Google Photos account. Local only.
+Docs/ss/
+
+# OS
+.DS_Store
+*.pem
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+/coverage
+
+# Test artefacts
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Debug logs
+npm-debug.log*
+
+# Env: keys live in Vercel and .env.local, never in git
+.env*
+
+# Vercel
+.vercel

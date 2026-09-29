@@ -1,0 +1,58 @@
+# Pinpoint — working context
+
+A high-fidelity clone of the **Google Photos iOS app** with one new search capability, **Pinpoint**. It helps people who only partly remember a photo turn what they remember into a first search that finds it: sure/maybe chips, a live count against one screen (24), stand-out hints, "Check your guess", and Rescue.
+
+It's for a product case study (Sept 2026 graduation problem, Google Photos Core Experience). It's demoed live to Google Photos executives and tested with at least 3 Assisted Typers. **Fidelity to the real app and a flawless demo path are the primary success criteria.**
+
+**Deadlines:** deploy **Sun 4 Oct 2026**; user tests 4–6 Oct; submission **Wed 7 Oct, 3:59 pm IST**.
+
+## Read these first, in order
+
+1. `Docs/10_pinpoint_prototype_spec.md`: the source spec. **Normative for every number and every string** unless a doc below records a deviation.
+2. `Docs/architectureplan.md` → `Docs/edgecase.md` → `Docs/evals.md` → `Docs/implementationplan.md`: the four planning documents, written in that order before any code.
+3. `Docs/reference-capture.md` (from P3): verified iOS Google Photos facts. **Supersedes any reconstructed value.**
+4. `DECISIONS.md`: every deviation and judgement call. Add to it; never silently deviate.
+
+Research context: `Docs/analysis.md` (simulated survey), `Docs/Sept Problem.pdf`, `Docs/Articulation segmentation- decision tree.pdf`.
+The model this follows is the Myntra MVP at `~/Downloads/Myntra Project MVP` (reused: device frame, QR handoff, image fallback, feature boundary, test configs).
+
+## Where the build stands
+
+| Phase | State |
+|---|---|
+| P0 Scaffold and pipeline | in progress |
+| P1 Library (placeholder) | |
+| P2 Engine | |
+| P3 Google Photos shell (needs iOS screenshots) | |
+| P4 Pinpoint ★ | |
+| P5 Real photos and AI parser | |
+| P6 Test flow, logs, dashboard | |
+| P7 Hardening and release | |
+
+## Stack and commands
+
+Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4, Vitest, Playwright (WebKit + Chromium). `app/tokens.css` is the **only** file with colour values. Google Sans via `next/font`.
+
+- `npm test`: typecheck → static checks → unit (India **and** Los Angeles time zones) → e2e on a local production build
+- `npm run build`: static checks → `next build` → key-leak scan (from P1, also `validate-library` and `validate-tasks`)
+- `npm run e2e:prod`: Playwright against production, **one worker**
+- `npm run qr`: regenerates the QR for the production URL (only if the URL changes, which it must not)
+
+**Live at https://google-photos-mvp.vercel.app** (Vercel project `google-photos-mvp`, repo `Arvind710/google-photos-mvp`, private). A push to `main` deploys to production unattended, so **`main` must always be demo-able**.
+
+## Rules that govern every change (`implementationplan.md` §1)
+
+- Every phase ends **deployed**, with its **eval green** (`evals.md` §10), a **claude-in-chrome check** on production at 390×844 (`evals.md` §6.6), and a **tag**.
+- **Don't guess the shell.** No shell screen before its screenshots are in `reference-capture.md`; ask the PM for any missing screen.
+- **Computed, never authored.** Nothing is special-cased per demo query or task. The static check fails the build if a task target appears in search code.
+- **Both versions interpret words identically.** Today's search and Pinpoint share the parser and engine; only Pinpoint's UI differs.
+- **No `Date.now()` or `Math.random()`** in `lib/engine`, `lib/parse`, `data/`, or the task schedule. Dates come from each photo's own ISO string (+05:30), never the viewer's time zone.
+- **A visible error is worse than a missing feature.** Pinpoint sits in `FeatureBoundary` and degrades to plain search.
+- **Simplest thing that holds.** Log any simplification in `DECISIONS.md`.
+- **No browser dialogs** (`confirm`, `alert`): they block claude-in-chrome and feel hostile on a phone.
+
+## Waiting on the PM
+
+- iOS screenshots, batch 1 (Photos tab, Search tab: empty / typing / results / no results / Ask bar) by **noon Thu 1 Oct**; batch 2 (viewer, info sheet, account sheet, Collections, filter chips) that evening.
+- `OPENAI_API_KEY` (a separate project, $10 hard limit) and `PEXELS_API_KEY` at the start of P1.
+- Recruiting at least 3 Assisted Typers for 4–6 Oct.
