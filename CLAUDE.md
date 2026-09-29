@@ -21,7 +21,7 @@ The model this follows is the Myntra MVP at `~/Downloads/Myntra Project MVP` (re
 | Phase | State |
 |---|---|
 | P0 Scaffold and pipeline | **done**, tagged `p0-scaffold`. Eval E0 green: 12/12 e2e against production, push-to-deploy proven, 0 console errors |
-| P1 Library (placeholder) | |
+| P1 Library (placeholder) | **done**, tagged `p1-library`. Eval E1 green: validate-library (all §6.5 clusters and dated rules, targets, content, tagging, lock) in the Vercel build; 16/16 e2e against production |
 | P2 Engine | |
 | P3 Google Photos shell (needs iOS screenshots) | |
 | P4 Pinpoint ★ | |
@@ -34,7 +34,8 @@ The model this follows is the Myntra MVP at `~/Downloads/Myntra Project MVP` (re
 Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4, Vitest, Playwright (WebKit + Chromium). `app/tokens.css` is the **only** file with colour values. Google Sans via `next/font`.
 
 - `npm test`: typecheck → static checks → unit (India **and** Los Angeles time zones) → e2e on a local production build
-- `npm run build`: static checks → `next build` → key-leak scan (from P1, also `validate-library` and `validate-tasks`)
+- `npm run build`: static checks → `validate-library` → `next build` → key-leak scan (from P2, also `validate-tasks`)
+- `npm run library`: rebuild `data/library.json` and images from `scripts/plan/` (deterministic; commit the result)
 - `npm run e2e:prod`: Playwright against production, **one worker**
 - `npm run qr`: regenerates the QR for the production URL (only if the URL changes, which it must not)
 
