@@ -65,6 +65,7 @@ test.describe("E5 · AI parser", () => {
   });
 
   test("criterion 13: with the AI off, search works and Under the hood says so", async ({ page }) => {
+    test.skip(!!process.env.EVAL_BASE_URL, "production has the AI on");
     await open(page, "/search?v=pinpoint&explore=1");
     await page.getByTestId("search-input").fill("the photo rohan sent me");
     await expect(page.getByTestId("status-line")).toContainText("Not found in any photo: sent");

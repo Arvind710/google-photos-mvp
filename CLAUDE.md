@@ -25,7 +25,7 @@ The model this follows is the Myntra MVP at `~/Downloads/Myntra Project MVP` (re
 | P2 Engine | **done**, tagged `p2-engine`. 103 unit tests in two time zones; validate-tasks 52/52 incl. reachability (every failing query → target in 1 tap); sweep of 103 queries committed |
 | P3 Google Photos shell | **done**, tagged `p3-shell`. Photos tab + viewer, classic search, Ask mode (D24), account sheet → Settings → Preferences → Gemini features with the **Pinpoint · Labs** switch (D28), Collections + album page. 60 e2e green; Chrome checks in `evals/chrome/p3a.md`, `p3.md` |
 | P4 Pinpoint ★ | **done**, tagged `p4-demoable`. Chips (D13), live count, hints, More details, check, Rescue, results (D31), Ask mode, explore bar, Under the hood; D26 first-screen model in `lib/results.ts`, proved by validate-tasks and e2e. 100 e2e green; Chrome check + 5 GIFs in `evals/chrome/p4.md` |
-| P5 Real photos and AI parser | |
+| P5 Real photos and AI parser | **done**, tagged `p5-real`. Contact sheet approved; 368 real photos + 94 rendered documents (`scripts/render-docs.ts`); `/api/parse` on gpt-4.1-mini (golden set 95–100%, `npm run eval:ai`), union merge + grounding rules (DECISIONS P5b); `/about`, `/credits`; flags kept in URLs. 114 e2e green; `evals/chrome/p5.md` |
 | P6 Test flow, logs, dashboard | |
 | P7 Hardening and release | |
 
@@ -38,6 +38,8 @@ Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4, Vitest, Playwri
 - `npm run sweep`: regenerate `evals/sweep.md` (103 queries in both versions). `npm test` fails if it's stale, so review the diff and commit it
 - `npm run library`: rebuild `data/library.json` and images from `scripts/plan/` (deterministic; commit the result)
 - `npm run e2e:prod`: Playwright against production, **one worker**
+- `npm run eval:ai -- <model…>`: the AI golden set (40 queries) against the real model; costs a few cents
+- `npx tsx scripts/render-docs.ts` then `npm run library -- --with-photos`: re-render documents and rebuild the real library
 - `npm run qr`: regenerates the QR for the production URL (only if the URL changes, which it must not)
 
 **Live at https://google-photos-pinpoint.vercel.app** (Vercel project `google-photos-mvp`, repo `Arvind710/google-photos-mvp`, private). A push to `main` deploys to production unattended, so **`main` must always be demo-able**.
@@ -71,5 +73,6 @@ The PM approved (30 Sep) exporting claude-in-chrome GIFs of the demo-critical pa
 ## Waiting on the PM
 
 - ~~iOS screenshots~~: received 30 Sep (iPhone 17, `Docs/ss/`, transcribed in `Docs/reference-capture.md`).
-- Contact-sheet review of the real photos (`scripts/cache/review.html`, local): gates the `--with-photos` rebuild (P5b).
+- ~~Contact-sheet review~~: approved 1 Oct; the library is real (P5b).
+- Google Apps Script deploy for `LOG_WEBHOOK_URL` (P6): I supply `Code.gs` and steps.
 - Recruiting at least 3 Assisted Typers for 4–6 Oct.
