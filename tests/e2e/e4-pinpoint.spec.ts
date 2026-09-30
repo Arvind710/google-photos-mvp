@@ -59,6 +59,15 @@ test.describe("E4 · Pinpoint", () => {
     await expect(chips(page)).toHaveText(["Rohan's wedding", "Haldi", "dance"]);
   });
 
+  test("the chip bar's input never autocorrects or zooms, as in today's search (edgecase §10, evals §7.5)", async ({ page }) => {
+    await open(page);
+    const el = input(page);
+    for (const [attr, value] of [["autocorrect", "off"], ["autocapitalize", "off"], ["spellcheck", "false"], ["enterkeyhint", "search"]]) {
+      await expect(el).toHaveAttribute(attr, value);
+    }
+    expect(await el.evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(16);
+  });
+
   test("a tap right after typing lands, even when the chips wrap onto more lines (P6 fix)", async ({ page }) => {
     await open(page);
     await input(page).fill("rohan wedding sangeet dance "); // committed: three chips, the caret on its own line

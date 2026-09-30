@@ -27,7 +27,7 @@ The model this follows is the Myntra MVP at `~/Downloads/Myntra Project MVP` (re
 | P4 Pinpoint ★ | **done**, tagged `p4-demoable`. Chips (D13), live count, hints, More details, check, Rescue, results (D31), Ask mode, explore bar, Under the hood; D26 first-screen model in `lib/results.ts`, proved by validate-tasks and e2e. 100 e2e green; Chrome check + 5 GIFs in `evals/chrome/p4.md` |
 | P5 Real photos and AI parser | **done**, tagged `p5-real`. Contact sheet approved; 368 real photos + 94 rendered documents (`scripts/render-docs.ts`); `/api/parse` on gpt-4.1-mini (golden set 95–100%, `npm run eval:ai`), union merge + grounding rules (DECISIONS P5b); `/about`, `/credits`; flags kept in URLs. 114 e2e green; `evals/chrome/p5.md` |
 | P6 Test flow, logs, dashboard | **done**, tagged `p6-harness`. `/test?p=n` (runs the same SearchView in an isolated store; no version names), every §13.2 event + first-screen visibility measured in the browser, localStorage + Resume, `/api/log` → webhook, `/dashboard` (outside the phone frame, `app/(phone)` route group), `evals/targets.json`. Five hand-checked bot sessions (`e6-bots`). First-search success: first screen headline, rank ≤ 24 beside it (DECISIONS P6). 133 e2e + 143 unit green; `evals/chrome/p6.md`. Webhook URL and a neutral tester host still with the PM |
-| P7 Hardening and release | |
+| P7 Hardening and release | **nearly done** (not yet tagged: the final production Chrome/GIF pass is left, then tag `v1.0-demo`; see 3.md). Offline-safe search navigation (history.pushState), lost-tap fixes, budgets in every build, route crawl, cold open on Fast 4G, offline beats, `Docs/walkthrough.md` + `npm run walkthrough` (iPhone 13 / SE, Pixel 7, desktop × two time zones). Release gate cross-referenced in `evals/chrome/p7.md`. Left for the PM: real-device runs, the pilot, rehearsals |
 
 ## Stack and commands
 
@@ -38,6 +38,8 @@ Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4, Vitest, Playwri
 - `npm run sweep`: regenerate `evals/sweep.md` (103 queries in both versions). `npm test` fails if it's stale, so review the diff and commit it
 - `npm run library`: rebuild `data/library.json` and images from `scripts/plan/` (deterministic; commit the result)
 - `npm run e2e:prod`: Playwright against production, **one worker**
+- `npm run walkthrough`: the demo beats against production before every showing
+- `npm run budgets`: JS / library / thumbnail budgets (also runs at the end of `npm run build`)
 - `npm run eval:ai -- <model…>`: the AI golden set (40 queries) against the real model; costs a few cents
 - `npx tsx scripts/render-docs.ts` then `npm run library -- --with-photos`: re-render documents and rebuild the real library
 - `npm run qr`: regenerates the QR for the production URL (only if the URL changes, which it must not)

@@ -61,8 +61,11 @@ for (const timezoneId of ["Asia/Kolkata", "America/Los_Angeles"]) {
       await type(page, "goa sunset 2022");
       await page.goto("/?account=1");
       await page.getByTestId("row-settings").click();
+      await expect(page).toHaveURL(/\/settings(\?|$)/);
       await page.getByTestId("row-preferences").click();
+      await expect(page).toHaveURL(/\/settings\/preferences/);
       await page.getByTestId("row-gemini").click();
+      await expect(page).toHaveURL(/\/settings\/gemini/);
       await page.getByTestId("switch-pinpoint").click();
       await expect(page.getByTestId("switch-pinpoint")).toHaveAttribute("aria-checked", "true");
       await page.goto("/search?v=pinpoint");

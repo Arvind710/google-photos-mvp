@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 import { BackIcon, ChevronRightIcon } from "@/components/icons";
 import { RoundButton } from "@/components/shell/RoundButton";
+import { TopFade } from "@/components/shell/TopFade";
 
 /**
  * Settings pages (capture §8): a round back button, then either a large title
@@ -23,6 +24,7 @@ export function SettingsPage({ title, back, inline = false, children }: { title:
       </div>
       {!inline && <h1 className="px-[16px] pb-[26px] pt-[20px] text-[34px] leading-[40px] text-text-primary">{title}</h1>}
       <div className={`px-[16px] ${inline ? "pt-[18px]" : ""}`}>{children}</div>
+      <TopFade ground={inline ? "surface" : "settings"} />
     </main>
   );
 }
