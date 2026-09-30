@@ -9,6 +9,7 @@ import { valueKey } from "@/lib/engine/index";
 import type { Value } from "@/lib/engine/types";
 import { library, pl } from "@/lib/library";
 import { useBackToClose } from "@/lib/useBackToClose";
+import { lastStatus } from "@/lib/parse/client";
 import type { PP } from "./usePinpoint";
 
 
@@ -44,7 +45,7 @@ export function UnderTheHood({ pp, onClose }: { pp: PP; onClose: () => void }) {
         </div>
 
         <Section title="1 · Parser">
-          <p data-testid="hood-parser">Local parser · AI parser off</p>
+          <p data-testid="hood-parser">{parserLine(pp)}</p>
           <Table
             head={["facet", "values", "certainty", "origin", "label"]}
             rows={terms.map((t) => [t.facet, t.values.map(show).join(" | "), t.certainty, t.origin, t.label])}
@@ -105,6 +106,15 @@ export function UnderTheHood({ pp, onClose }: { pp: PP; onClose: () => void }) {
       </div>
     </div>
   );
+}
+
+/** Parser status (spec §9.10.1): the AI's model and time if its reading is applied, else why not. */
+function parserLine(pp: PP): string {
+  const ai = pp.compose.ai;
+  if (ai && ai.text.trim() === pp.compose.rawText.trim()) return `AI (${ai.model}, ${ai.ms} ms) + local`;
+  if (lastStatus.status === "off") return "Local parser · AI parser off";
+  if (lastStatus.status === "failed") return "AI failed → local";
+  return "Local parser (the AI is asked only when a word is left over or the text is long)";
 }
 
 function Section({ title, children }: { title: string; children: ReactNode }) {

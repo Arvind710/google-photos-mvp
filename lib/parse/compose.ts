@@ -17,6 +17,10 @@ import { resolveQuery, type Query } from "../engine/search";
 import { applyRescue, type RescueAction } from "../engine/rescue";
 import type { PreparedLibrary } from "../engine/index";
 import type { Term } from "../engine/types";
+import { mergeAI, type AIResult } from "./ai";
+
+/** An AI reading of one exact text, taken when `edits` manual edits had been made (D17). */
+export type AIParse = AIResult & { text: string; edits: number; model: string; ms: number };
 
 export type Override = { term?: Term; removed?: true };
 export type ComposeState = {
@@ -24,6 +28,10 @@ export type ComposeState = {
   overrides: Record<string, Override>;
   added: Term[];
   escalated: string[];
+  /** the AI's reading of the text, if one arrived in time and is still fresh (spec §8.5, D17) */
+  ai?: AIParse;
+  /** manual chip edits so far: an AI answer requested before the latest edit is dropped */
+  edits?: number;
 };
 
 export const EMPTY_COMPOSE: ComposeState = { rawText: "", overrides: {}, added: [], escalated: [] };
@@ -38,7 +46,9 @@ export type Derived = Query & {
 };
 
 export function derive(state: ComposeState, pl: PreparedLibrary): Derived {
-  const q = resolveQuery(state.rawText, pl);
+  const local = resolveQuery(state.rawText, pl);
+  // The AI's reading applies only to the exact text it read.
+  const q = state.ai && state.ai.text.trim() === state.rawText.trim() ? mergeAI(local, state.ai, state.rawText) : local;
   const typed: Derived["typed"] = [];
   q.terms.forEach((t, i) => {
     const o = state.overrides[t.id];
@@ -59,17 +69,20 @@ export function derive(state: ComposeState, pl: PreparedLibrary): Derived {
 
 // ---- Actions ------------------------------------------------------------------------------
 
-const isTyped = (state: ComposeState, pl: PreparedLibrary, id: string) =>
-  resolveQuery(state.rawText, pl).terms.some((t) => t.id === id);
+const isTyped = (state: ComposeState, pl: PreparedLibrary, id: string) => {
+  const { typed } = derive({ ...state, overrides: {} }, pl);
+  return typed.some((t) => t.term.id === id);
+};
 
-/** Change one chip (whether typed or added) by id. */
+/** Change one chip (whether typed or added) by id. Counts as a manual edit (the AI freshness guard). */
 export function updateTerm(state: ComposeState, pl: PreparedLibrary, id: string, next: Term | null): ComposeState {
+  const edits = (state.edits ?? 0) + 1;
   if (isTyped(state, pl, id)) {
     const overrides = { ...state.overrides, [id]: next ? { term: next } : { removed: true as const } };
-    return { ...state, overrides };
+    return { ...state, overrides, edits };
   }
   const added = next ? state.added.map((t) => (t.id === id ? next : t)) : state.added.filter((t) => t.id !== id);
-  return { ...state, added };
+  return { ...state, added, edits };
 }
 
 export function setText(state: ComposeState, rawText: string): ComposeState {
@@ -88,7 +101,7 @@ export function removeTerm(state: ComposeState, pl: PreparedLibrary, term: Term)
 export function addTerm(state: ComposeState, pl: PreparedLibrary, term: Term): ComposeState {
   const current = derive(state, pl).terms.find((t) => t.id === term.id);
   if (current) return current.certainty === term.certainty ? state : updateTerm(state, pl, term.id, { ...current, certainty: term.certainty });
-  return { ...state, added: [...state.added, term] };
+  return { ...state, added: [...state.added, term], edits: (state.edits ?? 0) + 1 };
 }
 
 /** A check sibling or a rescue suggestion replaces a chip's value. */

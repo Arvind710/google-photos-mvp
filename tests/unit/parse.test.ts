@@ -84,6 +84,8 @@ describe("edgecase.md rows (evals.md §4.2)", () => {
     expectTerms("whitebord", [["what", "whiteboard"]]);
   });
   it("…but never 'sent', which has nothing within one edit", () => expectTerms("sent", [], ["sent"]));
+  it("…and never an everyday word: 'each' isn't beach, 'other' isn't mother (P5b)", () =>
+    expectTerms("snow at each other", [["what", "snow"]], ["each", "other"]));
   it("amounts match however they're written (D16)", () => {
     const q = resolveQuery("2450 bill", pl);
     expect(q.terms.map(simplify)).toEqual(want([["text", "2450"], ["what", "bill"]]));

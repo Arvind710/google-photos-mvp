@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  CalendarIcon, CelebrationIcon, CheckIcon, CloseSmallIcon, DocumentIcon, FestivalIcon, PersonIcon, PlaceIcon, SearchIcon, TagIcon, TextFieldsIcon,
+  CalendarIcon, CelebrationIcon, CheckIcon, CloseSmallIcon, DocumentIcon, FestivalIcon, PersonIcon, PlaceIcon, SearchIcon, SparklesIcon, TagIcon, TextFieldsIcon,
 } from "@/components/icons";
 import { COPY } from "@/lib/copy";
 import type { Facet, Term } from "@/lib/engine/types";
@@ -39,6 +39,8 @@ export function Chip({ term, selected, onTap, onRemove }: { term: Term; selected
           {maybe && "~"}
           {term.label}
         </span>
+        {/* A detail the AI read (spec §8.5): the sparkle Google uses for AI-derived UI (architecture §8.1). */}
+        {term.origin === "ai" && <SparklesIcon size={13} aria-label="read by AI" className="shrink-0" />}
       </button>
       {onRemove && (
         <button type="button" onClick={onRemove} aria-label={`Remove ${term.label}`} className="-ml-[2px] grid h-[32px] w-[26px] place-items-center text-on-tonal">

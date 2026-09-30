@@ -91,7 +91,20 @@ export function Viewer({ actions }: { actions?: (itemId: string) => React.ReactN
           </span>
         )}
         {/* eslint-disable-next-line @next/next/no-img-element -- full-size static image, loaded only in the viewer (architecture §15) */}
-        <img key={item.id} src={item.src} alt={item.caption} className="absolute inset-0 h-full w-full bg-transparent object-contain" draggable={false} />
+        <img
+          key={item.id}
+          src={item.src}
+          alt={item.caption}
+          className="absolute inset-0 h-full w-full bg-transparent object-contain"
+          draggable={false}
+          onError={(e) => {
+            // Offline (or a failed load): the thumbnail, upscaled, beats a grey tile (D20).
+            const img = e.currentTarget;
+            if (img.src.endsWith(item.thumb)) return;
+            img.style.content = "";
+            img.src = item.thumb;
+          }}
+        />
         {/* Neighbours load ahead so a swipe is instant (edgecase §11). */}
         {[prev, next].filter(Boolean).map((id) => (
           <link key={id} rel="prefetch" href={itemById(id!)!.src} />

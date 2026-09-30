@@ -1,0 +1,841 @@
+{
+ "note": "evals.md §4.9: messy, hedged and Hinglish queries with the terms expected AFTER the union merge. A value is a string, or a date {year}|{year,month}|{month}. Certainty defaults to sure.",
+ "cases": [
+  [
+   "shaadi wali dance shayad 2023",
+   [
+    [
+     "event",
+     [
+      "Rohan's wedding",
+      "Kavya's wedding"
+     ]
+    ],
+    [
+     "what",
+     [
+      "dance"
+     ]
+    ],
+    [
+     "when",
+     [
+      {
+       "year": 2023
+      }
+     ],
+     "maybe"
+    ]
+   ]
+  ],
+  [
+   "the one where kabir and ananya were throwing snow at each other",
+   [
+    [
+     "who",
+     [
+      "Kabir"
+     ]
+    ],
+    [
+     "who",
+     [
+      "Ananya"
+     ]
+    ],
+    [
+     "what",
+     [
+      "snow"
+     ]
+    ]
+   ]
+  ],
+  [
+   "that bill when the ac guy came, feb or march i think",
+   [
+    [
+     "what",
+     [
+      "ac repair"
+     ]
+    ],
+    [
+     "what",
+     [
+      "bill"
+     ]
+    ],
+    [
+     "when",
+     [
+      {
+       "month": 2
+      },
+      {
+       "month": 3
+      }
+     ],
+     "maybe"
+    ]
+   ]
+  ],
+  [
+   "dawai ka parcha from when i had bukhar",
+   [
+    [
+     "what",
+     [
+      "prescription"
+     ]
+    ]
+   ]
+  ],
+  [
+   "roadmap wala whiteboard",
+   [
+    [
+     "words",
+     [
+      "ROADMAP 2024"
+     ]
+    ],
+    [
+     "what",
+     [
+      "whiteboard"
+     ]
+    ]
+   ]
+  ],
+  [
+   "sunset in goa not sure if 2021 or 22",
+   [
+    [
+     "what",
+     [
+      "sunset"
+     ]
+    ],
+    [
+     "where",
+     [
+      "Goa"
+     ]
+    ],
+    [
+     "when",
+     [
+      {
+       "year": 2021
+      },
+      {
+       "year": 2022
+      }
+     ],
+     "maybe"
+    ]
+   ]
+  ],
+  [
+   "aarav blowing candles",
+   [
+    [
+     "who",
+     [
+      "Aarav"
+     ]
+    ],
+    [
+     "what",
+     [
+      "candles"
+     ]
+    ]
+   ]
+  ],
+  [
+   "goa beach 2022",
+   [
+    [
+     "where",
+     [
+      "Goa"
+     ]
+    ],
+    [
+     "what",
+     [
+      "beach"
+     ]
+    ],
+    [
+     "when",
+     [
+      {
+       "year": 2022
+      }
+     ]
+    ]
+   ]
+  ],
+  [
+   "pics from rohan's shaadi haldi",
+   [
+    [
+     "event",
+     [
+      "Rohan's wedding"
+     ]
+    ],
+    [
+     "subEvent",
+     [
+      "Haldi"
+     ]
+    ]
+   ]
+  ],
+  [
+   "mom and dad diwali",
+   [
+    [
+     "who",
+     [
+      "Mom"
+     ]
+    ],
+    [
+     "who",
+     [
+      "Dad"
+     ]
+    ],
+    [
+     "event",
+     [
+      "Diwali"
+     ]
+    ]
+   ]
+  ],
+  [
+   "manali trip snow probably december 2022",
+   [
+    [
+     "event",
+     [
+      "Manali trip"
+     ]
+    ],
+    [
+     "what",
+     [
+      "snow"
+     ]
+    ],
+    [
+     "when",
+     [
+      {
+       "year": 2022,
+       "month": 12
+      }
+     ],
+     "maybe"
+    ]
+   ]
+  ],
+  [
+   "kabir bday cake",
+   [
+    [
+     "event",
+     [
+      "Kabir's birthday"
+     ]
+    ],
+    [
+     "what",
+     [
+      "cake"
+     ]
+    ]
+   ]
+  ],
+  [
+   "neha birthday 2023",
+   [
+    [
+     "event",
+     [
+      "Neha's birthday"
+     ]
+    ],
+    [
+     "when",
+     [
+      {
+       "year": 2023
+      }
+     ]
+    ]
+   ]
+  ],
+  [
+   "screenshot of payment",
+   [
+    [
+     "what",
+     [
+      "screenshot"
+     ]
+    ],
+    [
+     "what",
+     [
+      "payment"
+     ]
+    ]
+   ]
+  ],
+  [
+   "electricity bill last year",
+   [
+    [
+     "what",
+     [
+      "electricity"
+     ]
+    ],
+    [
+     "what",
+     [
+      "bill"
+     ]
+    ],
+    [
+     "when",
+     [
+      {
+       "year": 2024
+      }
+     ]
+    ]
+   ]
+  ],
+  [
+   "hawa mahal with meera",
+   [
+    [
+     "where",
+     [
+      "Hawa Mahal"
+     ]
+    ],
+    [
+     "who",
+     [
+      "Meera"
+     ]
+    ]
+   ]
+  ],
+  [
+   "holi with sana and arjun",
+   [
+    [
+     "event",
+     [
+      "Holi"
+     ]
+    ],
+    [
+     "who",
+     [
+      "Sana"
+     ]
+    ],
+    [
+     "who",
+     [
+      "Arjun"
+     ]
+    ]
+   ]
+  ],
+  [
+   "pondy beach sunset",
+   [
+    [
+     "where",
+     [
+      "Pondicherry"
+     ]
+    ],
+    [
+     "what",
+     [
+      "beach"
+     ]
+    ],
+    [
+     "what",
+     [
+      "sunset"
+     ]
+    ]
+   ]
+  ],
+  [
+   "gokarna ya goa beach",
+   [
+    [
+     "where",
+     [
+      "Gokarna",
+      "Goa"
+     ]
+    ],
+    [
+     "what",
+     [
+      "beach"
+     ]
+    ]
+   ]
+  ],
+  [
+   "diyas and rangoli at parents home",
+   [
+    [
+     "what",
+     [
+      "diya"
+     ]
+    ],
+    [
+     "what",
+     [
+      "rangoli"
+     ]
+    ],
+    [
+     "where",
+     [
+      "Parents' home"
+     ]
+    ]
+   ]
+  ],
+  [
+   "haldi ki photos, yellow outfits",
+   [
+    [
+     "subEvent",
+     [
+      "Haldi"
+     ]
+    ],
+    [
+     "what",
+     [
+      "yellow"
+     ]
+    ]
+   ]
+  ],
+  [
+   "arjun farewell cake office",
+   [
+    [
+     "event",
+     [
+      "Arjun's farewell"
+     ]
+    ],
+    [
+     "what",
+     [
+      "cake"
+     ]
+    ],
+    [
+     "where",
+     [
+      "Office"
+     ]
+    ]
+   ]
+  ],
+  [
+   "coolair bill",
+   [
+    [
+     "words",
+     [
+      "CoolAir Services"
+     ]
+    ],
+    [
+     "what",
+     [
+      "bill"
+     ]
+    ]
+   ]
+  ],
+  [
+   "kavya wedding pheras",
+   [
+    [
+     "event",
+     [
+      "Kavya's wedding"
+     ]
+    ],
+    [
+     "subEvent",
+     [
+      "Pheras"
+     ]
+    ]
+   ]
+  ],
+  [
+   "cubbon park morning walk",
+   [
+    [
+     "where",
+     [
+      "Cubbon Park"
+     ]
+    ]
+   ]
+  ],
+  [
+   "selfie in white town",
+   [
+    [
+     "what",
+     [
+      "selfie"
+     ]
+    ],
+    [
+     "where",
+     [
+      "White Town"
+     ]
+    ]
+   ]
+  ],
+  [
+   "amer fort jaipur",
+   [
+    [
+     "where",
+     [
+      "Amer Fort"
+     ]
+    ],
+    [
+     "where",
+     [
+      "Jaipur"
+     ]
+    ]
+   ]
+  ],
+  [
+   "college fest stage performance 2019",
+   [
+    [
+     "event",
+     [
+      "College fest"
+     ]
+    ],
+    [
+     "what",
+     [
+      "stage"
+     ]
+    ],
+    [
+     "what",
+     [
+      "performance"
+     ]
+    ],
+    [
+     "when",
+     [
+      {
+       "year": 2019
+      }
+     ]
+    ]
+   ]
+  ],
+  [
+   "weather screenshot manali",
+   [
+    [
+     "what",
+     [
+      "weather"
+     ]
+    ],
+    [
+     "what",
+     [
+      "screenshot"
+     ]
+    ],
+    [
+     "where",
+     [
+      "Manali"
+     ]
+    ]
+   ]
+  ],
+  [
+   "maybe 2020 aarav birthday",
+   [
+    [
+     "when",
+     [
+      {
+       "year": 2020
+      }
+     ],
+     "maybe"
+    ],
+    [
+     "event",
+     [
+      "Aarav's birthday"
+     ]
+    ]
+   ]
+  ],
+  [
+   "chai on fc road in the rain",
+   [
+    [
+     "what",
+     [
+      "chai"
+     ]
+    ],
+    [
+     "where",
+     [
+      "FC Road"
+     ]
+    ],
+    [
+     "what",
+     [
+      "rain"
+     ]
+    ]
+   ]
+  ],
+  [
+   "family pic with papa at jaipur",
+   [
+    [
+     "what",
+     [
+      "family"
+     ]
+    ],
+    [
+     "who",
+     [
+      "Dad"
+     ]
+    ],
+    [
+     "where",
+     [
+      "Jaipur"
+     ]
+    ]
+   ]
+  ],
+  [
+   "ananya's birthday 2022 cake",
+   [
+    [
+     "event",
+     [
+      "Ananya's birthday"
+     ]
+    ],
+    [
+     "when",
+     [
+      {
+       "year": 2022
+      }
+     ]
+    ],
+    [
+     "what",
+     [
+      "cake"
+     ]
+    ]
+   ]
+  ],
+  [
+   "sprint planning whiteboard retro",
+   [
+    [
+     "event",
+     [
+      "Sprint planning"
+     ]
+    ],
+    [
+     "what",
+     [
+      "whiteboard"
+     ]
+    ],
+    [
+     "words",
+     [
+      "RETRO"
+     ]
+    ]
+   ]
+  ],
+  [
+   "khana at cafe indiranagar",
+   [
+    [
+     "what",
+     [
+      "food"
+     ]
+    ],
+    [
+     "where",
+     [
+      "Café, Indiranagar"
+     ]
+    ]
+   ]
+  ],
+  [
+   "tanvi and rohan couple photo",
+   [
+    [
+     "who",
+     [
+      "Tanvi"
+     ]
+    ],
+    [
+     "who",
+     [
+      "Rohan"
+     ]
+    ],
+    [
+     "what",
+     [
+      "couple"
+     ]
+    ]
+   ]
+  ],
+  [
+   "baga beach friends dec 2021",
+   [
+    [
+     "where",
+     [
+      "Baga Beach"
+     ]
+    ],
+    [
+     "what",
+     [
+      "friends"
+     ]
+    ],
+    [
+     "when",
+     [
+      {
+       "year": 2021,
+       "month": 12
+      }
+     ]
+    ]
+   ]
+  ],
+  [
+   "sunsets in pondicherry, 2024 or 2025",
+   [
+    [
+     "what",
+     [
+      "sunset"
+     ]
+    ],
+    [
+     "where",
+     [
+      "Pondicherry"
+     ]
+    ],
+    [
+     "when",
+     [
+      {
+       "year": 2024
+      },
+      {
+       "year": 2025
+      }
+     ]
+    ]
+   ]
+  ],
+  [
+   "2450 wala bill",
+   [
+    [
+     "text",
+     [
+      "2450"
+     ]
+    ],
+    [
+     "what",
+     [
+      "bill"
+     ]
+    ]
+   ]
+  ],
+  [
+   "photo rohan sent me from the airport",
+   [
+    [
+     "who",
+     [
+      "Rohan"
+     ]
+    ]
+   ]
+  ]
+ ]
+}

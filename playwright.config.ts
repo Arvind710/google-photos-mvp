@@ -27,7 +27,9 @@ export default defineConfig({
   webServer: process.env.EVAL_BASE_URL
     ? undefined
     : {
-        command: "npm run build && npx next start --port 3100",
+        // The AI parser is switched off in local runs (criterion 13, and no paid calls
+        // from tests); tests that need it stub /api/parse in the page.
+        command: "npm run build && PARSE_ENABLED=false npx next start --port 3100",
         url: "http://127.0.0.1:3100",
         reuseExistingServer: !process.env.CI,
         timeout: 240_000,

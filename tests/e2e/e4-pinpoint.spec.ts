@@ -148,7 +148,7 @@ test.describe("E4 · Pinpoint", () => {
     await page.getByTestId("hood-button").click();
     const hood = page.getByTestId("under-the-hood");
     await expect(hood.getByTestId("hood-state")).toHaveText("FITS");
-    await expect(hood.getByTestId("hood-parser")).toContainText("AI parser off");
+    await expect(hood.getByTestId("hood-parser")).toContainText("Local parser");
     await expect(hood.getByTestId("hood-ask")).toHaveText("Sunset photos in Goa, maybe around 2022.");
     await expect(hood.getByTestId("hood-regular")).toHaveText("goa sunset");
   });

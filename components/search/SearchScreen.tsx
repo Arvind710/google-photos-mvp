@@ -32,7 +32,8 @@ import { Viewer } from "@/components/viewer/Viewer";
 import { library, pl } from "@/lib/library";
 import { resolveQuery, runSearch } from "@/lib/engine/search";
 import { summarise } from "@/lib/engine/summary";
-import { EMPTY_COMPOSE } from "@/lib/parse/compose";
+import { EMPTY_COMPOSE, derive } from "@/lib/parse/compose";
+import { AI_DEBOUNCE, askAI, needsAI, settleAI } from "@/lib/parse/client";
 import { useApp } from "@/lib/store/AppStore";
 import { BottomPill, GeminiToggle, Shimmer, useShimmer } from "./AskParts";
 import { NoResults } from "./NoResults";
@@ -61,6 +62,7 @@ export function SearchScreen() {
   const q = params.get("q");
   const { version, compose, setCompose, hood, setHood, ask } = useApp();
   const pinpoint = usePinpoint();
+  useAIParse();
 
   // Arriving at results by URL (a submit, a refresh, a shared link): the words
   // are the URL's. Edits made on the results page don't change the URL, so
@@ -81,6 +83,44 @@ export function SearchScreen() {
   );
 }
 
+
+// ---- The AI parser, for both versions (spec §8.5, D17) ------------------------------------------
+
+/**
+ * 700 ms after typing stops, ask the AI about text the local parser couldn't
+ * fully read. The answer merges only if it's still fresh (the store checks).
+ */
+function useAIParse() {
+  const { compose, mergeAI } = useApp();
+  const latest = useRef(compose);
+  useEffect(() => {
+    latest.current = compose;
+  });
+  useEffect(() => {
+    const text = compose.rawText;
+    if (compose.ai?.text.trim() === text.trim() || !needsAI(text)) return;
+    const timer = setTimeout(() => {
+      const edits = latest.current.edits ?? 0;
+      askAI(text, (a) => mergeAI({ ...a, text, edits }));
+    }, AI_DEBOUNCE);
+    return () => clearTimeout(timer);
+  }, [compose.rawText]); // eslint-disable-line react-hooks/exhaustive-deps
+}
+
+/** Wait for the AI (≤ 1.5 s, both versions), then open results. */
+function useShowResults() {
+  const router = useRouter();
+  const { compose, mergeAI, addRecent } = useApp();
+  /** `fresh`: the text was just set as a whole new search (no chip edits yet). */
+  return async (text: string, fresh = false) => {
+    const v = text.trim();
+    if (!v) return;
+    const edits = fresh ? 0 : compose.edits ?? 0;
+    await settleAI(text, (a) => mergeAI({ ...a, text, edits }));
+    addRecent(v);
+    router.push(resultsUrl(text));
+  };
+}
 
 // ---- Shared pieces ------------------------------------------------------------------------------
 
@@ -133,15 +173,13 @@ function Landing({ onPick, ask = false }: { onPick: (q: string) => void; ask?: b
   );
 }
 
-/** Submitting a search: remember it, then open its results. */
+/** Submitting a search in Today's search: the words become the whole search. */
 function useSubmit() {
-  const router = useRouter();
-  const { addRecent } = useApp();
+  const { setCompose } = useApp();
+  const show = useShowResults();
   return (text: string) => {
-    const v = text.trim();
-    if (!v) return;
-    addRecent(v);
-    router.push(resultsUrl(v));
+    setCompose({ ...EMPTY_COMPOSE, rawText: text.trim() });
+    void show(text.trim(), true);
   };
 }
 
@@ -350,12 +388,14 @@ function ResultsHeaderRow() {
 
 function TodayResults({ query }: { query: string }) {
   const router = useRouter();
-  const { ask } = useApp();
+  const { ask, compose } = useApp();
+  // The same reading Pinpoint would use: the local parse, plus the AI's if it read exactly this text (P4).
+  const ai = compose.ai?.text.trim() === query.trim() ? compose.ai : undefined;
   const { result, summary } = useMemo(() => {
-    const parsed = resolveQuery(query, pl);
+    const parsed = ai ? derive({ ...EMPTY_COMPOSE, rawText: query, ai }, pl) : resolveQuery(query, pl);
     const r = runSearch(parsed.terms, pl, { hasText: query.trim().length > 0 });
     return { result: r, summary: summarise(parsed.terms, r.results, library.vocab.cities) };
-  }, [query]);
+  }, [query, ai]);
   const loading = useShimmer(`${ask}:${query}`);
   const [expanded, setExpanded] = useState(false);
   const title = query.charAt(0).toUpperCase() + query.slice(1);
@@ -436,21 +476,20 @@ function AskSummary({ text, expanded, onToggle }: { text: string; expanded: bool
  */
 function PinpointSheet({ pp }: { pp: PP }) {
   const router = useRouter();
-  const { ask, addRecent, setCompose } = useApp();
+  const showResults = useShowResults();
+  const { ask, setCompose } = useApp();
   const [more, setMore] = useState(false);
   const raw = pp.compose.rawText;
   const typed = pp.derived.hasText || pp.derived.terms.length > 0;
 
   const show = () => {
     if (pp.result.N === 0 || !raw.trim()) return;
-    addRecent(raw.trim());
-    router.push(resultsUrl(raw));
+    void showResults(raw);
   };
   const start = (text: string) => setCompose({ ...EMPTY_COMPOSE, rawText: text });
   const pickAndShow = (text: string) => {
     start(text);
-    addRecent(text);
-    router.push(resultsUrl(text));
+    void showResults(text, true);
   };
   const input = <TokenInput pp={pp} onSubmit={show} autoFocus wrap fewer={pp.result.rescue?.kind === "fewer"} className={ask ? "min-h-[56px] flex-1" : "flex-1"} />;
   const panel = <PinpointPanel pp={pp} onShow={show} onMore={() => setMore(true)} />;

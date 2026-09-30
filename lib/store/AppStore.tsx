@@ -7,7 +7,7 @@
  * is always a safe recovery move (edgecase §11).
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, type ReactNode } from "react";
-import { EMPTY_COMPOSE, type ComposeState } from "@/lib/parse/compose";
+import { EMPTY_COMPOSE, type AIParse, type ComposeState } from "@/lib/parse/compose";
 
 export type Version = "today" | "pinpoint";
 
@@ -45,7 +45,8 @@ type Action =
   | { type: "setCompose"; compose: ComposeState; undoFrom?: ComposeState }
   | { type: "undo" }
   | { type: "clearUndo" }
-  | { type: "setHood"; hood: boolean };
+  | { type: "setHood"; hood: boolean }
+  | { type: "mergeAI"; ai: AIParse };
 
 const initial: State = {
   version: "today",
@@ -94,6 +95,12 @@ function reducer(state: State, action: Action): State {
       return { ...state, undo: null };
     case "setHood":
       return { ...state, hood: action.hood };
+    case "mergeAI": {
+      // Fresh only if it read exactly the current text and no chip was edited since (D17).
+      const c = state.compose;
+      if (c.rawText.trim() !== action.ai.text.trim() || (c.edits ?? 0) !== action.ai.edits) return state;
+      return { ...state, compose: { ...c, ai: action.ai } };
+    }
   }
 }
 
@@ -110,6 +117,7 @@ type Store = State & {
   undoRemove: () => void;
   clearUndo: () => void;
   setHood: (hood: boolean) => void;
+  mergeAI: (ai: AIParse) => void;
 };
 
 const Ctx = createContext<Store | null>(null);
@@ -173,6 +181,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
       undoRemove: () => dispatch({ type: "undo" }),
       clearUndo: () => dispatch({ type: "clearUndo" }),
       setHood: (hood) => dispatch({ type: "setHood", hood }),
+      mergeAI: (ai) => dispatch({ type: "mergeAI", ai }),
     }),
     [state, closeViewer],
   );

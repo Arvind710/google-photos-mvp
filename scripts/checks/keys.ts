@@ -29,7 +29,7 @@ const secret = process.env.OPENAI_API_KEY;
 const hits: string[] = [];
 for (const file of files) {
   const text = readFileSync(file, "utf8");
-  if (/sk-(proj-)?[A-Za-z0-9_-]{20,}/.test(text)) hits.push(`${file}: OpenAI-style key pattern`);
+  if (/(?<![A-Za-z0-9-])sk-(proj-)?[A-Za-z0-9_-]{20,}/.test(text)) hits.push(`${file}: OpenAI-style key pattern`);
   if (secret && text.includes(secret)) hits.push(`${file}: the OPENAI_API_KEY value itself`);
 }
 

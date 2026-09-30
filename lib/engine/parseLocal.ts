@@ -18,7 +18,7 @@
  *      whatever remains (≥ 3 letters) is returned as `unmatched`.
  */
 import { DEMO_TODAY } from "./constants";
-import { STOPWORDS } from "./lexicon";
+import { COMMON_WORDS, STOPWORDS } from "./lexicon";
 import { makeTerm, whenLabel, type LexEntry, type PreparedLibrary } from "./index";
 import { editDistance, tokenize, type Token } from "./normalise";
 import type { Facet, Term, Value, WhenValue } from "./types";
@@ -187,7 +187,7 @@ export function parseLocal(text: string, pl: PreparedLibrary): ParseResult {
   // Pass 4a (before hedges, so a corrected typo can take a hedge): the typo step.
   for (let k = 0; k < segs.length; k++) {
     const s = segs[k];
-    if (s.kind !== "word" || STOPWORDS.has(s.text)) continue;
+    if (s.kind !== "word" || STOPWORDS.has(s.text) || COMMON_WORDS.has(s.text)) continue;
     const fixed = correctTypo(pl, s.text);
     if (fixed) segs[k] = { kind: "term", facet: fixed.facet, values: fixed.values, label: fixed.label, maybe: false, start: s.start, end: s.end };
   }

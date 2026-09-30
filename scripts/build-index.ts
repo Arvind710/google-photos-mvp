@@ -270,7 +270,20 @@ mkdirSync("data", { recursive: true });
 writeFileSync("data/library.json", JSON.stringify(library, null, 1) + "\n");
 writeFileSync(
   "data/credits.json",
-  JSON.stringify(items.flatMap((it) => (it.credit ? [{ itemId: it.id, shotId: it.shotId, ...it.credit }] : [])), null, 1) + "\n",
+  JSON.stringify(
+    [
+      ...items.flatMap((it) => (it.credit ? [{ itemId: it.id, shotId: it.shotId, ...it.credit }] : [])),
+      // The People row's portraits (one per person, architecture §11.3).
+      ...PEOPLE.flatMap((name) => {
+        const a = originalOf(`avatar:${name}`);
+        if (!a) return [];
+        const credit = a.source === "ai" ? { source: "ai", id: a.model ?? "ai", photographer: `AI-generated (${a.model})`, url: "" } : { source: "pixabay", id: a.pixabayId, photographer: a.user, url: a.pageURL };
+        return [{ itemId: `avatar:${name}`, shotId: `people/${name.toLowerCase()}`, ...credit }];
+      }),
+    ],
+    null,
+    1,
+  ) + "\n",
 );
 
 // ---- 6. Placeholder images (spec §6.8, placeholder mode) -------------------------------------

@@ -20,6 +20,10 @@ export function Results({ ranked, fits = false, variant = "classic", related = [
 
   return (
     <div data-testid="results">
+      {/* The first photos' full-size images load ahead, so opening one is instant (architecture §15). */}
+      {best.slice(0, 8).map((it) => (
+        <link key={it.id} rel="prefetch" href={it.src} as="image" />
+      ))}
       {variant === "classic" ? (
         <h2 className="px-[16px] pb-[14px] pt-[18px] text-[22px] leading-[28px] text-text-title">Best match</h2>
       ) : (

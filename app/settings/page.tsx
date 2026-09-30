@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BellIcon, CloudUploadIcon, DevicesIcon, GroupIcon, InterestsIcon, PrivacyIcon } from "@/components/icons";
 import { SettingsGroup, SettingsPage, SettingsRow } from "@/components/settings/SettingsPage";
 
@@ -16,7 +17,9 @@ export default function Settings() {
       <p className="px-[16px] pt-[40px] text-[15px] leading-[22px] text-text-primary">
         Version 7.94
         <br />
-        <span data-inert className="underline">About</span>
+        <Link href="/about" className="underline" data-testid="about-link">
+          About
+        </Link>
       </p>
     </SettingsPage>
   );

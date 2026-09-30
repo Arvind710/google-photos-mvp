@@ -117,3 +117,19 @@ export const STOPWORDS = new Set(
 export const SUB_EVENTS = ["Haldi", "Sangeet", "Pheras"] as const;
 
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
+
+/**
+ * Everyday English words the D16 typo step must never "correct": each ≠ beach,
+ * other ≠ mother, then ≠ tent. Not stopwords (they're kept, and named if they
+ * find nothing); they just aren't typos of the vocabulary (P5b finding).
+ */
+export const COMMON_WORDS = new Set(
+  (
+    "each other then than them they their there here were what which while with without about after again also always " +
+    "another around because been before being below between both came come could does done down during every from gave " +
+    "give goes going gone good great have having into just know last least like little long look made make many more most " +
+    "much must near never next once only other over same some something still such sure take taken than that those though " +
+    "thought through time took under very want wanted well went when where whole will would year years your yours night " +
+    "day days back front left right same side kind sort thing things people place time trip"
+  ).split(" "),
+);
