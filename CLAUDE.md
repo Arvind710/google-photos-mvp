@@ -44,6 +44,8 @@ Next.js 16 App Router, React 19, TypeScript strict, Tailwind v4, Vitest, Playwri
 - `npx tsx scripts/render-docs.ts` then `npm run library -- --with-photos`: re-render documents and rebuild the real library
 - `npm run qr`: regenerates the QR for the production URL (only if the URL changes, which it must not)
 
+**Defaults (P7, PM):** the app opens in **Pinpoint** and **Ask Photos**; `?v=today` is Today's search, `?ask=0` is Classic. `/test` is unaffected (each attempt sets its version; Classic, D24). Tests written for the app as it is open `classic(url)` (`tests/e2e/classic.ts`). Phone behaviour: `Docs/edgecase.md` §10A, `Docs/evals.md` §7.7, `tests/e2e/e8-phone.spec.ts`; `?debug=viewport` shows a live viewport readout on a phone.
+
 **Live at https://google-photos-pinpoint.vercel.app** (Vercel project `google-photos-mvp`, repo `Arvind710/google-photos-mvp`, private). A push to `main` deploys to production unattended, so **`main` must always be demo-able**.
 
 ## Rules that govern every change (`implementationplan.md` §1)
