@@ -60,7 +60,8 @@ export function Attempt(props: AttemptProps) {
     setPhase("done");
     setToast(outcome === "found" ? COPY["toast.found"] : outcome === "timeout" ? COPY["toast.timeout"] : null);
     props.onEnded();
-    setTimeout(props.onContinue, outcome === "gave_up" ? 0 : 1800);
+    if (outcome === "gave_up") props.onContinue(); // no message to read
+    else setTimeout(props.onContinue, 1800);
   };
 
   if (phase === "memory") return <MemoryMoment item={target} onDone={() => setPhase("distract")} />;
@@ -244,13 +245,31 @@ function TaskSearchInner({ task, target, searchAt, emit, now, onEnd, taskId, con
   const [card, setCard] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const ended = useRef(false);
-  const stats = useRef({ claimed: false, screens: 0, first: null as null | { rank: number | null; visible: boolean; t: number }, wrong: 0, ranked: [] as Item[] });
-  const pendingLog = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stats = useRef({ claimed: false, lastQuery: null as string | null, screens: 0, first: null as null | { rank: number | null; visible: boolean; t: number }, wrong: 0, ranked: [] as Item[] });
+  /** A results screen waiting to be logged: settling (a refinement) or being laid out. */
+  const pending = useRef<{ r: ResultsInfo; isFirst: boolean; cancel: () => void } | null>(null);
+
+  /** Log a results screen now: its rank, and whether the target is on screen before any scroll (D26). */
+  const logResults = (r: ResultsInfo, isFirst: boolean) => {
+    const s = stats.current;
+    const rank = targetRank(r.results, task.targetShotId);
+    const visible = r.N > 0 && visibleOnScreen(target.id);
+    const t = emit("results_shown", { isFirst, query: r.query, terms: r.terms, N: r.N, targetRank: rank, parser: r.parser, targetVisibleOnFirstScreen: visible });
+    s.screens++;
+    if (isFirst) s.first = { rank, visible, t };
+  };
+  const flush = () => {
+    const p = pending.current;
+    if (!p) return;
+    pending.current = null;
+    p.cancel();
+    logResults(p.r, p.isFirst);
+  };
 
   const finish = (outcome: Outcome) => {
     if (ended.current) return;
+    flush(); // a screen the person saw counts, even if they ended the attempt a moment later
     ended.current = true;
-    if (pendingLog.current) clearTimeout(pendingLog.current);
     const t = now();
     const s = stats.current;
     const data: TaskEndData = {
@@ -279,29 +298,36 @@ function TaskSearchInner({ task, target, searchAt, emit, now, onEnd, taskId, con
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const onResults = (r: ResultsInfo) => {
+    if (ended.current) return;
     const s = stats.current;
     s.ranked = r.results;
-    // The first results shown in this attempt (spec §9.8), decided now, logged once laid out.
+    // A refinement replaces one still settling; a new search is a new screen, so the old one is logged first.
+    const prev = pending.current;
+    if (prev && prev.r.query !== r.query) flush();
+    else if (prev) {
+      prev.cancel();
+      pending.current = null;
+    }
+    // The first results of the attempt (spec §9.8), and each newly submitted search, log once laid
+    // out (two frames); edits on the results page log once they settle (spec §9.9: 200 ms).
     const isFirst = !s.claimed;
     s.claimed = true;
-    const record = () => {
-      pendingLog.current = null;
-      // Measured once the grid has been laid out: was the target on screen before any scroll (D26)?
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
-          if (ended.current) return;
-          const rank = targetRank(r.results, task.targetShotId);
-          const visible = r.N > 0 && visibleOnScreen(target.id);
-          const t = emit("results_shown", { isFirst, query: r.query, terms: r.terms, N: r.N, targetRank: rank, parser: r.parser, targetVisibleOnFirstScreen: visible });
-          s.screens++;
-          if (isFirst) s.first = { rank, visible, t };
-        }),
-      );
+    const immediate = isFirst || r.query !== s.lastQuery;
+    s.lastQuery = r.query;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let frame: number | undefined;
+    const measure = () => {
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => {
+          if (pending.current?.r !== r) return;
+          pending.current = null;
+          logResults(r, isFirst);
+        });
+      });
     };
-    if (pendingLog.current) clearTimeout(pendingLog.current);
-    // The first results log at once; later refinements once they settle (spec §9.9: 200 ms).
-    if (isFirst) record();
-    else pendingLog.current = setTimeout(record, 200);
+    pending.current = { r, isFirst, cancel: () => (clearTimeout(timer), frame !== undefined && cancelAnimationFrame(frame)) };
+    if (immediate) measure();
+    else timer = setTimeout(measure, 200);
   };
 
   const pick = (itemId: string) => {

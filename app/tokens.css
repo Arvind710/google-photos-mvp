@@ -53,6 +53,12 @@
   --snackbar: #313131;                           /* iOS/Material snackbar ground */
   --card-tonal: #f1f5fb;                         /* rescue / check cards: a faint tonal ground */
 
+  /* ---- Dashboard (P6c): a researcher's tool, not an app screen ---------------- */
+  --chart-a: #747775;                            /* Today's search bars (solid) */
+  --chart-b: #2655c8;                            /* Pinpoint bars (primary, hatched) */
+  --met: #146c2e;                                /* target met */
+  --not-met: #b3261e;                            /* target not met */
+
   /* ---- Overlays and shadows ----------------------------------------------- */
   --scrim: rgba(0, 0, 0, 0.32);
   --photo-dim: rgba(0, 0, 0, 0.45);   /* the "+N" tile */

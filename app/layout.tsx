@@ -1,11 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Google_Sans } from "next/font/google";
-import { DeviceFrame } from "@/components/shell/DeviceFrame";
 import { ImageFallback } from "@/components/shell/ImageFallback";
-import { StatusBar } from "@/components/shell/StatusBar";
-import { AppStoreProvider } from "@/lib/store/AppStore";
 import "./globals.css";
-import "@/components/shell/device-frame.css";
 
 /**
  * Google Sans, self-hosted by next/font at build time, so the artefact makes no
@@ -52,12 +48,7 @@ export default function RootLayout({
     <html lang="en" className={googleSans.variable}>
       <body>
         <ImageFallback />
-        <AppStoreProvider>
-          <DeviceFrame>
-            <StatusBar />
-            {children}
-          </DeviceFrame>
-        </AppStoreProvider>
+        {children}
       </body>
     </html>
   );

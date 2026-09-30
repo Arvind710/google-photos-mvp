@@ -1,0 +1,16 @@
+{
+  "fixed": "2026-10-01",
+  "source": "Spec §14.2, unchanged (evals.md §9, A7). Committed before the first tester; never moved after results are seen.",
+  "firstSearchSuccess": "D26: the target visible on the first results screen (the headline). Rank <= 24 is reported beside it (DECISIONS, P6).",
+  "targets": {
+    "firstSearchSuccessPinpoint": 0.7,
+    "firstSearchSuccessLiftPoints": 0.3,
+    "foundPinpoint": 0.9,
+    "medianTimeRatio": 0.6,
+    "controlSlowerMs": 5000,
+    "firstResultsSlowerMs": 10000,
+    "seqPinpoint": 5.5,
+    "seqLift": 1,
+    "preferPinpoint": 0.6667
+  }
+}

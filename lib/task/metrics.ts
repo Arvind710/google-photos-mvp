@@ -35,6 +35,8 @@ export type Attempt = TaskEndData & {
   /** Spec §14.1's original rule: rank ≤ 24 in the first search. */
   firstRankSuccess: boolean;
   firstQuery: string | null;
+  /** The chips of the first search ("~" marks a maybe), as the person left them before showing results. */
+  firstChips: string | null;
   /** Pinpoint diagnostics (spec §14.1); zero in Today's search. */
   tooBroadSeen: boolean;
   hintUsed: boolean;
@@ -122,6 +124,7 @@ function finish(a: Open, end: LogEvent): Attempt {
     block: a.block,
     firstRankSuccess: rankSuccess(firstTargetRank),
     firstQuery: first ? String(first.data.query ?? "") : null,
+    firstChips: first && Array.isArray(first.data.terms) ? (first.data.terms as { label: string; certainty: string }[]).map((t) => `${t.certainty === "maybe" ? "~" : ""}${t.label}`).join(" · ") : null,
     tooBroadSeen: count("hints_shown") > 0,
     hintUsed: count("hint_tapped") + count("more_added") > 0,
     maybeUsed,

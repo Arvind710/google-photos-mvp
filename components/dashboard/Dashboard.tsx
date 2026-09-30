@@ -1,0 +1,317 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import targetsJson from "@/evals/targets.json";
+import { attemptsCsv, counts, loadSessions, pct, secs, summary, summaryCsv, VERSION, type Loaded, type Ratio, type Stat, type Summary, type Targets } from "@/lib/dashboard/metrics";
+import type { Condition } from "@/lib/task/schedule";
+
+/**
+ * /dashboard (spec §14.3, architecture §13): drop session files, read the
+ * study. Everything is computed in the browser from the raw events; nothing is
+ * uploaded or stored. Counts come first ("5/6"), n is on every cell, and an
+ * empty cell says "—", never 0% (evals §9, edgecase §13).
+ */
+const TARGETS = targetsJson.targets as Targets;
+
+export function Dashboard() {
+  const [files, setFiles] = useState<{ name: string; text: string }[]>([]);
+  const [over, setOver] = useState(false);
+  const loaded: Loaded = useMemo(() => loadSessions(files), [files]);
+  const s = useMemo(() => summary(loaded.sessions, TARGETS), [loaded]);
+
+  const add = async (list: FileList | null) => {
+    if (!list) return;
+    const read = await Promise.all([...list].map(async (f) => ({ name: f.name, text: await f.text() })));
+    setFiles((prev) => [...prev, ...read]);
+  };
+
+  return (
+    <main className="min-h-screen bg-[var(--settings-bg)] px-[32px] py-[28px] text-text-primary" data-testid="dashboard">
+      <div className="mx-auto max-w-[1200px]">
+        <header className="flex flex-wrap items-end justify-between gap-[16px]">
+          <div>
+            <h1 className="text-[28px]">Pinpoint · test results</h1>
+            <p className="text-[15px] text-text-secondary">Targets fixed {targetsJson.fixed} (evals/targets.json). First-search success = the target visible on the first results screen; rank ≤ 24 shown beside it.</p>
+          </div>
+          <div className="flex gap-[8px]">
+            <Button disabled={!loaded.sessions.length} onClick={() => save("pinpoint_attempts.csv", attemptsCsv(loaded.sessions))} testId="export-attempts">
+              Export attempts CSV
+            </Button>
+            <Button disabled={!loaded.sessions.length} onClick={() => save("pinpoint_summary.csv", summaryCsv(s))} testId="export-summary">
+              Export summary CSV
+            </Button>
+          </div>
+        </header>
+
+        <label
+          onDragOver={(e) => {
+            e.preventDefault();
+            setOver(true);
+          }}
+          onDragLeave={() => setOver(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setOver(false);
+            void add(e.dataTransfer.files);
+          }}
+          className={`mt-[20px] flex cursor-pointer flex-col items-center justify-center rounded-[20px] border-2 border-dashed px-[20px] py-[26px] text-center ${over ? "border-primary bg-tonal" : "border-[var(--hint-border)] bg-surface"}`}
+        >
+          <span className="text-[17px]">Drop session files here, or click to choose</span>
+          <span className="text-[14px] text-text-secondary">
+            {files.length} file{files.length === 1 ? "" : "s"} read · {loaded.sessions.length} session{loaded.sessions.length === 1 ? "" : "s"}
+          </span>
+          <input type="file" multiple accept=".json,application/json" className="sr-only" onChange={(e) => void add(e.target.files)} data-testid="dashboard-files" />
+        </label>
+
+        {(loaded.errors.length > 0 || s.flags.length > 0) && (
+          <Panel title="Check these">
+            <ul className="space-y-[4px] text-[15px]" data-testid="dashboard-flags">
+              {loaded.errors.map((e) => (
+                <li key={e.file}>
+                  Skipped <b>{e.file}</b>: {e.reason}
+                </li>
+              ))}
+              {s.flags.map((f) => (
+                <li key={f.session + f.flag}>
+                  Session {f.session}: {f.flag}
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        )}
+
+        {loaded.sessions.length > 0 && <Report s={s} />}
+      </div>
+    </main>
+  );
+}
+
+function Report({ s }: { s: Summary }) {
+  const { A, B } = s.core;
+  return (
+    <>
+      <Panel title="Success criteria (spec §14.2)">
+        <table className="w-full text-[15px]" data-testid="targets">
+          <thead>
+            <tr className="text-left text-text-secondary">
+              <th className="py-[6px] pr-[12px] font-normal">Criterion</th>
+              <th className="pr-[12px] font-normal">Target</th>
+              <th className="pr-[12px] font-normal">Result</th>
+              <th className="font-normal">Met?</th>
+            </tr>
+          </thead>
+          <tbody>
+            {s.targets.map((t) => (
+              <tr key={t.criterion} className="border-t border-divider/60 align-top">
+                <td className="py-[8px] pr-[12px]">{t.criterion}</td>
+                <td className="pr-[12px] text-text-secondary">{t.target}</td>
+                <td className="pr-[12px]">{t.result}</td>
+                <td className={t.met === null ? "text-text-secondary" : t.met ? "text-[var(--met)]" : "text-[var(--not-met)]"} data-met={t.met === null ? "none" : String(t.met)}>
+                  {t.met === null ? "— (n = 0)" : t.met ? "✓ met" : "✗ not met"}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-[8px] text-[13px] text-text-secondary">With 3–6 testers these are directional: read the counts.</p>
+      </Panel>
+
+      <Panel title={`Core tasks T1–T6 · ${s.sessions} session${s.sessions === 1 ? "" : "s"}`}>
+        <div className="grid grid-cols-2 gap-[12px] lg:grid-cols-4" data-testid="summary-cards">
+          <Card label="First-search success (first screen)" a={ratio(A.firstScreen)} b={ratio(B.firstScreen)} />
+          <Card label="First-search success (rank ≤ 24)" a={ratio(A.rank24)} b={ratio(B.rank24)} />
+          <Card label="Found within 3 minutes" a={ratio(A.found)} b={ratio(B.found)} />
+          <Card label="Median time to find" a={stat(A.medianTimeMs, secs)} b={stat(B.medianTimeMs, secs)} />
+          <Card label="Median time to first results" a={stat(A.medianFirstResultsMs, secs)} b={stat(B.medianFirstResultsMs, secs)} />
+          <Card label="Result screens per task" a={stat(A.meanResultScreens, (v) => v?.toFixed(1) ?? "—")} b={stat(B.meanResultScreens, (v) => v?.toFixed(1) ?? "—")} />
+          <Card label="Wrong picks" a={`${A.wrongPicks} (n = ${A.attempts})`} b={`${B.wrongPicks} (n = ${B.attempts})`} />
+          <Card label="Ease (SEQ, 1–7)" a={stat(A.seq, (v) => v?.toFixed(1) ?? "—")} b={stat(B.seq, (v) => v?.toFixed(1) ?? "—")} />
+        </div>
+        <div className="mt-[18px] grid gap-[18px] md:grid-cols-2">
+          <Bars title="First-search success (first screen)" a={A.firstScreen.share} b={B.firstScreen.share} max={1} label={(v) => `${Math.round(v * 100)}%`} sub={[counts(A.firstScreen), counts(B.firstScreen)]} />
+          <Bars title="Median time to find" a={A.medianTimeMs.value} b={B.medianTimeMs.value} max={Math.max(A.medianTimeMs.value ?? 0, B.medianTimeMs.value ?? 0, 1)} label={(v) => `${(v / 1000).toFixed(1)} s`} sub={[`n = ${A.medianTimeMs.n}`, `n = ${B.medianTimeMs.n}`]} />
+        </div>
+      </Panel>
+
+      <Panel title="Pinpoint diagnostics (leading indicators)">
+        <div className="grid grid-cols-2 gap-[12px] lg:grid-cols-4" data-testid="diagnostics">
+          <Single label="Hint use (too-broad attempts with a hint or More add)" value={ratio(B.hintUse)} />
+          <Single label="Maybe use (attempts with a change to maybe)" value={ratio(B.maybeUse)} />
+          <Single label="Rescue acceptance (actions ÷ shown)" value={ratio(B.rescue)} />
+          <Single label="Check use (used ÷ shown)" value={ratio(B.check)} />
+        </div>
+      </Panel>
+
+      <Panel title="By task">
+        <table className="w-full text-[14px]" data-testid="task-table">
+          <thead>
+            <tr className="text-left text-text-secondary">
+              <th className="py-[6px] font-normal">Task</th>
+              <th className="font-normal">Version</th>
+              <th className="font-normal">First-screen success</th>
+              <th className="font-normal">Rank ≤ 24</th>
+              <th className="font-normal">Found</th>
+              <th className="font-normal">Median time</th>
+              <th className="font-normal">Wrong picks</th>
+            </tr>
+          </thead>
+          <tbody>
+            {s.tasks.map(({ taskId, condition, s: t }) => (
+              <tr key={taskId + condition} className="border-t border-divider/60" data-task={`${taskId}${condition}`}>
+                <td className="py-[6px]">{taskId === "C1" ? "C1 (control)" : taskId}</td>
+                <td>{VERSION[condition]}</td>
+                <td>{ratio(t.firstScreen)}</td>
+                <td>{ratio(t.rank24)}</td>
+                <td>{ratio(t.found)}</td>
+                <td>{stat(t.medianTimeMs, secs)}</td>
+                <td>{t.attempts ? t.wrongPicks : "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Panel>
+
+      <Panel title="By participant">
+        <table className="w-full text-[14px]" data-testid="participant-table">
+          <thead>
+            <tr className="text-left text-text-secondary">
+              <th className="py-[6px] font-normal">Participant</th>
+              <th className="font-normal">Group</th>
+              <th className="font-normal">First screen · Today&apos;s</th>
+              <th className="font-normal">First screen · Pinpoint</th>
+              <th className="font-normal">Found · Today&apos;s</th>
+              <th className="font-normal">Found · Pinpoint</th>
+              <th className="font-normal">SEQ A / B</th>
+              <th className="font-normal">Prefers</th>
+              <th className="font-normal">Flags</th>
+            </tr>
+          </thead>
+          <tbody>
+            {s.participants.map((p) => (
+              <tr key={p.session} className="border-t border-divider/60 align-top">
+                <td className="py-[6px]">{p.participant}</td>
+                <td>{p.group}</td>
+                <td>{counts(p.firstScreen.A)}</td>
+                <td>{counts(p.firstScreen.B)}</td>
+                <td>{counts(p.found.A)}</td>
+                <td>{counts(p.found.B)}</td>
+                <td>
+                  {p.seq.A ?? "—"} / {p.seq.B ?? "—"}
+                </td>
+                <td>{p.preference === null ? "—" : p.preference === "none" ? "No preference" : VERSION[p.preference]}</td>
+                <td className="text-text-secondary">{p.flags.join("; ")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Panel>
+
+      <Panel title="Every first query typed (for the deck)">
+        <table className="w-full text-[14px]" data-testid="first-queries">
+          <tbody>
+            {s.firstQueries.map((q, i) => (
+              <tr key={i} className="border-t border-divider/60">
+                <td className="py-[5px] pr-[12px]">{q.taskId}</td>
+                <td className="pr-[12px]">{VERSION[q.condition]}</td>
+                <td className="pr-[12px]">P{q.participant}</td>
+                <td className="pr-[12px]">{q.query === null ? <span className="text-text-secondary">no search before the end</span> : `“${q.query}”`}</td>
+                <td className="pr-[12px] text-text-secondary">{q.condition === "B" && q.chips ? `→ ${q.chips}` : ""}</td>
+                <td>{q.firstScreenSuccess ? "✓ on the first screen" : "✗"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Panel>
+    </>
+  );
+}
+
+// ---- Pieces ------------------------------------------------------------------------------------------
+
+const ratio = (r: Ratio) => (r.n ? `${counts(r)} · ${pct(r)}` : "— (n = 0)");
+const stat = (x: Stat, f: (v: number | null) => string) => (x.n ? `${f(x.value)} (n = ${x.n})` : "— (n = 0)");
+
+function Panel({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-[20px] rounded-[20px] bg-surface p-[20px]">
+      <h2 className="mb-[12px] text-[20px]">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function Card({ label, a, b }: { label: string; a: string; b: string }) {
+  return (
+    <div className="rounded-[16px] bg-[var(--settings-bg)] p-[14px]">
+      <p className="text-[14px] text-text-secondary">{label}</p>
+      <p className="mt-[6px] text-[15px]">
+        <span className="text-text-secondary">Today&apos;s </span>
+        {a}
+      </p>
+      <p className="text-[15px]">
+        <span className="text-primary">Pinpoint </span>
+        {b}
+      </p>
+    </div>
+  );
+}
+
+function Single({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-[16px] bg-[var(--settings-bg)] p-[14px]">
+      <p className="text-[14px] text-text-secondary">{label}</p>
+      <p className="mt-[6px] text-[18px]">{value}</p>
+    </div>
+  );
+}
+
+/** A vs B, values written on the bars, B hatched as well as coloured (readable in greyscale). */
+function Bars({ title, a, b, max, label, sub }: { title: string; a: number | null; b: number | null; max: number; label: (v: number) => string; sub: [string, string] }) {
+  const W = 420;
+  const bar = (v: number | null) => (v === null ? 0 : Math.max(2, (v / max) * (W - 250))); // room for the value and n
+  const rows: [Condition, number | null, string][] = [["A", a, sub[0]], ["B", b, sub[1]]];
+  return (
+    <figure>
+      <figcaption className="mb-[6px] text-[15px]">{title}</figcaption>
+      <svg viewBox={`0 0 ${W} 96`} width="100%" role="img" aria-label={`${title}: Today's search ${a === null ? "no data" : label(a)}, Pinpoint ${b === null ? "no data" : label(b)}`}>
+        <defs>
+          <pattern id={`hatch-${title.length}`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="8" height="8" fill="var(--chart-b)" />
+            <line x1="0" y1="0" x2="0" y2="8" stroke="var(--surface)" strokeWidth="3" />
+          </pattern>
+        </defs>
+        {rows.map(([c, v, n], i) => (
+          <g key={c} transform={`translate(0 ${i * 46})`}>
+            <text x="0" y="24" fontSize="14" fill="var(--text-primary)">
+              {c === "A" ? "Today's" : "Pinpoint"}
+            </text>
+            <rect x="80" y="6" width={bar(v)} height="28" rx="4" fill={c === "A" ? "var(--chart-a)" : `url(#hatch-${title.length})`} />
+            <text x={86 + bar(v)} y="25" fontSize="14" fill="var(--text-primary)">
+              {v === null ? "— " : `${label(v)} `}
+              <tspan fill="var(--text-secondary)">({n})</tspan>
+            </text>
+          </g>
+        ))}
+      </svg>
+    </figure>
+  );
+}
+
+function Button({ children, onClick, disabled, testId }: { children: React.ReactNode; onClick: () => void; disabled?: boolean; testId?: string }) {
+  return (
+    <button type="button" onClick={onClick} disabled={disabled} data-testid={testId} className={`h-[40px] rounded-full px-[16px] text-[15px] ${disabled ? "bg-tile-neutral text-text-secondary" : "bg-primary text-on-primary"}`}>
+      {children}
+    </button>
+  );
+}
+
+function save(name: string, text: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: "text/csv" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
