@@ -16,7 +16,8 @@ export function ExploreBar({ onTry }: { onTry?: (q: string) => void }) {
   const { explore, version, setVersion, setHood } = useApp();
   if (!explore) return null;
   return (
-    <div className="px-[16px] pb-[8px]" data-testid="explore-bar">
+    // A press here keeps the search bar focused, so a wrapped bar doesn't shrink mid-tap (as PinpointPanel).
+    <div className="px-[16px] pb-[8px]" data-testid="explore-bar" onMouseDown={(e) => e.preventDefault()}>
       <div className="flex items-center gap-[8px]">
         <div role="radiogroup" aria-label="Search version" className="flex rounded-full bg-tile-neutral p-[3px]">
           {(["today", "pinpoint"] as const).map((v) => (

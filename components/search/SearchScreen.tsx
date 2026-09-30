@@ -37,6 +37,7 @@ import { EMPTY_COMPOSE, derive } from "@/lib/parse/compose";
 import type { Item, Term } from "@/lib/engine/types";
 import { AI_DEBOUNCE, askAI, needsAI, settleAI } from "@/lib/parse/client";
 import { useApp } from "@/lib/store/AppStore";
+import { scrollToTop } from "@/lib/task/visible";
 import { BottomPill, GeminiToggle, Shimmer, useShimmer } from "./AskParts";
 import { NoResults } from "./NoResults";
 import { Results } from "./Results";
@@ -89,10 +90,17 @@ export function SearchScreen() {
   const params = useSearchParams();
   const router = useRouter();
   const { href } = useApp();
+  // Sheet ⇄ results is the same page with a different ?q=, so it changes the URL in place
+  // (Next keeps useSearchParams in step with history.pushState): no server round trip, so it
+  // works on a flaky network and in airplane mode (edgecase §11). Back and refresh still work.
+  const within = (url: string) => {
+    window.history.pushState(null, "", href(url));
+    scrollToTop();
+  };
   const nav: SearchNav = {
     query: params.get("q"),
-    showResults: (text) => router.push(href(resultsUrl(text))),
-    toSheet: () => router.push(href("/search")),
+    showResults: (text) => within(resultsUrl(text)),
+    toSheet: () => within("/search"),
     close: () => router.push(href("/")),
   };
   return <SearchView nav={nav} />;

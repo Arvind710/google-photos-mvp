@@ -359,7 +359,7 @@ function TaskSearchInner({ task, target, searchAt, emit, now, onEnd, taskId, con
     ),
     // Where the Gemini row sits, at its height (43 pt), so the first screen is laid out as D26's model says.
     toolbar: (
-      <div className="flex items-center justify-between px-[16px] pb-[4px]" data-testid="task-toolbar">
+      <div className="flex items-center justify-between px-[16px] pb-[4px]" data-testid="task-toolbar" onMouseDown={(e) => e.preventDefault()}>
         <button type="button" onClick={() => setCard(true)} className="h-[39px] text-[16px] text-primary" data-testid="what-do-i-remember">
           {COPY["task.whatDoIRemember"]}
         </button>

@@ -23,6 +23,9 @@ export default defineConfig({
     // iPhone first: the demo phone and most testers (evals.md §7).
     { name: "iphone", use: { ...devices["iPhone 13"] } },
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
+    // The device matrix (evals §7.5, P7): the demo path on a small iPhone and on Android Chrome.
+    { name: "iphone-se", use: { ...devices["iPhone SE"] }, testMatch: /walkthrough\.spec\.ts/ },
+    { name: "pixel7", use: { ...devices["Pixel 7"] }, testMatch: /walkthrough\.spec\.ts/ },
   ],
   webServer: process.env.EVAL_BASE_URL
     ? undefined

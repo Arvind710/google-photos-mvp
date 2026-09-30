@@ -156,7 +156,7 @@ function TutorialBanner({ onDone }: { onDone: () => void }) {
   const { compose } = useApp();
   const typed = ` ${fold(compose.rawText)} `.includes(" beach ");
   return (
-    <div className="mx-[16px] mb-[8px] flex items-center gap-[12px] rounded-[16px] bg-[var(--card-tonal)] px-[14px] py-[10px]" data-testid="tutorial-banner">
+    <div className="mx-[16px] mb-[8px] flex items-center gap-[12px] rounded-[16px] bg-[var(--card-tonal)] px-[14px] py-[10px]" data-testid="tutorial-banner" onMouseDown={(e) => e.preventDefault()}>
       <p className="flex-1 text-[15px] leading-[21px] text-text-primary">{typed ? COPY["tutorial.try"] : COPY["tutorial.tryPrompt"]}</p>
       {typed && (
         <button type="button" onClick={onDone} className="h-[40px] shrink-0 rounded-full bg-primary px-[16px] text-[15px] text-on-primary" data-testid="tutorial-continue">

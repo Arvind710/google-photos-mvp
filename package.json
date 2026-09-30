@@ -2,10 +2,10 @@
   "name": "google-photos-mvp",
   "version": "0.1.0",
   "private": true,
-  "description": "Pinpoint \u2014 a Google Photos iOS clone with one new search capability, for a product case study",
+  "description": "Pinpoint — a Google Photos iOS clone with one new search capability, for a product case study",
   "scripts": {
     "dev": "next dev",
-    "build": "npm run check:static && npm run validate && next build && npm run check:keys",
+    "build": "npm run check:static && npm run validate && next build && npm run check:keys && npm run budgets",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
@@ -22,7 +22,9 @@
     "test:e2e": "playwright test",
     "e2e:prod": "EVAL_BASE_URL=https://google-photos-pinpoint.vercel.app playwright test --workers=1",
     "qr": "tsx scripts/make-qr.ts",
-    "eval:ai": "set -a; . ./.env; set +a; tsx scripts/ai-eval.ts"
+    "eval:ai": "set -a; . ./.env; set +a; tsx scripts/ai-eval.ts",
+    "budgets": "tsx scripts/checks/budgets.ts",
+    "walkthrough": "EVAL_BASE_URL=https://google-photos-pinpoint.vercel.app playwright test tests/e2e/walkthrough.spec.ts --workers=1"
   },
   "dependencies": {
     "next": "16.3.3",
