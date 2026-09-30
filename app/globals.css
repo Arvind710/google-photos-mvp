@@ -100,3 +100,31 @@ body {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
+
+/* AI-native surfaces (P7): gradient text, and a thin gradient edge on white, tonal or glass. */
+.ai-text {
+  background: var(--ai-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ai-edge {
+  border: 1.5px solid transparent;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--ai-gradient) border-box;
+}
+.ai-edge-tonal {
+  border: 1.5px solid transparent;
+  background: linear-gradient(var(--card-tonal), var(--card-tonal)) padding-box, var(--ai-gradient) border-box;
+}
+.ai-edge-glass {
+  border: 1.5px solid transparent;
+  background: linear-gradient(var(--glass), var(--glass)) padding-box, var(--ai-gradient) border-box;
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: var(--glass-shadow);
+}
+/* Pinpoint's bar while typing: the glass pill gains a gradient ring. */
+.ai-ring:focus-within {
+  box-shadow: 0 0 0 1.5px var(--ai-purple), var(--glass-shadow);
+}
+

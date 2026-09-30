@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CollectionsFillIcon, PhotoFillIcon } from "@/components/icons";
+import { EMPTY_COMPOSE } from "@/lib/parse/compose";
 import { useApp } from "@/lib/store/AppStore";
 import { AskGlyph } from "./AskGlyph";
 
@@ -17,7 +18,7 @@ const BUILT = new Set(["/", "/search", "/collections"]);
 
 export function TabBar() {
   const path = usePathname();
-  const { href: flagged } = useApp();
+  const { href: flagged, setCompose } = useApp();
   const tab = (href: string, label: string, Icon: typeof PhotoFillIcon) => {
     const selected = href === "/" ? path === "/" : path.startsWith(href);
     if (!BUILT.has(href)) {
@@ -52,7 +53,8 @@ export function TabBar() {
         </span>
       </div>
       {BUILT.has("/search") ? (
-        <Link href={flagged("/search")} aria-label="Search" className="glass-photo grid h-[56px] w-[56px] place-items-center rounded-full text-text-primary">
+        // The search button opens a fresh search, as the app does; past searches are in the recent rows (edgecase §10B).
+        <Link href={flagged("/search")} onClick={() => setCompose(EMPTY_COMPOSE)} aria-label="Search" className="glass-photo grid h-[56px] w-[56px] place-items-center rounded-full text-text-primary">
           <AskGlyph size={26} />
         </Link>
       ) : (

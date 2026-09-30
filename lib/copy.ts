@@ -43,7 +43,12 @@ export const COPY = {
 
   "results.why": "Matching {chips}",
   "results.best": "Best matches first",
-  "results.narrow": "Narrow it:",
+  // P7 (PM: Pinpoint must read as AI-powered): was "Narrow it:".
+  "results.narrow": "AI suggests:",
+  "ai.help": "AI search help",
+  "ai.picks": "AI picks from your photos",
+  "ai.check": "AI check",
+  "ai.rescue": "AI spotted the likely mistake",
   "results.countPlain": "{N} results",
   "results.countPlainOne": "1 result",
   "results.nonePlain": "No results",

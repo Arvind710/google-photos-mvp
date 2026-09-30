@@ -44,7 +44,7 @@ function warnOnce(error: unknown) {
  * defects are caught by the FeatureBoundary around the Pinpoint UI.
  */
 export function usePinpoint() {
-  const { compose, setCompose } = useApp();
+  const { compose, setCompose, undo, clearUndo } = useApp();
   const derived = useMemo(() => derive(compose, pl), [compose]);
   const result = useMemo(() => {
     try {
@@ -73,7 +73,11 @@ export function usePinpoint() {
       return next;
     };
     return {
-      setText: (raw: string) => apply(setText(compose, raw)),
+      // Typing dismisses a pending Undo: undoing now would throw away what was just typed (edgecase §10B).
+      setText: (raw: string) => {
+        apply(setText(compose, raw));
+        if (undo) clearUndo();
+      },
       /** The chip popover: Sure / Maybe (around). */
       setCertainty: (term: Term, certainty: Term["certainty"]) => {
         apply(setCertainty(compose, pl, term, certainty));
@@ -112,7 +116,7 @@ export function usePinpoint() {
       },
       clear: () => apply(EMPTY_COMPOSE),
     };
-  }, [compose, setCompose, result, log]);
+  }, [compose, setCompose, result, log, undo, clearUndo]);
 
   return { compose, derived, result, actions };
 }

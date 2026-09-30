@@ -206,7 +206,8 @@ test.describe("E7 · phone: Ask mode's words and title", () => {
   test("PH7: Ask bars say 'Search or ask' / 'Search or follow up' with the sparkle glyph; Classic keeps its own", async ({ page }) => {
     await page.goto(classic("/search?v=pinpoint"));
     await expect(page.getByPlaceholder("Search your photos")).toBeVisible();
-    await expect(page.getByTestId("token-input").locator('[data-glyph="search"]')).toBeVisible();
+    // Pinpoint's bar is the AI's, in Classic too (P7); Today's Classic bar keeps the plain magnifier.
+    await expect(page.getByTestId("token-input").locator('[data-glyph="ask"]')).toBeVisible();
 
     await page.goto("/search?v=pinpoint&ask=1");
     await expect(page.getByPlaceholder("Search or ask")).toBeVisible();

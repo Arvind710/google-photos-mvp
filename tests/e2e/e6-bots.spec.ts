@@ -89,7 +89,7 @@ async function path(page: Page, task: TaskId) {
   if (task === "T5") await page.locator('[data-sibling="Haldi"]').click();
   if (task === "T4") {
     await page.getByTestId("more-details").click();
-    await page.getByRole("tab", { name: "Words" }).click();
+    await page.getByRole("tab", { name: "Text in photo" }).click();
     await page.getByTestId("more-sheet").getByPlaceholder(/filter/i).fill("road");
     await page.locator('[data-row="“ROADMAP 2024”"]').getByRole("button", { name: /Add .* as a maybe/ }).waitFor();
     await page.locator('[data-row="“ROADMAP 2024”"]').getByRole("button", { name: "Add “ROADMAP 2024”", exact: true }).click();

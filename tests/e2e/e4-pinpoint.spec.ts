@@ -98,7 +98,7 @@ test.describe("E4 · Pinpoint", () => {
     await input(page).fill("whiteboard ");
     await page.getByTestId("more-details").click();
     const sheet = page.getByTestId("more-sheet");
-    await sheet.getByRole("tab", { name: "Words" }).click();
+    await sheet.getByRole("tab", { name: "Text in photo" }).click();
     const row = sheet.locator('[data-row="“ROADMAP 2024”"]');
     await expect(row).toContainText("1 photo");
     await row.getByRole("button", { name: "Add “ROADMAP 2024”", exact: true }).click();
@@ -254,7 +254,7 @@ test.describe("E4 · first screen (D26, D31)", () => {
     ["T3", "ac repair bill march", (p) => p.locator('[data-sibling="Feb"]').click()],
     ["T4", "whiteboard ", async (p) => {
       await p.getByTestId("more-details").click();
-      await p.getByRole("tab", { name: "Words" }).click();
+      await p.getByRole("tab", { name: "Text in photo" }).click();
       await p.locator('[data-row="“ROADMAP 2024”"]').getByRole("button", { name: "Add “ROADMAP 2024”", exact: true }).click();
     }],
     ["T5", "rohan wedding sangeet dance", (p) => p.locator('[data-sibling="Haldi"]').click()],

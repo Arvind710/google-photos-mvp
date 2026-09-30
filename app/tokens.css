@@ -53,6 +53,12 @@
   --snackbar: #313131;                           /* iOS/Material snackbar ground */
   --card-tonal: #f1f5fb;                         /* rescue / check cards: a faint tonal ground */
 
+  /* ---- AI (P7, PM: Pinpoint must read as AI-powered): Google's AI gradient and sparkle ---- */
+  --ai-blue: #4285f4;
+  --ai-purple: #9b72cb;
+  --ai-pink: #d96570;
+  --ai-gradient: linear-gradient(100deg, var(--ai-blue) 0%, var(--ai-purple) 55%, var(--ai-pink) 100%);
+
   /* ---- Dashboard (P6c): a researcher's tool, not an app screen ---------------- */
   --chart-a: #747775;                            /* Today's search bars (solid) */
   --chart-b: #2655c8;                            /* Pinpoint bars (primary, hatched) */

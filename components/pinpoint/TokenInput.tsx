@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ClearIcon, SearchIcon } from "@/components/icons";
+import { ClearIcon } from "@/components/icons";
 import { AskGlyph } from "@/components/shell/AskGlyph";
 import { CHIP_PAUSE_MS, AI_MAX_CHARS } from "@/lib/engine/constants";
 import type { Term } from "@/lib/engine/types";
 import { pl } from "@/lib/library";
 import { derive } from "@/lib/parse/compose";
 import { PRE_HEDGES } from "@/lib/engine/parseLocal";
+import { fadeEdges } from "@/lib/fade";
 import { Chip, ChipPopover } from "./Chip";
 import type { PP } from "./usePinpoint";
 
@@ -112,8 +113,10 @@ export function TokenInput({
       let from = 0;
       for (const [start, end] of [...covered, [at, at]]) {
         if (start > from) {
-          const text = sentenceWords(raw.slice(from, start));
-          if (text) list.push({ kind: "text", text, start: from });
+          const gap = raw.slice(from, start);
+          const text = sentenceWords(gap);
+          // Starts at its first letter, so Backspace brings back "in", not " in".
+          if (text) list.push({ kind: "text", text, start: from + gap.length - gap.trimStart().length });
         }
         from = Math.max(from, end);
       }
@@ -157,11 +160,12 @@ export function TokenInput({
   return (
     <form
       role="search"
-      className={`glass flex min-w-0 items-center gap-[8px] pl-[14px] pr-[8px] ${wrap ? "min-h-[48px] rounded-[24px] py-[4px]" : "h-[48px] rounded-full"} ${className}`}
+      className={`glass ai-ring flex min-w-0 items-center gap-[8px] pl-[14px] pr-[8px] ${wrap ? "min-h-[48px] rounded-[24px] py-[4px]" : "h-[48px] rounded-full"} ${className}`}
       onSubmit={(e) => {
         e.preventDefault();
         write(raw, true);
-        input.current?.blur();
+        // Enter with nothing to show does nothing and keeps the keyboard up (edgecase §8, SB30).
+        if (pp.result.N > 0) input.current?.blur();
         onSubmit();
       }}
       data-testid="token-input"
@@ -170,16 +174,12 @@ export function TokenInput({
       // everything in it moves down) and the tap would miss (the P6 lost-tap bug, in the bar).
       onMouseDown={(e) => e.target !== input.current && e.preventDefault()}
     >
-      {ask ? (
+      {/* Pinpoint is the AI's bar (P7, PM): the sparkle magnifier, as on the search button. On Classic's
+          one-line results bar it gives way to the chips once there are some (D26's width). */}
+      {(ask || wrap || items.length === 0) && (
         <span className="shrink-0 text-text-primary" data-glyph="ask">
           <AskGlyph size={24} />
         </span>
-      ) : (
-        (wrap || items.length === 0) && (
-          <span className="shrink-0 text-text-primary" data-glyph="search">
-            <SearchIcon size={24} />
-          </span>
-        )
       )}
       <div
         ref={strip}
@@ -263,9 +263,3 @@ function sentenceWords(gap: string): string {
   return kept.join(" ");
 }
 
-/** Fade the edge(s) of the one-line chip strip that have more chips beyond them. */
-function fadeEdges(el: HTMLElement) {
-  const left = el.scrollLeft > 0;
-  const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
-  el.style.maskImage = left || right ? `linear-gradient(to right, ${left ? "transparent, black 18px" : "black"}, ${right ? "black calc(100% - 18px), transparent" : "black"})` : "";
-}

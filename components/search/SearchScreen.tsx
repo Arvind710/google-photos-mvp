@@ -27,6 +27,7 @@ import { TokenInput } from "@/components/pinpoint/TokenInput";
 import { UnderTheHood } from "@/components/pinpoint/UnderTheHood";
 import { UndoSnackbar } from "@/components/pinpoint/UndoSnackbar";
 import { usePinpoint, type PP } from "@/components/pinpoint/usePinpoint";
+import { AiLabel, AiSparkle } from "@/components/pinpoint/Ai";
 import { AskGlyph } from "@/components/shell/AskGlyph";
 import { RoundButton } from "@/components/shell/RoundButton";
 import { Viewer } from "@/components/viewer/Viewer";
@@ -88,6 +89,8 @@ export type SearchNav = {
   toolbar?: ReactNode;
   viewerActions?: (itemId: string) => ReactNode;
   onResults?: (r: ResultsInfo) => void;
+  /** Pinpoint's "Try" tips on an empty search (the app; never task mode, where they'd give answers away). */
+  tips?: boolean;
 };
 
 const NavCtx = createContext<SearchNav | null>(null);
@@ -110,6 +113,7 @@ export function SearchScreen() {
     showResults: (text, version) => within(resultsUrl(text), version),
     toSheet: () => within("/search"),
     close: () => router.push(href("/")),
+    tips: true,
   };
   return <SearchView nav={nav} />;
 }
@@ -278,7 +282,7 @@ function AskSheet() {
   const typed = text.trim().length > 0;
   const suggestions = useMemo(() => completions(text), [text]);
   return (
-    <main className="min-h-full bg-surface" data-testid="search-sheet" data-mode="ask">
+    <main className="min-h-full bg-surface" style={{ paddingBottom: "calc(var(--safe-bottom) + 90px)" }} data-testid="search-sheet" data-mode="ask">
       <div className="px-[16px] pb-[8px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
         {nav.close && (
           <RoundButton label="Back" onClick={nav.close}>
@@ -616,15 +620,17 @@ function PinpointSheet({ pp }: { pp: PP }) {
     void showResults(raw);
   };
   const start = (text: string) => setCompose({ ...EMPTY_COMPOSE, rawText: text });
+  // A tip fills the bar with committed words, so the panel shows the feature at once.
+  const tryTip = (text: string) => start(`${text} `);
   const pickAndShow = (text: string) => {
     start(text);
     void showResults(text, true);
   };
   const input = <TokenInput pp={pp} onSubmit={show} autoFocus wrap fewer={pp.result.rescue?.kind === "fewer"} ask={ask ? "sheet" : undefined} className={ask ? "min-h-[56px] flex-1" : "flex-1"} />;
-  const panel = <PinpointPanel pp={pp} onShow={show} onMore={() => setMore(true)} />;
+  const panel = <PinpointPanel pp={pp} onShow={show} onMore={() => setMore(true)} card={!ask} />;
 
   return (
-    <main className="min-h-full bg-surface" data-testid="search-sheet" data-mode={ask ? "ask" : undefined} data-version="pinpoint">
+    <main className="min-h-full bg-surface" style={ask ? { paddingBottom: "calc(var(--safe-bottom) + 90px)" } : undefined} data-testid="search-sheet" data-mode={ask ? "ask" : undefined} data-version="pinpoint">
       {ask ? (
         <div className="px-[16px] pb-[8px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
           {nav.close && (
@@ -643,11 +649,12 @@ function PinpointSheet({ pp }: { pp: PP }) {
       <ExploreBar onTry={start} />
       {ask ? (
         <>
+          {!typed && nav.tips && <PinpointTips onTry={tryTip} />}
           {!typed && <Landing onPick={pickAndShow} ask />}
           <div className="fixed inset-x-[12px] z-40 flex flex-col gap-[10px]" style={{ bottom: BOTTOM_BAR }}>
             {/* The panel fits between the top of the screen and the bar, keyboard or not. */}
             {typed && (
-              <div className="glass overflow-y-auto overscroll-contain rounded-[24px]" style={{ maxHeight: "min(52vh, calc(var(--vvh, 100dvh) - var(--safe-top) - 150px))" }}>
+              <div className="ai-edge-glass overflow-y-auto overscroll-contain rounded-[24px]" style={{ maxHeight: "min(52vh, calc(var(--vvh, 100dvh) - var(--safe-top) - 150px))" }}>
                 {panel}
               </div>
             )}
@@ -657,11 +664,49 @@ function PinpointSheet({ pp }: { pp: PP }) {
       ) : (
         <>
           {panel}
+          {!typed && nav.tips && <PinpointTips onTry={tryTip} />}
           {!typed && <Landing onPick={pickAndShow} />}
         </>
       )}
       {more && <MoreSheet pp={pp} onClose={() => setMore(false)} />}
     </main>
+  );
+}
+
+/**
+ * "Try Pinpoint" (P7, PM): on an empty search, examples a first-time user can
+ * tap, each saying which part of Pinpoint it shows. Tapping fills the bar;
+ * nothing is scripted (the answers are the engine's).
+ */
+const TIPS: { q: string; title: string; body: string }[] = [
+  { q: "goa sunset 2022", title: "Not sure of a detail?", body: "AI finds the one that's likely wrong and fixes it in a tap" },
+  { q: "cake", title: "Too many photos?", body: "AI suggests details from your library that single yours out" },
+  { q: "rohan wedding sangeet dance", title: "Guessed a detail?", body: "AI shows what's close, with counts" },
+  { q: "goa maybe 2022", title: "Unsure? Say “maybe”.", body: "A soft detail ranks photos instead of ruling them out" },
+  { q: "whiteboard", title: "Remember words in the photo?", body: "More details → Text in photo" },
+  { q: "that bill when the ac guy came, feb or march i think", title: "Type it the way you'd say it.", body: "AI reads the whole sentence" },
+];
+
+function PinpointTips({ onTry }: { onTry: (q: string) => void }) {
+  return (
+    <section className="px-[16px] pb-[6px] pt-[4px]" aria-label="Try Pinpoint" data-testid="pinpoint-tips">
+      <AiLabel className="pb-[4px]">Try Pinpoint · tap an example</AiLabel>
+      <ul>
+        {TIPS.map((t, i) => (
+          <li key={t.q} className={i === TIPS.length - 1 ? "" : "border-b border-divider/60"}>
+            <button type="button" onClick={() => onTry(t.q)} className="flex w-full items-start gap-[12px] py-[9px] text-left" data-testid="tip" data-q={t.q} aria-label={`Try “${t.q}”: ${t.title} ${t.body}`}>
+              <AiSparkle size={20} className="mt-[2px]" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[16px] text-text-primary">“{t.q}”</span>
+                <span className="block text-[14px] leading-[19px] text-text-secondary">
+                  {t.title} {t.body}
+                </span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

@@ -220,7 +220,7 @@ The engine resolves every change to exactly one of these. There are no others.
 | Viewer at the first or last result | Swipe does nothing beyond the ends; no wrap-around. | CORRECTNESS |
 | Viewer on a screenshot (1080×2340) or a document | `object-fit: contain` on black; the info sheet hides the Place row when `place` is null. | CORRECTNESS |
 | Back from the viewer | Returns to the same grid scroll position, via the history entry (architecture §5). | DEMO-CRITICAL |
-| Switching tabs and returning to Search | The search state is kept for the session, as the real app does. | CORRECTNESS |
+| Switching tabs and returning to Search | The 🔍 button opens a fresh search (as the app does); Back returns to the search you left (§10B, SB26). | CORRECTNESS |
 | Cold load of `/search?view=results` | No state → the landing view; never an empty results screen. | DEMO-CRITICAL |
 | Unknown `?v=` value | Treated as the default: Pinpoint since P7 (`?v=today` is the only other value). | CORRECTNESS |
 | A non-built control (share, edit, Create, settings rows) | Rendered non-tappable: no pointer, no ripple, no focus stop (architecture §5). | **DEMO-CRITICAL** |
@@ -351,6 +351,85 @@ A **fixed bar at the bottom** (the Ask "Search or ask" pill) sits at the bottom 
 ### 10A.8 What only a real phone can show
 
 A simulated keyboard (a controllable `visualViewport` in the browser tests, `evals.md` §7.7) proves the app's **logic**: that it lifts the bar by the reported inset, re-aligns after the keyboard closes, never shimmers while typing and never loses focus. It can't prove that **iOS reports** what we expect, how the keyboard animates, how Chrome's toolbars behave, or how a swipe feels. Those are checked by hand on the PM's iPhone (Safari **and** Chrome) and one Android phone, with the script in `evals.md` §7.7.2, before the demo and before the first tester.
+
+---
+
+## 10B. The search bar (Pinpoint's token bar), keystroke by keystroke
+
+*Added in P7 after the PM found that typing "Riya", removing it with Backspace, typing it again, and pressing Backspace did nothing ("it also remembers my past history").*
+
+**The model, restated (it replaces P4's removal rule).** The bar shows a re-parse of `rawText` (D13). Everything before the caret is committed and drawn as chips (plus grey words that found nothing, and in Ask mode the words between chips); the word being typed is the text box. **Removing a chip cuts its words, and a hedge that made it a maybe, out of `rawText`.** Nothing hidden stays behind. P4's rule kept the words and hid the chip by its identity; that is what broke the Riya sequence, since a retyped chip has the same identity. An AI reading of the text follows the cut, minus that detail, so the other chips don't change.
+
+**Rules for the bar (B1–B5):**
+
+| # | Rule |
+|---|---|
+| **B1** | **What you see is all there is.** Chips, grey words and the box are the whole search; no removed or earlier word acts on the results or comes back later. |
+| **B2** | **Every key does one visible thing.** Backspace deletes a letter, selects a chip, removes a chip, or brings a word back to the box, never nothing. |
+| **B3** | **Any sequence can be repeated.** Type, remove, retype, remove: the same result every round. |
+| **B4** | **Undo restores exactly the last removal** and nothing else; it goes away once you type, after 5 s, or on Clear. |
+| **B5** | **One tap, one action**, with focus kept in the box (the lost-tap guards, §10A.5). |
+
+### 10B.1 Typing and chips
+
+| # | Case | Behaviour | Severity |
+|---|---|---|---|
+| SB1 | A recognised word then a space (`cake `) | Becomes a chip; the box is empty for the next word. | DEMO-CRITICAL |
+| SB2 | An unrecognised word then a space (`dog `) | Stays as grey text ("Not found in any photo: dog"). | DEMO-CRITICAL |
+| SB3 | A pause of 700 ms on a recognised word, no space | Becomes a chip; a space is added so the next word doesn't glue on. | CORRECTNESS |
+| SB4 | `rohan ` then `wedding ` | Rohan becomes Rohan's wedding (D13). | DEMO-CRITICAL |
+| SB5 | A half-typed word after chips (`goa sun`) | The chips before it don't change while it's typed; the count uses everything typed. | CORRECTNESS |
+| SB6 | Hedges (`maybe 2022`, `2022?`, `~2022`, `2023 shayad`) | No hedge text in Classic; the chip is dashed with "~". | DEMO-CRITICAL |
+| SB7 | The same detail twice (`cake cake `) | One chip. | CORRECTNESS |
+| SB8 | Pasting a whole sentence | Chips form at once; the AI rule applies. | CORRECTNESS |
+| SB9 | IME composition (Hindi keyboard, predictive text) | No commit while composing. | CORRECTNESS |
+| SB10 | 200 characters | The box stops at 200 in total (`maxlength` = 200 minus what's committed). | CORRECTNESS |
+
+### 10B.2 Backspace
+
+| # | Case | Behaviour | Severity |
+|---|---|---|---|
+| SB11 | Backspace with letters in the box | Deletes a letter. | DEMO-CRITICAL |
+| SB12 | Backspace with the box empty, after a chip | First press selects the chip (outlined); second removes it; "Detail removed · Undo" shows. | DEMO-CRITICAL |
+| SB13 | **The PM's sequence:** `riya `, ⌫⌫, `riya `, ⌫⌫, three rounds | Each round: one Riya chip, then none. Nothing is left in the text. | **DEMO-CRITICAL** |
+| SB14 | Backspace after a grey word | The word comes back into the box to be edited. | CORRECTNESS |
+| SB15 | Backspace with only hedges or stopwords committed (`maybe the `) | The text comes back into the box. | CORRECTNESS |
+| SB16 | Any other key while a chip is selected | Clears the selection; the key does its usual thing. | CORRECTNESS |
+| SB17 | Removing a maybe chip (`maybe 2022 goa`, remove 2022) | Its hedge goes with it; Goa stays sure. | DEMO-CRITICAL |
+| SB18 | Removing a middle chip from its menu (Sure · Maybe · Remove) | Only that chip goes; the others keep their sure / maybe. | CORRECTNESS |
+| SB19 | Removing a chip Check your guess replaced (Sangeet → Haldi) | It goes (it used to do nothing). | CORRECTNESS |
+| SB20 | Removing an AI-read chip | It goes; the other AI chips stay (the AI reading follows the cut). | CORRECTNESS |
+| SB21 | Removing a chip added from a hint or More | It goes; the typed text is untouched. | CORRECTNESS |
+
+### 10B.3 Clear, Undo, and "remembering"
+
+| # | Case | Behaviour | Severity |
+|---|---|---|---|
+| SB22 | ✕ Clear | Empties the bar, including chips from hints, More, check and Rescue; no Undo; the box keeps focus. | DEMO-CRITICAL |
+| SB23 | Undo within 5 s of a removal | The chip and its words come back exactly. | CORRECTNESS |
+| SB24 | Typing after a removal, then Undo | The Undo is gone once you type (it would throw away what you typed). | CORRECTNESS |
+| SB25 | Remove a chip, then switch to Today's search | Today's bar shows only the words still there. | DEMO-CRITICAL (the reveal in reverse) |
+| SB26 | Leave Search and come back with the 🔍 button | A fresh, empty search, as the app opens it; past searches are only in the two "recent" rows. Back (‹, or the back gesture) still returns to where you were. | DEMO-CRITICAL |
+| SB27 | The "recent" rows | Only searches you submitted, the last two, this session only (a reload restores the app's two defaults). | CORRECTNESS |
+| SB28 | Cached AI readings | A text the AI already read gets the same reading again (P4, equal interpretation); nothing about earlier searches shows in the bar. | TEST-CRITICAL |
+
+### 10B.4 Enter, Show and the results bar
+
+| # | Case | Behaviour | Severity |
+|---|---|---|---|
+| SB29 | Enter with a word still in the box | The word is committed first, then the results open. | DEMO-CRITICAL |
+| SB30 | Enter in ZERO or UNRECOGNISED | Nothing opens; the bar keeps focus. | CORRECTNESS |
+| SB31 | Show tapped twice quickly | One results page. | TEST-CRITICAL |
+| SB32 | Editing on Pinpoint's results (Classic's one-line bar, Ask's pill) | The same Backspace, removal and Undo rules; the grid follows live. | DEMO-CRITICAL |
+| SB33 | Back from results to the sheet | The words and chips are as they were. | DEMO-CRITICAL |
+
+### 10B.5 Ask mode's sentence bar
+
+| # | Case | Behaviour | Severity |
+|---|---|---|---|
+| SB34 | `goa in december ` | [Goa] in [December]. | DEMO-CRITICAL |
+| SB35 | Backspace after the sentence's last chip | Selects it, then removes it: its word leaves the sentence and the title. | DEMO-CRITICAL |
+| SB36 | Backspace when the last thing is a sentence word ("in") | The word comes back into the box. | CORRECTNESS |
 
 ---
 

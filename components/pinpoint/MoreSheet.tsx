@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useEdgeFade } from "@/lib/fade";
 import { AddIcon, CloseIcon } from "@/components/icons";
 import { COPY } from "@/lib/copy";
 import { MORE_TABS, moreRows, type MoreRow, type MoreTab } from "@/lib/engine/hints";
@@ -11,7 +12,8 @@ import { FacetIcon } from "./Chip";
 import type { PP } from "./usePinpoint";
 
 
-const TAB_LABEL: Record<MoreTab, string> = { who: "Who", when: "When", where: "Where", what: "What", words: "Words", kind: "Kind" };
+// Everyday names for the facets (P7, PM): what a person would call each kind of detail.
+const TAB_LABEL: Record<MoreTab, string> = { who: "Person", when: "Time", where: "Location", what: "Thing", words: "Text in photo", kind: "Type" };
 
 /**
  * More details (spec §9.5): every value in each category, counted over the
@@ -30,6 +32,8 @@ export function MoreSheet({ pp, onClose }: { pp: PP; onClose: () => void }) {
   const active = tabs.includes(tab) ? tab : tabs[0];
   const rows = active ? moreRows(C, pp.derived.terms, pl, filter)[active] : [];
   const log = useTaskLog();
+  const tabRow = useRef<HTMLDivElement>(null);
+  useEdgeFade(tabRow, tabs.join("|"));
   useEffect(() => {
     log?.("more_opened", { tab: active ?? null });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -48,7 +52,8 @@ export function MoreSheet({ pp, onClose }: { pp: PP; onClose: () => void }) {
             <CloseIcon size={22} />
           </button>
         </div>
-        <div role="tablist" className="no-scrollbar flex gap-[6px] overflow-x-auto px-[16px] py-[8px]">
+        {/* Scrolls sideways; the fade on the edge with more says so. */}
+        <div ref={tabRow} role="tablist" className="no-scrollbar flex gap-[6px] overflow-x-auto px-[16px] py-[8px]">
           {tabs.map((t) => (
             <button
               key={t}
@@ -56,7 +61,7 @@ export function MoreSheet({ pp, onClose }: { pp: PP; onClose: () => void }) {
               role="tab"
               aria-selected={t === active}
               onClick={() => setTab(t)}
-              className={`h-[36px] shrink-0 rounded-full px-[16px] text-[15px] ${t === active ? "bg-tonal-strong text-on-tonal" : "text-text-primary"}`}
+              className={`h-[36px] shrink-0 whitespace-nowrap rounded-full border px-[16px] text-[15px] ${t === active ? "border-transparent bg-tonal-strong text-on-tonal" : "border-[var(--hint-border)] text-text-primary"}`}
             >
               {TAB_LABEL[t]}
             </button>

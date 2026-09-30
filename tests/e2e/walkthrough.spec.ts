@@ -101,7 +101,7 @@ for (const timezoneId of ["Asia/Kolkata", "America/Los_Angeles"]) {
       await open(page, "/search?v=pinpoint");
       await type(page, "whiteboard ");
       await page.getByTestId("more-details").click();
-      await page.getByRole("tab", { name: "Words" }).click();
+      await page.getByRole("tab", { name: "Text in photo" }).click();
       await page.getByTestId("more-sheet").getByPlaceholder("Filter").fill("road");
       const row = page.locator('[data-row="“ROADMAP 2024”"]');
       await expect(row).toContainText("1 photo");

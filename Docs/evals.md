@@ -405,6 +405,34 @@ Run on the **PM's iPhone in Safari**, the **same iPhone in Chrome** (`a.png` and
 
 How the keyboard animates, the exact inset iOS reports on each model, the feel of a swipe, and Chrome iOS toolbar behaviour while scrolling. §7.7.2 is the only guard for these; it's why the PM's two real phones are in the E7 gate.
 
+
+### 7.8 The search bar, keystroke by keystroke (added in P7; `edgecase.md` §10B)
+
+`tests/e2e/e9-searchbar.spec.ts` (iPhone WebKit and desktop Chromium), driven by real key presses, plus the compose unit tests in `tests/unit/parse.test.ts` ("removing a chip").
+
+| Cases | Proved by |
+|---|---|
+| SB1 SB2 SB4 SB6 SB7 | e9 "chips on a space; unknown words stay grey; re-parse; hedges; duplicates" |
+| SB3 SB5 | e9 "a pause makes a chip; a half-typed word doesn't change the chips before it" |
+| SB8 | e4 / sweep (pasted sentences parse at once); AI trigger in e5 |
+| SB9 | by hand (a Hindi keyboard on the real-phone run, §7.7.2) |
+| SB10 | e9 "at most 200 characters" |
+| SB11 SB12 SB13 | e9 "the PM's sequence", three rounds; unit "the PM's Riya sequence" |
+| SB14 SB15 SB16 | e9 "a grey word or bare hedges come back to the box; another key clears a selection" |
+| SB17 SB18 | e9 + unit (hedge goes with its chip; certainty kept) |
+| SB19 SB21 | e9 + unit (Check-replaced chip; hint chip) |
+| SB20 | e9 (stubbed AI: removing one AI chip keeps the other) |
+| SB22 SB23 SB24 | e9 "Clear empties everything; Undo restores exactly; typing dismisses Undo" |
+| SB25 | e9 "Today's search shows only the words still there" |
+| SB26 SB27 SB33 | e9 "the search button opens a fresh search; Back keeps the words" |
+| SB28 | e5 "the same AI reading drives both versions"; e6 (reopenAI per attempt) |
+| SB29 SB30 | e9 "Enter commits the word in the box; Enter at zero does nothing" (and keeps focus) |
+| SB31 | e9 "Show tapped twice quickly opens one results page" |
+| SB32 | e9 "the results bar follows the same rules" |
+| SB34 SB35 SB36 | e9 "the sentence, a removed chip leaving it, a sentence word coming back" |
+
+**Pass:** every row green in `npm test` and against production. **Bugs these found on first run:** the PM's Riya sequence (Backspace did nothing on a retyped chip); Enter at zero dropping the keyboard; a sentence word coming back as " in "; a Check-replaced chip that couldn't be removed.
+
 ---
 
 ## 8. L5: the evidence pipeline (must be 100% before the first tester)
@@ -505,7 +533,7 @@ A malformed file is listed and skipped; duplicate files are de-duplicated; a dup
 | **E4** | **P4: Pinpoint ★** | §7.1 criteria 1–10 and 15; §7.2 walkthrough (draft); §6.4 feature fidelity; the sweep's R2 and R4; error injection (§7.4); GIFs of every demo-critical path |
 | **E5** | P5: real photos and AI | §5.1–§5.5 re-run on the real library; the PM's contact-sheet sign-off; §4.9 golden set passes; criteria 13–14; offline (§7.4) |
 | **E6** | P6: test flow and dashboard | L5 §8.1–§8.6 at 100%; criteria 11–12; the pilot session |
-| **E7** | P7: release | Everything below, including the phone evals (§7.7.1 automated, §7.7.2 by hand on the PM's iPhone in Safari and Chrome, and an Android phone) |
+| **E7** | P7: release | Everything below, including the phone evals (§7.7.1 automated, §7.7.2 by hand on the PM's iPhone in Safari and Chrome, and an Android phone) and the search-bar evals (§7.8) |
 
 ### Before the artefact is shown to anyone (E7)
 - Every DEMO-CRITICAL item in `edgecase.md` §16 verified individually (the cross-reference in §12).

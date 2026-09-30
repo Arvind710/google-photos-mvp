@@ -48,7 +48,7 @@ Type **`rohan wedding sangeet dance`**.
 - Say: *"It fits, but she guessed the function. Recognition corrects the guess before she searches."*
 
 ### 5. The rare detail (30 s)
-Type **`whiteboard`** → **More details** → **Words** → type `road` in the filter → **“ROADMAP 2024” · 1** → **+**.
+Type **`whiteboard`** → **More details** → **Text in photo** → type `road` in the filter → **“ROADMAP 2024” · 1** → **+**.
 - On screen: **"1 photo matches · fits on one screen"**.
 - Say: *"When the right detail is too rare for the top hints, it's one filter away."*
 
@@ -66,6 +66,9 @@ Type **`that bill when the ac guy came, feb or march i think`** and pause.
 3. A guess is corrected before searching (beat 4).
 
 ---
+
+## Before any beat: the tips
+An empty Pinpoint search shows **"✦ Try Pinpoint · tap an example"**: six examples, each saying which part of Pinpoint it shows. Handing the phone to someone who's never seen Pinpoint, point them there first.
 
 ## If someone takes the phone
 Nothing is scripted; every answer is computed. Useful to know:

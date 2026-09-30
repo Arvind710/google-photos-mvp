@@ -12,6 +12,10 @@
 13. (request) Pinpoint on by default in the app, not in the test.
 14. An Ask summary can end "…Jul 2020 to …" at three lines with no Show more.
 15. (final Chrome check) In Ask mode, the ⋯ menu's lower rows were drawn under the bottom pill.
+16. Riya, Backspace, Riya again: Backspace does nothing; the bar "remembers past history". (Write detailed search-bar edge cases and evaluate them.)
+17. (request) Make Pinpoint look AI-powered (AI star, AI wording instead of "Narrow it").
+18. (request) More details: Person / Location / Time … instead of Who / Where / When; look scrollable with a visible More details button.
+19. (request) Tappable suggestions that show first-time users what to search and how to use Pinpoint.
 7. (request) The results page's three dots should open the app's menu, with a switch to turn Pinpoint off (and on). Screenshots: `c.png` (Classic), `ss/4-11(when gemini search is on)/n.png` (Ask).
 
 ## Status (1 Oct 2026, P7)
@@ -34,3 +38,7 @@
 | 13 | — | Pinpoint the app's default (`?v=today` for Today's search); `/test` unchanged | the suite; `e8-phone` defaults test; e6 task tests |
 | 14 | "Show more" appeared only past 150 characters | Shown whenever the text overflows three lines, measured | `e8-phone` summary test (10 queries × 2 widths) |
 | 15 | The menu lived inside the sticky header's layer | Rendered above the page (portal) | `e8-phone` Ask menu test (fails without the fix) |
+| 16 | A removed chip was hidden by identity; a retyped chip shares it | Removal cuts the words; + Undo dismissed by typing, fresh search from 🔍, Enter at zero keeps focus, Check-replaced chips removable | edgecase §10B SB1–SB36; `e9-searchbar` (36 tests); unit tests |
+| 17 | — | AI gradient, sparkle and wording across the panel, hints, Check, Rescue, the bar | `e9-searchbar` "reads as AI" |
+| 18 | — | Everyday tab names; fades; pinned More details | `e9-searchbar` "More details" |
+| 19 | — | "Try Pinpoint" tips (app only) | `e9-searchbar` "tips" |

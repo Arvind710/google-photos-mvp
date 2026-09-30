@@ -48,25 +48,20 @@ export type Derived = Query & {
   edited: { start: number; end: number; text: string | null }[];
 };
 
-export function derive(state: ComposeState, pl: PreparedLibrary): Derived {
+/** How the text reads before any chip edit: the local parse, plus the AI's reading of exactly this text. */
+function read(state: ComposeState, pl: PreparedLibrary): Query {
   const local = resolveQuery(state.rawText, pl);
-  // The AI's reading applies only to the exact text it read.
-  const ai = !!state.ai && state.ai.text.trim() === state.rawText.trim();
-  const first = ai ? mergeAI(local, state.ai!, state.rawText) : local;
-  // A removed chip's words are blanked (offsets kept), with any hedge that pointed at it, and the
-  // text is read again: so the same word typed again later is a new chip, and no "maybe" can move
-  // onto the next word (edgecase §10A.4). With an AI reading the text is unchanged, so it applies as is.
-  const removed = first.terms.flatMap((t, i) => (state.overrides[t.id]?.removed ? [{ ...first.spans[i], maybe: t.certainty === "maybe" }] : []));
-  const q = !ai && removed.length ? resolveQuery(blank(state.rawText, removed), pl) : first;
+  return state.ai && state.ai.text.trim() === state.rawText.trim() ? mergeAI(local, state.ai, state.rawText) : local;
+}
+
+export function derive(state: ComposeState, pl: PreparedLibrary): Derived {
+  const q = read(state, pl);
   const typed: Derived["typed"] = [];
-  const edited: Derived["edited"] = removed.map(({ start, end }) => ({ start, end, text: null }));
+  const edited: Derived["edited"] = [];
   q.terms.forEach((t, i) => {
     const o = state.overrides[t.id];
     const { start, end } = q.spans[i];
-    if (o?.removed) {
-      if (q === first) return; // hidden where it was (listed in `edited` above)
-      return void typed.push({ term: t, start, end }); // typed again after it was removed: a new chip
-    }
+    if (o?.removed) return void edited.push({ start, end, text: null });
     if (o?.term && o.term.id !== t.id) edited.push({ start, end, text: o.term.label });
     typed.push({ term: o?.term ?? t, start, end });
   });
@@ -85,28 +80,22 @@ export function derive(state: ComposeState, pl: PreparedLibrary): Derived {
 
 const HEDGE = `(?:${[...PRE_HEDGES, "i think"].join("|")})`;
 
-/** Replace each removed chip's words, and a hedge that pointed at a maybe chip, with spaces. */
-function blank(text: string, spans: { start: number; end: number; maybe: boolean }[]): string {
-  const chars = text.split("");
-  const clear = (from: number, to: number) => {
-    for (let i = from; i < to; i++) chars[i] = " ";
-  };
-  for (const { start, end, maybe } of spans) {
-    clear(start, end);
-    if (!maybe) continue;
-    const before = new RegExp(`(?:^|\\s)(${HEDGE}\\s+|~)$`, "i").exec(text.slice(0, start));
-    if (before) clear(start - before[1].length, start);
-    const after = new RegExp(`^(\\s*\\?|\\s+${HEDGE}\\s*$)`, "i").exec(text.slice(end));
-    if (after) clear(end, end + after[1].length);
-  }
-  return chars.join("");
+/**
+ * The stretch of text a typed chip stands for: its own words, plus a hedge
+ * that made it a maybe ("maybe 2022", "2022 maybe", "2022?", "~2022"), so
+ * cutting it can't hand the hedge to the next word.
+ */
+function chipStretch(text: string, start: number, end: number, hedged: boolean): [number, number] {
+  if (!hedged) return [start, end];
+  const before = new RegExp(`(?:^|\\s)(${HEDGE}\\s+|~)$`, "i").exec(text.slice(0, start));
+  const after = new RegExp(`^(\\s*\\?|\\s+${HEDGE}\\s*$)`, "i").exec(text.slice(end));
+  return [before ? start - before[1].length : start, after ? end + after[1].length : end];
 }
 
 /**
  * What the person has entered now, as words (the Ask title, edgecase §10A.4):
- * the typed text with removed chips' words taken out and replaced chips' new
- * labels put in (the words stay in rawText for the hedge rule, DECISIONS P4),
- * then details added by hints, More or check.
+ * the typed text with replaced chips' new labels put in, then details added by
+ * hints, More or check.
  */
 export function enteredText(state: ComposeState, d: Derived): string {
   let text = state.rawText;
@@ -141,8 +130,33 @@ export function setCertainty(state: ComposeState, pl: PreparedLibrary, term: Ter
   return updateTerm(state, pl, term.id, { ...term, certainty });
 }
 
+/**
+ * Removing a chip (edgecase §10B). A typed chip's words, and a hedge that
+ * pointed at it, are cut from the text: nothing hidden stays behind, so the
+ * same word typed again is simply a new chip, and removing it again works. An
+ * AI reading of the text follows the cut (minus that detail), so the other
+ * chips stay as they were. An added chip (hint, More, check) is dropped.
+ */
 export function removeTerm(state: ComposeState, pl: PreparedLibrary, term: Term): ComposeState {
-  return updateTerm(state, pl, term.id, null);
+  const q = read(state, pl);
+  // A typed chip, or one Check your guess replaced (its override carries the new id).
+  const i = q.terms.findIndex((t) => t.id === term.id || state.overrides[t.id]?.term?.id === term.id);
+  if (i < 0 || state.overrides[term.id]?.removed) return updateTerm(state, pl, term.id, null);
+  const [from, to] = chipStretch(state.rawText, q.spans[i].start, q.spans[i].end, q.terms[i].certainty === "maybe");
+  let rawText = (state.rawText.slice(0, from) + " " + state.rawText.slice(to)).replace(/\s+/g, " ").trimStart();
+  if (!state.rawText.endsWith(" ")) rawText = rawText.trimEnd();
+  if (!rawText.trim()) rawText = "";
+  const cutId = q.terms[i].id;
+  const { [cutId]: _gone, ...overrides } = state.overrides; // eslint-disable-line @typescript-eslint/no-unused-vars
+  const ai = state.ai && state.ai.text.trim() === state.rawText.trim() ? { ...state.ai, text: rawText, terms: state.ai.terms.filter((t) => t.id !== cutId) } : state.ai;
+  return {
+    ...state,
+    rawText,
+    overrides,
+    ai,
+    escalated: state.escalated.filter((id) => id !== term.id && id !== cutId),
+    edits: (state.edits ?? 0) + 1,
+  };
 }
 
 /** A hint or More row: a chip already present as MAYBE is promoted to sure, never duplicated (edgecase §5). */

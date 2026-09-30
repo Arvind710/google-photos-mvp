@@ -5,6 +5,9 @@ import { COPY, fill } from "@/lib/copy";
 import { ignoredLine, rescueLine, showLabel, statusLine } from "@/lib/engine/describe";
 import type { Candidate } from "@/lib/engine/hints";
 import type { SearchState } from "@/lib/engine/types";
+import { useRef } from "react";
+import { useEdgeFade } from "@/lib/fade";
+import { AiLabel, AiSparkle } from "./Ai";
 import { FacetIcon } from "./Chip";
 import type { PP } from "./usePinpoint";
 
@@ -14,19 +17,27 @@ import type { PP } from "./usePinpoint";
  * response (hints, the check row, or Rescue), then Show. It sits in the page's
  * flow and pushes what's below it down; it never covers anything.
  */
-export function PinpointPanel({ pp, onShow, onMore }: { pp: PP; onShow: () => void; onMore: () => void }) {
+export function PinpointPanel({ pp, onShow, onMore, card = false }: { pp: PP; onShow: () => void; onMore: () => void; card?: boolean }) {
   const { result } = pp;
   const s = result.state;
-  return (
-    // A press here doesn't take focus from the search bar. If it did, the wrapping
-    // bar would drop its caret line on blur and everything below would jump up
-    // between press and release, so the tap would land off its button (DECISIONS P6).
-    <section aria-label="Search details" className="px-[16px] pb-[14px] pt-[6px]" data-testid="pinpoint-panel" data-state={s} onMouseDown={(e) => e.preventDefault()}>
+  const body = (
+    <>
+      {/* It reads as the AI helping (P7, PM): a gradient label heads the panel. */}
+      <AiLabel className="mb-[6px]">{COPY["ai.help"]}</AiLabel>
       <StatusLine pp={pp} />
       {s === "TOO_BROAD" && <HintRow pp={pp} onMore={onMore} />}
       {(s === "FITS" || s === "TOO_BROAD") && <CheckRow pp={pp} />}
       {s === "ZERO" && <RescueCard pp={pp} />}
       {s !== "EMPTY" && <ShowButton n={result.N} onShow={onShow} />}
+    </>
+  );
+  return (
+    // A press here doesn't take focus from the search bar. If it did, the wrapping
+    // bar would drop its caret line on blur and everything below would jump up
+    // between press and release, so the tap would land off its button (DECISIONS P6).
+    <section aria-label="Search details" className={card ? "px-[12px] pb-[12px] pt-[4px]" : "px-[16px] pb-[14px] pt-[10px]"} data-testid="pinpoint-panel" data-state={s} onMouseDown={(e) => e.preventDefault()}>
+      {/* Classic: its own card with the AI's gradient edge. Ask: the floating card around it has the edge. */}
+      {card ? <div className="ai-edge rounded-[20px] px-[14px] pb-[14px] pt-[10px]">{body}</div> : body}
     </section>
   );
 }
@@ -85,20 +96,15 @@ export function HintRow({ pp, onMore, compact = false }: { pp: PP; onMore: () =>
       {COPY["hints.more"]}
     </button>
   );
-  if (compact) {
-    return (
-      <div className="no-scrollbar -mx-[16px] flex items-center gap-[8px] overflow-x-auto px-[16px] pt-[8px]" data-testid="hint-row">
-        <span className="shrink-0 text-[14px] text-text-secondary">{COPY["results.narrow"]}</span>
-        {shown.map((c) => (
-          <HintChip key={c.label} c={c} onTap={() => pp.actions.add(c)} />
-        ))}
-        {more}
-      </div>
-    );
-  }
+  if (compact) return <CompactHints pp={pp} more={more} />;
   return (
     <div className="pt-[12px]" data-testid="hint-row">
-      {shown.length > 0 && <p className="pb-[8px] text-[15px] text-text-primary">{COPY["hints.heading"]}</p>}
+      {shown.length > 0 && (
+        <p className="flex items-center gap-[6px] pb-[8px] text-[15px] text-text-primary">
+          {COPY["hints.heading"]}
+          <AiLabel>{COPY["ai.picks"]}</AiLabel>
+        </p>
+      )}
       <div className="flex flex-wrap items-center gap-[8px]">
         {shown.map((c) => (
           <HintChip key={c.label} c={c} onTap={() => pp.actions.add(c)} />
@@ -109,14 +115,42 @@ export function HintRow({ pp, onMore, compact = false }: { pp: PP; onMore: () =>
   );
 }
 
+/**
+ * On results (one line, spec §9.9): "✦ AI suggests:" and the hints scroll
+ * sideways, with a fade on the edge that has more; "More details" stays
+ * pinned at the end so it's always in view (P7, PM).
+ */
+function CompactHints({ pp, more }: { pp: PP; more: React.ReactNode }) {
+  const shown = pp.result.hints?.shown ?? [];
+  const row = useRef<HTMLDivElement>(null);
+  useEdgeFade(row, shown.map((c) => c.label).join("|"));
+  return (
+    <div className="-mx-[16px] flex items-center pt-[8px]" data-testid="hint-row">
+      <div ref={row} className="no-scrollbar flex min-w-0 flex-1 items-center gap-[8px] overflow-x-auto pl-[16px] pr-[6px]">
+        <span className="flex shrink-0 items-center gap-[4px] text-[14px] font-medium">
+          <AiSparkle size={15} />
+          <span className="ai-text">{COPY["results.narrow"]}</span>
+        </span>
+        {shown.map((c) => (
+          <HintChip key={c.label} c={c} onTap={() => pp.actions.add(c)} />
+        ))}
+      </div>
+      <div className="shrink-0 pr-[12px]">{more}</div>
+    </div>
+  );
+}
+
 // ---- Check your guess (spec §9.6) -------------------------------------------------------------
 
 export function CheckRow({ pp, compact = false }: { pp: PP; compact?: boolean }) {
   const check = pp.result.check;
   if (!check) return null;
   return (
-    <div className={compact ? "no-scrollbar -mx-[16px] flex items-center gap-[8px] overflow-x-auto px-[16px] pt-[8px]" : "mt-[12px] rounded-[16px] bg-[var(--card-tonal)] px-[14px] py-[12px]"} data-testid="check-row">
-      <p className={`text-[15px] text-text-primary ${compact ? "shrink-0 whitespace-nowrap" : "pb-[8px]"}`}>{fill("check.lead", { term: check.term.label })}</p>
+    <div className={compact ? "no-scrollbar -mx-[16px] flex items-center gap-[8px] overflow-x-auto px-[16px] pt-[8px]" : "ai-edge-tonal mt-[12px] rounded-[16px] px-[14px] py-[12px]"} data-testid="check-row">
+      <p className={`flex items-center gap-[5px] text-[15px] text-text-primary ${compact ? "shrink-0 whitespace-nowrap" : "pb-[8px]"}`}>
+        <AiSparkle size={15} />
+        {fill("check.lead", { term: check.term.label })}
+      </p>
       <div className={`flex items-center gap-[8px] ${compact ? "" : "flex-wrap"}`}>
         {check.siblings.map((s) => (
           <button
@@ -146,7 +180,8 @@ export function RescueCard({ pp }: { pp: PP }) {
   const { actions } = pp;
   const button = "flex min-h-[40px] items-center rounded-full px-[16px] text-[15px]";
   return (
-    <div className="mt-[12px] rounded-[16px] bg-[var(--card-tonal)] px-[14px] py-[12px]" data-testid="rescue-card">
+    <div className="ai-edge-tonal mt-[12px] rounded-[16px] px-[14px] py-[12px]" data-testid="rescue-card">
+      <AiLabel className="mb-[4px]">{COPY["ai.rescue"]}</AiLabel>
       <p className="text-[16px] leading-[22px] text-text-primary" data-testid="rescue-lead">
         {rescueLine(r)}
       </p>

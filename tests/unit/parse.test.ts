@@ -7,7 +7,7 @@ import library from "@/data/library.json";
 import { prepareLibrary } from "@/lib/engine/index";
 import { parseLocal } from "@/lib/engine/parseLocal";
 import { resolveQuery } from "@/lib/engine/search";
-import { EMPTY_COMPOSE, derive, enteredText, removeTerm, setText } from "@/lib/parse/compose";
+import { EMPTY_COMPOSE, addTerm, derive, enteredText, removeTerm, replaceTerm, setCertainty, setText } from "@/lib/parse/compose";
 import type { Library, Term, Value } from "@/lib/engine/types";
 
 const pl = prepareLibrary(library as unknown as Library);
@@ -135,27 +135,65 @@ describe("re-parse model (D13): chips re-form as you type", () => {
   });
 });
 
-describe("removing a chip (edgecase §10A.4)", () => {
+describe("removing a chip (edgecase §10B)", () => {
   const labels = (st: typeof EMPTY_COMPOSE) => derive(st, pl).terms.map((t) => `${t.certainty === "maybe" ? "~" : ""}${t.label}`);
   const remove = (st: typeof EMPTY_COMPOSE, label: string) => removeTerm(st, pl, derive(st, pl).terms.find((t) => t.label === label)!);
 
-  it("a removed word typed again becomes a chip again", () => {
-    let st = setText(EMPTY_COMPOSE, "goa in december with mom");
+  it("cuts the chip's words: nothing hidden stays behind", () => {
+    const st = remove(setText(EMPTY_COMPOSE, "goa in december with mom "), "Mom");
+    expect(st.rawText).toBe("goa in december with ");
+    expect(labels(st)).toEqual(["Goa", "December"]);
+  });
+  it("the PM's Riya sequence: type, remove, type again, remove again, as often as you like", () => {
+    let st = EMPTY_COMPOSE;
+    for (let round = 0; round < 3; round++) {
+      st = setText(st, st.rawText + "riya ");
+      expect(labels(st), `round ${round}`).toEqual(["Riya"]);
+      st = remove(st, "Riya");
+      expect(labels(st), `round ${round}`).toEqual([]);
+      expect(st.rawText).toBe("");
+    }
+  });
+  it("a removed word typed again is a chip, and can be removed again", () => {
+    let st = remove(setText(EMPTY_COMPOSE, "goa in december with mom "), "Mom");
+    st = setText(st, st.rawText + "mom ");
+    expect(labels(st)).toEqual(["Goa", "December", "Mom"]);
     st = remove(st, "Mom");
     expect(labels(st)).toEqual(["Goa", "December"]);
-    st = setText(st, "goa in december with mom mom");
-    expect(labels(st)).toEqual(["Goa", "December", "Mom"]);
-    expect(enteredText(st, derive(st, pl))).toBe("goa in december with mom");
   });
-  it("a hedge that pointed at a removed chip doesn't move to the next word", () => {
-    expect(labels(remove(setText(EMPTY_COMPOSE, "maybe 2022 goa"), "2022"))).toEqual(["Goa"]);
+  it("a hedge that made the chip a maybe goes with it, and doesn't move to the next word", () => {
+    expect(remove(setText(EMPTY_COMPOSE, "maybe 2022 goa"), "2022").rawText).toBe("goa");
     expect(labels(remove(setText(EMPTY_COMPOSE, "goa 2022 maybe"), "2022"))).toEqual(["Goa"]);
     expect(labels(remove(setText(EMPTY_COMPOSE, "goa 2022?"), "2022"))).toEqual(["Goa"]);
+    expect(labels(remove(setText(EMPTY_COMPOSE, "goa ~2022 "), "2022"))).toEqual(["Goa"]);
   });
   it("removing a sure chip leaves another chip's hedge alone", () => {
     expect(labels(remove(setText(EMPTY_COMPOSE, "maybe goa 2022"), "2022"))).toEqual(["~Goa"]);
   });
-  it("the Ask title drops a removed word and keeps the rest of the sentence", () => {
+  it("a middle chip goes; the others keep their certainty edits", () => {
+    let st = setText(EMPTY_COMPOSE, "goa sunset 2022 ");
+    const goa = derive(st, pl).terms[0];
+    st = setCertainty(st, pl, goa, "maybe");
+    st = remove(st, "sunset");
+    expect(st.rawText).toBe("goa 2022 ");
+    expect(labels(st)).toEqual(["~Goa", "2022"]);
+  });
+  it("a chip Check your guess replaced (Sangeet → Haldi) can be removed", () => {
+    let st = setText(EMPTY_COMPOSE, "rohan wedding sangeet dance ");
+    const sangeet = derive(st, pl).terms.find((t) => t.label === "Sangeet")!;
+    st = replaceTerm(st, pl, sangeet, { ...sangeet, id: "subEvent:Haldi", values: ["Haldi"], label: "Haldi", origin: "check" });
+    expect(labels(st)).toEqual(["Rohan's wedding", "Haldi", "dance"]);
+    st = remove(st, "Haldi");
+    expect(labels(st)).toEqual(["Rohan's wedding", "dance"]);
+  });
+  it("an added chip (a hint) is dropped without touching the text", () => {
+    let st = setText(EMPTY_COMPOSE, "cake ");
+    st = addTerm(st, pl, { id: "event:Aarav's birthday", facet: "event", values: ["Aarav's birthday"], certainty: "sure", label: "Aarav's birthday", origin: "hint" });
+    st = remove(st, "Aarav's birthday");
+    expect(st.rawText).toBe("cake ");
+    expect(labels(st)).toEqual(["cake"]);
+  });
+  it("the Ask title is the words left", () => {
     const st = remove(setText(EMPTY_COMPOSE, "goa in december with mom"), "Goa");
     expect(enteredText(st, derive(st, pl))).toBe("in december with mom");
   });
