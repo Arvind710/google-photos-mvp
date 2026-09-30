@@ -104,7 +104,24 @@ function reducer(state: State, action: Action): State {
   }
 }
 
+/**
+ * An internal link that keeps the demo flags (?v=pinpoint, ?explore=1, ?ask=1),
+ * so a full reload anywhere (a refresh, or Next reloading after a deploy)
+ * lands in the same version (edgecase §11).
+ */
+export function flagged(path: string, s: Pick<State, "version" | "explore" | "ask">): string {
+  const [base, query = ""] = path.split("?");
+  const params = new URLSearchParams(query);
+  if (s.version === "pinpoint") params.set("v", "pinpoint");
+  if (s.explore) params.set("explore", "1");
+  if (s.ask) params.set("ask", "1");
+  const q = params.toString().replace(/\+/g, "%20");
+  return q ? `${base}?${q}` : base;
+}
+
 type Store = State & {
+  /** `flagged(path)` for the current flags. */
+  href: (path: string) => string;
   setVersion: (v: Version) => void;
   setAsk: (ask: boolean) => void;
   consentAsk: () => void;
@@ -161,6 +178,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
   const store = useMemo<Store>(
     () => ({
       ...state,
+      href: (path) => flagged(path, state),
       setVersion: (version) => {
         writeParam("v", version === "pinpoint" ? "pinpoint" : null);
         dispatch({ type: "setVersion", version });

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CollectionsFillIcon, PhotoFillIcon } from "@/components/icons";
+import { useApp } from "@/lib/store/AppStore";
 import { AskGlyph } from "./AskGlyph";
 
 /**
@@ -16,6 +17,7 @@ const BUILT = new Set(["/", "/search", "/collections"]);
 
 export function TabBar() {
   const path = usePathname();
+  const { href: flagged } = useApp();
   const tab = (href: string, label: string, Icon: typeof PhotoFillIcon) => {
     const selected = href === "/" ? path === "/" : path.startsWith(href);
     if (!BUILT.has(href)) {
@@ -27,7 +29,7 @@ export function TabBar() {
     }
     return (
       <Link
-        href={href}
+        href={flagged(href)}
         className={`flex h-[39px] items-center gap-[6px] rounded-full px-[12px] text-[16px] tracking-[-0.1px] ${selected ? "bg-tonal-strong text-on-tonal" : "text-text-primary"}`}
         aria-current={selected ? "page" : undefined}
       >
@@ -50,7 +52,7 @@ export function TabBar() {
         </span>
       </div>
       {BUILT.has("/search") ? (
-        <Link href="/search" aria-label="Search" className="glass-photo grid h-[56px] w-[56px] place-items-center rounded-full text-text-primary">
+        <Link href={flagged("/search")} aria-label="Search" className="glass-photo grid h-[56px] w-[56px] place-items-center rounded-full text-text-primary">
           <AskGlyph size={26} />
         </Link>
       ) : (

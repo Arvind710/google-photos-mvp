@@ -106,6 +106,16 @@ test.describe("E4 · Pinpoint", () => {
     }
   });
 
+  test("a reload on Pinpoint's results stays in Pinpoint (the flags live in the URL)", async ({ page }) => {
+    await open(page, "/search?v=pinpoint&explore=1");
+    await input(page).fill("cake");
+    await input(page).press("Enter");
+    await expect(page).toHaveURL(/q=cake.*v=pinpoint.*explore=1/);
+    await page.reload();
+    await expect(page.getByTestId("results-page")).toHaveAttribute("data-version", "pinpoint");
+    await expect(page.getByTestId("explore-bar")).toBeVisible();
+  });
+
   test("D13: 'rohan ' is a person until 'wedding' arrives, then one event chip", async ({ page }) => {
     await open(page);
     await input(page).pressSequentially("rohan ");

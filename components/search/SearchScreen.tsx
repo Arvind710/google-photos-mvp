@@ -57,6 +57,13 @@ const ASK_PROMPTS = ["Do I take more photos of nature or cities?", "Show me Sept
 
 const resultsUrl = (text: string) => `/search?q=${encodeURIComponent(text.trim())}`;
 
+/** Navigate within the app, keeping the version and demo flags in the URL. */
+function useGo() {
+  const router = useRouter();
+  const { href } = useApp();
+  return (path: string) => router.push(href(path));
+}
+
 export function SearchScreen() {
   const params = useSearchParams();
   const q = params.get("q");
@@ -109,7 +116,7 @@ function useAIParse() {
 
 /** Wait for the AI (≤ 1.5 s, both versions), then open results. */
 function useShowResults() {
-  const router = useRouter();
+  const go = useGo();
   const { compose, mergeAI, addRecent } = useApp();
   /** `fresh`: the text was just set as a whole new search (no chip edits yet). */
   return async (text: string, fresh = false) => {
@@ -118,7 +125,7 @@ function useShowResults() {
     const edits = fresh ? 0 : compose.edits ?? 0;
     await settleAI(text, (a) => mergeAI({ ...a, text, edits }));
     addRecent(v);
-    router.push(resultsUrl(text));
+    go(resultsUrl(text));
   };
 }
 
@@ -192,7 +199,7 @@ function TodaySheet() {
 
 /** Ask mode (capture §5): back button, faces, suggestions, and the input at the BOTTOM. */
 function AskSheet() {
-  const router = useRouter();
+  const go = useGo();
   const submit = useSubmit();
   const { compose, setCompose } = useApp();
   const text = compose.rawText;
@@ -202,7 +209,7 @@ function AskSheet() {
   return (
     <main className="min-h-full bg-surface" data-testid="search-sheet" data-mode="ask">
       <div className="px-[16px] pb-[8px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
-        <RoundButton label="Back" onClick={() => router.push("/")}>
+        <RoundButton label="Back" onClick={() => go("/")}>
           <BackIcon size={22} />
         </RoundButton>
       </div>
@@ -254,7 +261,7 @@ function AskSheet() {
 
 /** Classic (Gemini off) sheet (capture §4.1–4.2). */
 function ClassicSheet() {
-  const router = useRouter();
+  const go = useGo();
   const submit = useSubmit();
   const { compose, setCompose } = useApp();
   const text = compose.rawText;
@@ -304,7 +311,7 @@ function ClassicSheet() {
             </button>
           )}
         </form>
-        <RoundButton label="Close search" onClick={() => router.push("/")}>
+        <RoundButton label="Close search" onClick={() => go("/")}>
           <CloseIcon size={26} />
         </RoundButton>
       </div>
@@ -387,7 +394,7 @@ function ResultsHeaderRow() {
 }
 
 function TodayResults({ query }: { query: string }) {
-  const router = useRouter();
+  const go = useGo();
   const { ask, compose } = useApp();
   // The same reading Pinpoint would use: the local parse, plus the AI's if it read exactly this text (P4).
   const ai = compose.ai?.text.trim() === query.trim() ? compose.ai : undefined;
@@ -403,7 +410,7 @@ function TodayResults({ query }: { query: string }) {
   return (
     <main className="min-h-full bg-surface" style={{ paddingBottom: ask ? "calc(var(--safe-bottom) + 90px)" : 40 }} data-testid="results-page">
       <header className="sticky top-0 z-20 flex items-center gap-[12px] bg-gradient-to-b from-surface via-surface/95 to-surface/0 px-[16px] pb-[14px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
-        <RoundButton label="Back" onClick={() => router.push("/search")}>
+        <RoundButton label="Back" onClick={() => go("/search")}>
           <BackIcon size={22} />
         </RoundButton>
         {ask ? (
@@ -414,7 +421,7 @@ function TodayResults({ query }: { query: string }) {
           <>
             <button
               type="button"
-              onClick={() => router.push("/search")}
+              onClick={() => go("/search")}
               className="flex h-[var(--chip-height)] min-w-0 max-w-[260px] items-center gap-[8px] rounded-[10px] bg-tonal pl-[14px] pr-[10px] text-[17px] text-on-tonal"
               aria-label={`Remove search ${query}`}
               data-testid="query-chip"
@@ -437,7 +444,7 @@ function TodayResults({ query }: { query: string }) {
         ) : (
           <>
             <AskSummary text={summary.text} expanded={expanded} onToggle={() => setExpanded((e) => !e)} />
-            {result.N > 0 && <Results ranked={result.results} variant="ask" related={summary.related} onRelated={(q) => router.push(resultsUrl(q))} />}
+            {result.N > 0 && <Results ranked={result.results} variant="ask" related={summary.related} onRelated={(q) => go(resultsUrl(q))} />}
           </>
         )
       ) : result.N === 0 ? (
@@ -445,7 +452,7 @@ function TodayResults({ query }: { query: string }) {
       ) : (
         <Results ranked={result.results} />
       )}
-      {ask && <BottomPill placeholder="Search or follow up" onClick={() => router.push("/search")} />}
+      {ask && <BottomPill placeholder="Search or follow up" onClick={() => go("/search")} />}
       <Viewer />
     </main>
   );
@@ -475,7 +482,7 @@ function AskSummary({ text, expanded, onToggle }: { text: string; expanded: bool
  * the panel floats above it as a glass card (D24).
  */
 function PinpointSheet({ pp }: { pp: PP }) {
-  const router = useRouter();
+  const go = useGo();
   const showResults = useShowResults();
   const { ask, setCompose } = useApp();
   const [more, setMore] = useState(false);
@@ -498,14 +505,14 @@ function PinpointSheet({ pp }: { pp: PP }) {
     <main className="min-h-full bg-surface" data-testid="search-sheet" data-mode={ask ? "ask" : undefined} data-version="pinpoint">
       {ask ? (
         <div className="px-[16px] pb-[8px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
-          <RoundButton label="Back" onClick={() => router.push("/")}>
+          <RoundButton label="Back" onClick={() => go("/")}>
             <BackIcon size={22} />
           </RoundButton>
         </div>
       ) : (
         <div className="sticky top-0 z-20 flex items-start gap-[10px] bg-surface px-[16px] pb-[6px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
           {input}
-          <RoundButton label="Close search" onClick={() => router.push("/")}>
+          <RoundButton label="Close search" onClick={() => go("/")}>
             <CloseIcon size={26} />
           </RoundButton>
         </div>
@@ -539,7 +546,7 @@ function PinpointSheet({ pp }: { pp: PP }) {
  * the grid. Rescue replaces the grid when nothing matches.
  */
 function PinpointResults({ pp }: { pp: PP }) {
-  const router = useRouter();
+  const go = useGo();
   const { ask } = useApp();
   const [more, setMore] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -559,12 +566,12 @@ function PinpointResults({ pp }: { pp: PP }) {
       {result.state === "ZERO" && <RescueCard pp={pp} />}
     </div>
   );
-  const grid = result.N > 0 && <Results ranked={result.results} fits={result.state === "FITS"} variant={ask ? "ask" : "classic"} related={ask ? summary.related : []} onRelated={(q) => router.push(resultsUrl(q))} />;
+  const grid = result.N > 0 && <Results ranked={result.results} fits={result.state === "FITS"} variant={ask ? "ask" : "classic"} related={ask ? summary.related : []} onRelated={(q) => go(resultsUrl(q))} />;
 
   return (
     <main className="min-h-full bg-surface" style={{ paddingBottom: ask ? "calc(var(--safe-bottom) + 90px)" : 40 }} data-testid="results-page" data-version="pinpoint">
       <header className="sticky top-0 z-20 flex items-center gap-[10px] bg-surface px-[16px] pb-[8px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
-        <RoundButton label="Back" onClick={() => router.push("/search")}>
+        <RoundButton label="Back" onClick={() => go("/search")}>
           <BackIcon size={22} />
         </RoundButton>
         {ask ? (
