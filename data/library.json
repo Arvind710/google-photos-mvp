@@ -1,5 +1,5 @@
 {
- "version": "placeholder",
+ "version": "real",
  "demoToday": "2025-07-01",
  "persona": {
   "name": "Riya Sharma",
@@ -31,7 +31,13 @@
    "text": [],
    "title": null,
    "caption": "The crowd at the college fest.",
-   "shotId": "college-fest-2019/crowd/01"
+   "shotId": "college-fest-2019/crowd/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 2527495,
+    "photographer": "ktphotography",
+    "url": "https://pixabay.com/photos/concert-confetti-party-event-club-2527495/"
+   }
   },
   {
    "id": "p0002",
@@ -59,7 +65,13 @@
    "text": [],
    "title": null,
    "caption": "A performance on the college fest stage.",
-   "shotId": "college-fest-2019/stage/01"
+   "shotId": "college-fest-2019/stage/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1850022,
+    "photographer": "Pexels",
+    "url": "https://pixabay.com/photos/audience-band-concert-celebration-1850022/"
+   }
   },
   {
    "id": "p0003",
@@ -89,7 +101,13 @@
    "text": [],
    "title": null,
    "caption": "A selfie with friends at the fest.",
-   "shotId": "college-fest-2019/selfie/01"
+   "shotId": "college-fest-2019/selfie/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 6992096,
+    "photographer": "IqbalStock",
+    "url": "https://pixabay.com/photos/muslim-women-friends-selfie-6992096/"
+   }
   },
   {
    "id": "p0004",
@@ -121,7 +139,13 @@
    "text": [],
    "title": null,
    "caption": "Students doing a group dance on stage.",
-   "shotId": "college-fest-2019/dance/01"
+   "shotId": "college-fest-2019/dance/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1376250,
+    "photographer": "romanen",
+    "url": "https://pixabay.com/photos/ballerinas-dance-ballet-dancers-1376250/"
+   }
   },
   {
    "id": "p0005",
@@ -152,7 +176,13 @@
    "text": [],
    "title": null,
    "caption": "A selfie with friends at the fest.",
-   "shotId": "college-fest-2019/selfie/02"
+   "shotId": "college-fest-2019/selfie/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 5850640,
+    "photographer": "Sammy-Sander",
+    "url": "https://pixabay.com/photos/woman-beauty-selfie-portrait-girl-5850640/"
+   }
   },
   {
    "id": "p0006",
@@ -183,7 +213,13 @@
    "text": [],
    "title": null,
    "caption": "Students doing a group dance on stage.",
-   "shotId": "college-fest-2019/dance/02"
+   "shotId": "college-fest-2019/dance/02",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0007",
@@ -211,7 +247,13 @@
    "text": [],
    "title": null,
    "caption": "A performance on the college fest stage.",
-   "shotId": "college-fest-2019/stage/02"
+   "shotId": "college-fest-2019/stage/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 5361245,
+    "photographer": "imaginacioncreativos",
+    "url": "https://pixabay.com/photos/music-band-child-wheelchair-5361245/"
+   }
   },
   {
    "id": "p0008",
@@ -239,7 +281,13 @@
    "text": [],
    "title": null,
    "caption": "A performance on the college fest stage.",
-   "shotId": "college-fest-2019/stage/03"
+   "shotId": "college-fest-2019/stage/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 10338211,
+    "photographer": "bhaavchitrak0",
+    "url": "https://pixabay.com/photos/classical-dance-bharatanatyam-10338211/"
+   }
   },
   {
    "id": "p0009",
@@ -266,7 +314,13 @@
    "text": [],
    "title": null,
    "caption": "The crowd at the college fest.",
-   "shotId": "college-fest-2019/crowd/02"
+   "shotId": "college-fest-2019/crowd/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 4768501,
+    "photographer": "RahulPandit",
+    "url": "https://pixabay.com/photos/fireworks-people-festival-night-4768501/"
+   }
   },
   {
    "id": "p0010",
@@ -297,7 +351,13 @@
    "text": [],
    "title": null,
    "caption": "A selfie with friends at the fest.",
-   "shotId": "college-fest-2019/selfie/03"
+   "shotId": "college-fest-2019/selfie/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 5508901,
+    "photographer": "Themixedpassport",
+    "url": "https://pixabay.com/photos/couple-love-together-young-couple-5508901/"
+   }
   },
   {
    "id": "p0011",
@@ -328,7 +388,13 @@
    "text": [],
    "title": null,
    "caption": "Students doing a group dance on stage.",
-   "shotId": "college-fest-2019/dance/03"
+   "shotId": "college-fest-2019/dance/03",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0012",
@@ -356,7 +422,13 @@
    "text": [],
    "title": null,
    "caption": "A performance on the college fest stage.",
-   "shotId": "college-fest-2019/stage/04"
+   "shotId": "college-fest-2019/stage/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 1867754,
+    "photographer": "Pexels",
+    "url": "https://pixabay.com/photos/audience-band-celebration-concert-1867754/"
+   }
   },
   {
    "id": "p0013",
@@ -386,7 +458,13 @@
    "text": [],
    "title": null,
    "caption": "Friends at a birthday party in the hostel.",
-   "shotId": "riya-bday-2019/friends/02"
+   "shotId": "riya-bday-2019/friends/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 8080105,
+    "photographer": "Irfanshah33",
+    "url": "https://pixabay.com/photos/party-reunion-celebration-birthday-8080105/"
+   }
   },
   {
    "id": "p0014",
@@ -407,13 +485,18 @@
    "subEvent": null,
    "things": [
     "cake",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A birthday cake.",
-   "shotId": "riya-bday-2019/cake/02"
+   "shotId": "riya-bday-2019/cake/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 4020334,
+    "photographer": "NoName_13",
+    "url": "https://pixabay.com/photos/brownie-cakes-greeting-card-4020334/"
+   }
   },
   {
    "id": "p0015",
@@ -434,13 +517,18 @@
    "subEvent": null,
    "things": [
     "cake",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A birthday cake.",
-   "shotId": "riya-bday-2019/cake/01"
+   "shotId": "riya-bday-2019/cake/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 2338813,
+    "photographer": "JillWellington",
+    "url": "https://pixabay.com/photos/birthday-cake-candles-bithday-cake-2338813/"
+   }
   },
   {
    "id": "p0016",
@@ -469,7 +557,13 @@
    "text": [],
    "title": null,
    "caption": "Friends at a birthday party in the hostel.",
-   "shotId": "riya-bday-2019/friends/01"
+   "shotId": "riya-bday-2019/friends/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 3016615,
+    "photographer": "Elkaaaaaaa",
+    "url": "https://pixabay.com/photos/birthday-company-candles-smiles-3016615/"
+   }
   },
   {
    "id": "p0017",
@@ -496,7 +590,13 @@
    "text": [],
    "title": null,
    "caption": "A rainy street in Pune.",
-   "shotId": "pune-monsoon-2019/street/01"
+   "shotId": "pune-monsoon-2019/street/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 5843476,
+    "photographer": "trilemedia",
+    "url": "https://pixabay.com/photos/person-road-street-buildings-rain-5843476/"
+   }
   },
   {
    "id": "p0018",
@@ -526,7 +626,13 @@
    "text": [],
    "title": null,
    "caption": "Friends under umbrellas in the rain.",
-   "shotId": "pune-monsoon-2019/friends/01"
+   "shotId": "pune-monsoon-2019/friends/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 402142,
+    "photographer": "Antranias",
+    "url": "https://pixabay.com/photos/walk-rain-rainy-people-few-402142/"
+   }
   },
   {
    "id": "p0019",
@@ -553,7 +659,13 @@
    "text": [],
    "title": null,
    "caption": "Chai and street food on a rainy day.",
-   "shotId": "pune-monsoon-2019/chai/01"
+   "shotId": "pune-monsoon-2019/chai/01",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0020",
@@ -580,7 +692,13 @@
    "text": [],
    "title": null,
    "caption": "A rainy street in Pune.",
-   "shotId": "pune-monsoon-2019/street/02"
+   "shotId": "pune-monsoon-2019/street/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 6753797,
+    "photographer": "trongdat15",
+    "url": "https://pixabay.com/photos/scooter-delivery-man-payment-6753797/"
+   }
   },
   {
    "id": "p0021",
@@ -607,7 +725,13 @@
    "text": [],
    "title": null,
    "caption": "A rainy street in Pune.",
-   "shotId": "pune-monsoon-2019/street/03"
+   "shotId": "pune-monsoon-2019/street/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 5298578,
+    "photographer": "Anrita1705",
+    "url": "https://pixabay.com/photos/rainy-day-umbrella-walk-rain-5298578/"
+   }
   },
   {
    "id": "p0022",
@@ -638,7 +762,13 @@
    "text": [],
    "title": null,
    "caption": "Friends under umbrellas in the rain.",
-   "shotId": "pune-monsoon-2019/friends/02"
+   "shotId": "pune-monsoon-2019/friends/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 4683198,
+    "photographer": "pasja1000",
+    "url": "https://pixabay.com/photos/umbrella-rain-wet-street-city-4683198/"
+   }
   },
   {
    "id": "p0023",
@@ -665,7 +795,13 @@
    "text": [],
    "title": null,
    "caption": "Chai and street food on a rainy day.",
-   "shotId": "pune-monsoon-2019/chai/02"
+   "shotId": "pune-monsoon-2019/chai/02",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0024",
@@ -692,7 +828,13 @@
    "text": [],
    "title": null,
    "caption": "A rainy street in Pune.",
-   "shotId": "pune-monsoon-2019/street/04"
+   "shotId": "pune-monsoon-2019/street/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 4602505,
+    "photographer": "Horacio30",
+    "url": "https://pixabay.com/photos/couple-pedestrian-rain-raining-4602505/"
+   }
   },
   {
    "id": "p0025",
@@ -890,7 +1032,13 @@
    "text": [],
    "title": null,
    "caption": "A group photo at the college farewell.",
-   "shotId": "college-farewell-2020/group/03"
+   "shotId": "college-farewell-2020/group/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 4786562,
+    "photographer": "MULTIMEDIOSDS",
+    "url": "https://pixabay.com/photos/team-executives-executive-success-4786562/"
+   }
   },
   {
    "id": "p0032",
@@ -921,7 +1069,13 @@
    "text": [],
    "title": null,
    "caption": "A group photo at the college farewell.",
-   "shotId": "college-farewell-2020/group/04"
+   "shotId": "college-farewell-2020/group/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 1445298,
+    "photographer": "AdinaVoicu",
+    "url": "https://pixabay.com/photos/young-people-students-graduation-1445298/"
+   }
   },
   {
    "id": "p0033",
@@ -952,7 +1106,13 @@
    "text": [],
    "title": null,
    "caption": "A group photo at the college farewell.",
-   "shotId": "college-farewell-2020/group/01"
+   "shotId": "college-farewell-2020/group/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 8541959,
+    "photographer": "IBIGN",
+    "url": "https://pixabay.com/photos/women-students-college-university-8541959/"
+   }
   },
   {
    "id": "p0034",
@@ -981,7 +1141,13 @@
    "text": [],
    "title": null,
    "caption": "A farewell selfie with friends.",
-   "shotId": "college-farewell-2020/selfie/03"
+   "shotId": "college-farewell-2020/selfie/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 4948466,
+    "photographer": "cialindale",
+    "url": "https://pixabay.com/photos/selfie-girl-smile-tourists-woman-4948466/"
+   }
   },
   {
    "id": "p0035",
@@ -1013,7 +1179,13 @@
    "text": [],
    "title": null,
    "caption": "A group photo at the college farewell.",
-   "shotId": "college-farewell-2020/group/02"
+   "shotId": "college-farewell-2020/group/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 2727307,
+    "photographer": "ptksgc",
+    "url": "https://pixabay.com/photos/friend-student-graduate-young-2727307/"
+   }
   },
   {
    "id": "p0036",
@@ -1039,7 +1211,13 @@
    "text": [],
    "title": null,
    "caption": "The farewell cake.",
-   "shotId": "college-farewell-2020/cake/02"
+   "shotId": "college-farewell-2020/cake/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 3643259,
+    "photographer": "manfredrichter",
+    "url": "https://pixabay.com/photos/gugelhupf-cake-dessert-food-3643259/"
+   }
   },
   {
    "id": "p0037",
@@ -1068,7 +1246,13 @@
    "text": [],
    "title": null,
    "caption": "A farewell selfie with friends.",
-   "shotId": "college-farewell-2020/selfie/01"
+   "shotId": "college-farewell-2020/selfie/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 8279448,
+    "photographer": "Surprising_Media",
+    "url": "https://pixabay.com/photos/women-friends-selfie-girls-8279448/"
+   }
   },
   {
    "id": "p0038",
@@ -1094,7 +1278,13 @@
    "text": [],
    "title": null,
    "caption": "The farewell cake.",
-   "shotId": "college-farewell-2020/cake/01"
+   "shotId": "college-farewell-2020/cake/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1914463,
+    "photographer": "Daria-Yakovleva",
+    "url": "https://pixabay.com/photos/cake-pie-christmas-cake-food-1914463/"
+   }
   },
   {
    "id": "p0039",
@@ -1123,7 +1313,13 @@
    "text": [],
    "title": null,
    "caption": "A farewell selfie with friends.",
-   "shotId": "college-farewell-2020/selfie/02"
+   "shotId": "college-farewell-2020/selfie/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 409403,
+    "photographer": "laura6",
+    "url": "https://pixabay.com/photos/friends-girls-cell-phone-selfie-409403/"
+   }
   },
   {
    "id": "p0040",
@@ -1149,7 +1345,13 @@
    "text": [],
    "title": null,
    "caption": "A speech on stage at the farewell.",
-   "shotId": "college-farewell-2020/stage/02"
+   "shotId": "college-farewell-2020/stage/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 4610564,
+    "photographer": "rocheartist",
+    "url": "https://pixabay.com/photos/speaker-public-speaking-message-4610564/"
+   }
   },
   {
    "id": "p0041",
@@ -1181,7 +1383,13 @@
    "text": [],
    "title": null,
    "caption": "A group photo at the college farewell.",
-   "shotId": "college-farewell-2020/group/05"
+   "shotId": "college-farewell-2020/group/05",
+   "credit": {
+    "source": "pixabay",
+    "id": 6674609,
+    "photographer": "Tungnguyen22",
+    "url": "https://pixabay.com/photos/girls-friends-students-school-6674609/"
+   }
   },
   {
    "id": "p0042",
@@ -1207,7 +1415,13 @@
    "text": [],
    "title": null,
    "caption": "A speech on stage at the farewell.",
-   "shotId": "college-farewell-2020/stage/01"
+   "shotId": "college-farewell-2020/stage/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1405712,
+    "photographer": "klimkin",
+    "url": "https://pixabay.com/photos/man-speech-speaker-male-boy-1405712/"
+   }
   },
   {
    "id": "p0043",
@@ -1230,7 +1444,13 @@
    "text": [],
    "title": null,
    "caption": "A home-cooked meal.",
-   "shotId": "lockdown-2020/food/01"
+   "shotId": "lockdown-2020/food/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 456351,
+    "photographer": "stevepb",
+    "url": "https://pixabay.com/photos/breakfast-toast-food-fried-eggs-456351/"
+   }
   },
   {
    "id": "p0044",
@@ -1253,7 +1473,13 @@
    "text": [],
    "title": null,
    "caption": "The sky from the terrace at sunset.",
-   "shotId": "lockdown-2020/terrace/01"
+   "shotId": "lockdown-2020/terrace/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 2362804,
+    "photographer": "colin21",
+    "url": "https://pixabay.com/photos/woman-sunset-dancing-city-rooftop-2362804/"
+   }
   },
   {
    "id": "p0045",
@@ -1278,7 +1504,13 @@
    "text": [],
    "title": null,
    "caption": "Family time at home.",
-   "shotId": "lockdown-2020/family/01"
+   "shotId": "lockdown-2020/family/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 6570410,
+    "photographer": "anoop1992",
+    "url": "https://pixabay.com/photos/indian-wedding-family-groom-asia-6570410/"
+   }
   },
   {
    "id": "p0046",
@@ -1301,7 +1533,13 @@
    "text": [],
    "title": null,
    "caption": "Potted plants on the balcony.",
-   "shotId": "lockdown-2020/plants/01"
+   "shotId": "lockdown-2020/plants/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 7391504,
+    "photographer": "AnhNguyenPhotography",
+    "url": "https://pixabay.com/photos/tree-rock-lotus-lotus-plant-flower-7391504/"
+   }
   },
   {
    "id": "p0047",
@@ -1324,7 +1562,13 @@
    "text": [],
    "title": null,
    "caption": "A home-cooked meal.",
-   "shotId": "lockdown-2020/food/02"
+   "shotId": "lockdown-2020/food/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 2652561,
+    "photographer": "JamesHills",
+    "url": "https://pixabay.com/photos/ukrainian-dill-potatoes-potatoes-2652561/"
+   }
   },
   {
    "id": "p0048",
@@ -1354,7 +1598,13 @@
    "text": [],
    "title": null,
    "caption": "Family together at home for a birthday.",
-   "shotId": "riya-bday-2020/family/01"
+   "shotId": "riya-bday-2020/family/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 8281558,
+    "photographer": "shubham_photogrophy_rbg",
+    "url": "https://pixabay.com/photos/smile-boy-happiness-baby-child-8281558/"
+   }
   },
   {
    "id": "p0049",
@@ -1375,13 +1625,18 @@
    "subEvent": null,
    "things": [
     "cake",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A homemade birthday cake.",
-   "shotId": "riya-bday-2020/cake/02"
+   "shotId": "riya-bday-2020/cake/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 775426,
+    "photographer": "TesaPhotography",
+    "url": "https://pixabay.com/photos/cake-maple-walnut-sweet-dessert-775426/"
+   }
   },
   {
    "id": "p0050",
@@ -1410,7 +1665,13 @@
    "text": [],
    "title": null,
    "caption": "Family together at home for a birthday.",
-   "shotId": "riya-bday-2020/family/02"
+   "shotId": "riya-bday-2020/family/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 457234,
+    "photographer": "460273",
+    "url": "https://pixabay.com/photos/brothers-boys-affection-kids-baby-457234/"
+   }
   },
   {
    "id": "p0051",
@@ -1432,13 +1693,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A homemade birthday cake.",
-   "shotId": "riya-bday-2020/cake/01"
+   "shotId": "riya-bday-2020/cake/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 8233676,
+    "photographer": "PixelPerfectMom",
+    "url": "https://pixabay.com/photos/cake-berries-dessert-sweet-8233676/"
+   }
   },
   {
    "id": "p0052",
@@ -1461,7 +1727,13 @@
    "text": [],
    "title": null,
    "caption": "The sky from the terrace at sunset.",
-   "shotId": "lockdown-2020/terrace/02"
+   "shotId": "lockdown-2020/terrace/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 2577945,
+    "photographer": "StockSnap",
+    "url": "https://pixabay.com/photos/people-man-silhouette-shadow-alone-2577945/"
+   }
   },
   {
    "id": "p0053",
@@ -1484,7 +1756,13 @@
    "text": [],
    "title": null,
    "caption": "A home-cooked meal.",
-   "shotId": "lockdown-2020/food/03"
+   "shotId": "lockdown-2020/food/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 4020028,
+    "photographer": "JillWellington",
+    "url": "https://pixabay.com/photos/breakfast-fried-egg-table-4020028/"
+   }
   },
   {
    "id": "p0054",
@@ -1509,7 +1787,13 @@
    "text": [],
    "title": null,
    "caption": "Family time at home.",
-   "shotId": "lockdown-2020/family/02"
+   "shotId": "lockdown-2020/family/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 3798312,
+    "photographer": "designisback",
+    "url": "https://pixabay.com/photos/family-indian-child-young-people-3798312/"
+   }
   },
   {
    "id": "p0055",
@@ -1532,7 +1816,13 @@
    "text": [],
    "title": null,
    "caption": "A home-cooked meal.",
-   "shotId": "lockdown-2020/food/04"
+   "shotId": "lockdown-2020/food/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 2132874,
+    "photographer": "Daria-Yakovleva",
+    "url": "https://pixabay.com/photos/cooking-pies-vareniki-pelmeni-cook-2132874/"
+   }
   },
   {
    "id": "p0056",
@@ -1555,7 +1845,13 @@
    "text": [],
    "title": null,
    "caption": "Potted plants on the balcony.",
-   "shotId": "lockdown-2020/plants/02"
+   "shotId": "lockdown-2020/plants/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 3426685,
+    "photographer": "congerdesign",
+    "url": "https://pixabay.com/photos/cactus-cacti-plant-pot-balcony-3426685/"
+   }
   },
   {
    "id": "p0057",
@@ -1578,7 +1874,13 @@
    "text": [],
    "title": null,
    "caption": "The sky from the terrace at sunset.",
-   "shotId": "lockdown-2020/terrace/03"
+   "shotId": "lockdown-2020/terrace/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 4296611,
+    "photographer": "innokurnia",
+    "url": "https://pixabay.com/photos/sunset-city-architecture-cityscape-4296611/"
+   }
   },
   {
    "id": "p0058",
@@ -1601,7 +1903,13 @@
    "text": [],
    "title": null,
    "caption": "A home-cooked meal.",
-   "shotId": "lockdown-2020/food/05"
+   "shotId": "lockdown-2020/food/05",
+   "credit": {
+    "source": "pixabay",
+    "id": 5463050,
+    "photographer": "balouriarajesh",
+    "url": "https://pixabay.com/photos/flaky-poli-food-dish-fried-cooked-5463050/"
+   }
   },
   {
    "id": "p0059",
@@ -1626,7 +1934,13 @@
    "text": [],
    "title": null,
    "caption": "Family time at home.",
-   "shotId": "lockdown-2020/family/03"
+   "shotId": "lockdown-2020/family/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 2610205,
+    "photographer": "smpratt90",
+    "url": "https://pixabay.com/photos/family-newborn-baby-child-infant-2610205/"
+   }
   },
   {
    "id": "p0060",
@@ -1649,7 +1963,13 @@
    "text": [],
    "title": null,
    "caption": "A home-cooked meal.",
-   "shotId": "lockdown-2020/food/06"
+   "shotId": "lockdown-2020/food/06",
+   "credit": {
+    "source": "pixabay",
+    "id": 1900529,
+    "photographer": "RitaE",
+    "url": "https://pixabay.com/photos/lasagna-cheese-tomatoes-noodles-1900529/"
+   }
   },
   {
    "id": "p0061",
@@ -1672,7 +1992,13 @@
    "text": [],
    "title": null,
    "caption": "The sky from the terrace at sunset.",
-   "shotId": "lockdown-2020/terrace/04"
+   "shotId": "lockdown-2020/terrace/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 2584184,
+    "photographer": "StockSnap",
+    "url": "https://pixabay.com/photos/people-man-woman-couple-love-2584184/"
+   }
   },
   {
    "id": "p0062",
@@ -1703,7 +2029,13 @@
    "text": [],
    "title": null,
    "caption": "Family at a kid's birthday party.",
-   "shotId": "aarav-bday-2020/family/02"
+   "shotId": "aarav-bday-2020/family/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 7048661,
+    "photographer": "Anilsharma26",
+    "url": "https://pixabay.com/photos/baby-girl-portrait-party-kid-7048661/"
+   }
   },
   {
    "id": "p0063",
@@ -1729,7 +2061,13 @@
    "text": [],
    "title": null,
    "caption": "Balloons and decorations for a kid's birthday.",
-   "shotId": "aarav-bday-2020/decor/01"
+   "shotId": "aarav-bday-2020/decor/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1869790,
+    "photographer": "Pexels",
+    "url": "https://pixabay.com/photos/balloons-colorful-multicolored-1869790/"
+   }
   },
   {
    "id": "p0064",
@@ -1761,7 +2099,13 @@
    "text": [],
    "title": null,
    "caption": "Family at a kid's birthday party.",
-   "shotId": "aarav-bday-2020/family/01"
+   "shotId": "aarav-bday-2020/family/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 7048668,
+    "photographer": "Anilsharma26",
+    "url": "https://pixabay.com/photos/baby-girl-birthday-kid-party-7048668/"
+   }
   },
   {
    "id": "p0065",
@@ -1791,7 +2135,13 @@
    "text": [],
    "title": null,
    "caption": "A child blowing out candles on a chocolate cake.",
-   "shotId": "aarav-bday-2020/cake/01"
+   "shotId": "aarav-bday-2020/cake/01",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1",
+    "photographer": "AI-generated (gpt-image-1)",
+    "url": ""
+   }
   },
   {
    "id": "p0066",
@@ -1813,13 +2163,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "aarav-bday-2020/cake/02"
+   "shotId": "aarav-bday-2020/cake/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 1114056,
+    "photographer": "diapicard",
+    "url": "https://pixabay.com/photos/birthday-cake-candles-1114056/"
+   }
   },
   {
    "id": "p0067",
@@ -1840,13 +2195,18 @@
    "subEvent": null,
    "things": [
     "cake",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A birthday cake.",
-   "shotId": "aarav-bday-2020/cake/03"
+   "shotId": "aarav-bday-2020/cake/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 4020344,
+    "photographer": "NoName_13",
+    "url": "https://pixabay.com/photos/brownie-cakes-greeting-card-4020344/"
+   }
   },
   {
    "id": "p0068",
@@ -1869,7 +2229,13 @@
    "text": [],
    "title": null,
    "caption": "A home-cooked meal.",
-   "shotId": "lockdown-2020/food/07"
+   "shotId": "lockdown-2020/food/07",
+   "credit": {
+    "source": "pixabay",
+    "id": 2169305,
+    "photographer": "RitaE",
+    "url": "https://pixabay.com/photos/asparagus-steak-veal-steak-veal-2169305/"
+   }
   },
   {
    "id": "p0069",
@@ -1892,7 +2258,13 @@
    "text": [],
    "title": null,
    "caption": "Potted plants on the balcony.",
-   "shotId": "lockdown-2020/plants/03"
+   "shotId": "lockdown-2020/plants/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 7165184,
+    "photographer": "neelam279",
+    "url": "https://pixabay.com/photos/flower-pots-planting-pots-7165184/"
+   }
   },
   {
    "id": "p0070",
@@ -1918,7 +2290,13 @@
    "text": [],
    "title": null,
    "caption": "Family time at home.",
-   "shotId": "lockdown-2020/family/04"
+   "shotId": "lockdown-2020/family/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 6875069,
+    "photographer": "MurrrPhoto",
+    "url": "https://pixabay.com/photos/family-happiness-christmas-6875069/"
+   }
   },
   {
    "id": "p0071",
@@ -1941,7 +2319,13 @@
    "text": [],
    "title": null,
    "caption": "The sky from the terrace at sunset.",
-   "shotId": "lockdown-2020/terrace/05"
+   "shotId": "lockdown-2020/terrace/05",
+   "credit": {
+    "source": "pixabay",
+    "id": 2569550,
+    "photographer": "StockSnap",
+    "url": "https://pixabay.com/photos/urban-city-buildings-skyline-2569550/"
+   }
   },
   {
    "id": "p0072",
@@ -1964,7 +2348,13 @@
    "text": [],
    "title": null,
    "caption": "A home-cooked meal.",
-   "shotId": "lockdown-2020/food/08"
+   "shotId": "lockdown-2020/food/08",
+   "credit": {
+    "source": "pixabay",
+    "id": 527286,
+    "photographer": "congerdesign",
+    "url": "https://pixabay.com/photos/pasta-noodles-cuisine-meal-527286/"
+   }
   },
   {
    "id": "p0073",
@@ -1990,7 +2380,13 @@
    "text": [],
    "title": null,
    "caption": "Moving boxes in a new flat.",
-   "shotId": "move-blr-2021/flat/01"
+   "shotId": "move-blr-2021/flat/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 2481718,
+    "photographer": "congerdesign",
+    "url": "https://pixabay.com/photos/move-key-new-apartment-catchment-2481718/"
+   }
   },
   {
    "id": "p0074",
@@ -2016,7 +2412,13 @@
    "text": [],
    "title": null,
    "caption": "Moving boxes in a new flat.",
-   "shotId": "move-blr-2021/flat/02"
+   "shotId": "move-blr-2021/flat/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 3992896,
+    "photographer": "sweetlouise",
+    "url": "https://pixabay.com/photos/cans-containers-cardboard-boxes-3992896/"
+   }
   },
   {
    "id": "p0075",
@@ -2042,7 +2444,13 @@
    "text": [],
    "title": null,
    "caption": "Moving boxes in a new flat.",
-   "shotId": "move-blr-2021/flat/03"
+   "shotId": "move-blr-2021/flat/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 2718523,
+    "photographer": "chowbins",
+    "url": "https://pixabay.com/photos/boxes-card-flaps-box-packaging-2718523/"
+   }
   },
   {
    "id": "p0076",
@@ -2068,7 +2476,13 @@
    "text": [],
    "title": null,
    "caption": "Moving boxes in a new flat.",
-   "shotId": "move-blr-2021/flat/04"
+   "shotId": "move-blr-2021/flat/04",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0077",
@@ -2095,7 +2509,13 @@
    "text": [],
    "title": null,
    "caption": "The view from a new balcony.",
-   "shotId": "move-blr-2021/flat/05"
+   "shotId": "move-blr-2021/flat/05",
+   "credit": {
+    "source": "pixabay",
+    "id": 8252172,
+    "photographer": "AshirvadPackers",
+    "url": "https://pixabay.com/photos/moving-apartment-packing-8252172/"
+   }
   },
   {
    "id": "p0078",
@@ -2120,7 +2540,13 @@
    "text": [],
    "title": null,
    "caption": "An empty room in a new flat.",
-   "shotId": "move-blr-2021/flat/06"
+   "shotId": "move-blr-2021/flat/06",
+   "credit": {
+    "source": "pixabay",
+    "id": 2732363,
+    "photographer": "ArtisticOperations",
+    "url": "https://pixabay.com/photos/houston-texas-washing-machine-moving-2732363/"
+   }
   },
   {
    "id": "p0079",
@@ -2167,7 +2593,13 @@
    "text": [],
    "title": null,
    "caption": "A plate of food at a restaurant.",
-   "shotId": "everyday/food/01"
+   "shotId": "everyday/food/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 8281116,
+    "photographer": "u_8miblmpc6h",
+    "url": "https://pixabay.com/photos/indian-restaurant-food-dish-8281116/"
+   }
   },
   {
    "id": "p0081",
@@ -2223,7 +2655,13 @@
    "text": [],
    "title": null,
    "caption": "Friends at a birthday dinner.",
-   "shotId": "riya-bday-2021/friends/02"
+   "shotId": "riya-bday-2021/friends/02",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0083",
@@ -2245,13 +2683,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "riya-bday-2021/cake/01"
+   "shotId": "riya-bday-2021/cake/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1971552,
+    "photographer": "Daria-Yakovleva",
+    "url": "https://pixabay.com/photos/cake-piece-plate-dessert-pastry-1971552/"
+   }
   },
   {
    "id": "p0084",
@@ -2273,13 +2716,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "riya-bday-2021/cake/02"
+   "shotId": "riya-bday-2021/cake/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 3163117,
+    "photographer": "manfredrichter",
+    "url": "https://pixabay.com/photos/cake-cream-cake-cherry-pie-3163117/"
+   }
   },
   {
    "id": "p0085",
@@ -2309,7 +2757,13 @@
    "text": [],
    "title": null,
    "caption": "Friends at a birthday dinner.",
-   "shotId": "riya-bday-2021/friends/01"
+   "shotId": "riya-bday-2021/friends/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 2295052,
+    "photographer": "StarFlames",
+    "url": "https://pixabay.com/photos/people-joy-smile-holiday-friends-2295052/"
+   }
   },
   {
    "id": "p0086",
@@ -2333,7 +2787,13 @@
    "text": [],
    "title": null,
    "caption": "A selfie.",
-   "shotId": "everyday/selfie/01"
+   "shotId": "everyday/selfie/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 9456008,
+    "photographer": "Surprising_Media",
+    "url": "https://pixabay.com/photos/woman-phone-selfie-girl-portrait-9456008/"
+   }
   },
   {
    "id": "p0087",
@@ -2357,7 +2817,13 @@
    "text": [],
    "title": null,
    "caption": "The city at sunset from the balcony.",
-   "shotId": "everyday/flat-sunset/01"
+   "shotId": "everyday/flat-sunset/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 5544630,
+    "photographer": "Sammy-Sander",
+    "url": "https://pixabay.com/photos/street-city-urban-sunset-houses-5544630/"
+   }
   },
   {
    "id": "p0088",
@@ -2379,7 +2845,13 @@
    "text": [],
    "title": null,
    "caption": "Trees in the park in the morning.",
-   "shotId": "everyday/cubbon/01"
+   "shotId": "everyday/cubbon/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 7531093,
+    "photographer": "KimJaesub",
+    "url": "https://pixabay.com/photos/old-man-walking-pathway-morning-7531093/"
+   }
   },
   {
    "id": "p0089",
@@ -2401,7 +2873,13 @@
    "text": [],
    "title": null,
    "caption": "A plate of food at a restaurant.",
-   "shotId": "everyday/food/02"
+   "shotId": "everyday/food/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 1481494,
+    "photographer": "GOLDINPIC",
+    "url": "https://pixabay.com/photos/india-indian-indian-food-chicken-1481494/"
+   }
   },
   {
    "id": "p0090",
@@ -2430,7 +2908,13 @@
    "text": [],
    "title": null,
    "caption": "Friends celebrating a birthday.",
-   "shotId": "kabir-bday-2021/group/01"
+   "shotId": "kabir-bday-2021/group/01",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0091",
@@ -2458,7 +2942,13 @@
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "kabir-bday-2021/cake/02"
+   "shotId": "kabir-bday-2021/cake/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 2583211,
+    "photographer": "StockSnap",
+    "url": "https://pixabay.com/photos/food-dessert-cake-chocolate-2583211/"
+   }
   },
   {
    "id": "p0092",
@@ -2480,13 +2970,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "kabir-bday-2021/cake/01"
+   "shotId": "kabir-bday-2021/cake/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 3544640,
+    "photographer": "guvo59",
+    "url": "https://pixabay.com/photos/cake-birthday-cake-yummy-3544640/"
+   }
   },
   {
    "id": "p0093",
@@ -2537,7 +3032,13 @@
    "text": [],
    "title": null,
    "caption": "Balloons and decorations for a kid's birthday.",
-   "shotId": "aarav-bday-2021/decor/01"
+   "shotId": "aarav-bday-2021/decor/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1786430,
+    "photographer": "Artturi_Mantysaari",
+    "url": "https://pixabay.com/photos/balloons-heart-sky-decoration-1786430/"
+   }
   },
   {
    "id": "p0095",
@@ -2567,7 +3068,13 @@
    "text": [],
    "title": null,
    "caption": "Family at a kid's birthday party.",
-   "shotId": "aarav-bday-2021/family/02"
+   "shotId": "aarav-bday-2021/family/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 7048658,
+    "photographer": "Anilsharma26",
+    "url": "https://pixabay.com/photos/baby-girl-portrait-party-kid-7048658/"
+   }
   },
   {
    "id": "p0096",
@@ -2588,13 +3095,18 @@
    "subEvent": null,
    "things": [
     "cake",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A birthday cake.",
-   "shotId": "aarav-bday-2021/cake/03"
+   "shotId": "aarav-bday-2021/cake/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 7718754,
+    "photographer": "arisepeter",
+    "url": "https://pixabay.com/photos/birthday-cake-happy-birthday-7718754/"
+   }
   },
   {
    "id": "p0097",
@@ -2616,13 +3128,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "aarav-bday-2021/cake/02"
+   "shotId": "aarav-bday-2021/cake/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 6274123,
+    "photographer": "OlenaTs",
+    "url": "https://pixabay.com/photos/birthday-cake-dessert-6274123/"
+   }
   },
   {
    "id": "p0098",
@@ -2652,7 +3169,13 @@
    "text": [],
    "title": null,
    "caption": "Family at a kid's birthday party.",
-   "shotId": "aarav-bday-2021/family/01"
+   "shotId": "aarav-bday-2021/family/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 7048669,
+    "photographer": "Anilsharma26",
+    "url": "https://pixabay.com/photos/baby-girl-birthday-kid-party-7048669/"
+   }
   },
   {
    "id": "p0099",
@@ -2676,13 +3199,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "child"
    ],
    "text": [],
    "title": null,
    "caption": "A child blowing out candles on a chocolate cake.",
-   "shotId": "aarav-bday-2021/cake/01"
+   "shotId": "aarav-bday-2021/cake/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 2940556,
+    "photographer": "freestocks-photos",
+    "url": "https://pixabay.com/photos/food-drinks-people-baby-birthday-2940556/"
+   }
   },
   {
    "id": "p0100",
@@ -2732,7 +3260,13 @@
    "text": [],
    "title": null,
    "caption": "A selfie.",
-   "shotId": "everyday/selfie/02"
+   "shotId": "everyday/selfie/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 6857083,
+    "photographer": "TieuBaoTruong",
+    "url": "https://pixabay.com/photos/woman-model-portrait-smartphone-6857083/"
+   }
   },
   {
    "id": "p0102",
@@ -2759,7 +3293,13 @@
    "text": [],
    "title": null,
    "caption": "Team lunch with colleagues.",
-   "shotId": "everyday/team-lunch/01"
+   "shotId": "everyday/team-lunch/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 3315963,
+    "photographer": "igorovsyannykov",
+    "url": "https://pixabay.com/photos/dumplings-chinese-food-appetizer-3315963/"
+   }
   },
   {
    "id": "p0103",
@@ -2781,7 +3321,13 @@
    "text": [],
    "title": null,
    "caption": "A plate of food at a restaurant.",
-   "shotId": "everyday/food/03"
+   "shotId": "everyday/food/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 8266144,
+    "photographer": "u_8miblmpc6h",
+    "url": "https://pixabay.com/photos/indian-restaurant-food-cafe-rice-8266144/"
+   }
   },
   {
    "id": "p0104",
@@ -2804,7 +3350,13 @@
    "text": [],
    "title": null,
    "caption": "A desk with a laptop at the office.",
-   "shotId": "everyday/office/01"
+   "shotId": "everyday/office/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1846277,
+    "photographer": "Pexels",
+    "url": "https://pixabay.com/photos/laptop-apple-computer-desk-macbook-1846277/"
+   }
   },
   {
    "id": "p0105",
@@ -2863,7 +3415,13 @@
    "text": [],
    "title": null,
    "caption": "A day on a Goa beach.",
-   "shotId": "goa-2021/beach/01"
+   "shotId": "goa-2021/beach/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 2355883,
+    "photographer": "Sumit_T",
+    "url": "https://pixabay.com/photos/goa-india-beach-sunset-2355883/"
+   }
   },
   {
    "id": "p0107",
@@ -2890,7 +3448,13 @@
    "text": [],
    "title": null,
    "caption": "Food and coffee at a café in Goa.",
-   "shotId": "goa-2021/cafe/01"
+   "shotId": "goa-2021/cafe/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 7671950,
+    "photographer": "marlonvaldes",
+    "url": "https://pixabay.com/photos/biscuits-christmas-cookies-food-7671950/"
+   }
   },
   {
    "id": "p0108",
@@ -2921,7 +3485,13 @@
    "text": [],
    "title": null,
    "caption": "Friends together on the beach in Goa.",
-   "shotId": "goa-2021/friends/01"
+   "shotId": "goa-2021/friends/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1868130,
+    "photographer": "Pexels",
+    "url": "https://pixabay.com/photos/beach-women-shore-seashore-sand-1868130/"
+   }
   },
   {
    "id": "p0109",
@@ -2951,7 +3521,13 @@
    "text": [],
    "title": null,
    "caption": "A day on a Goa beach.",
-   "shotId": "goa-2021/beach/02"
+   "shotId": "goa-2021/beach/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 2543393,
+    "photographer": "bhimsingh29",
+    "url": "https://pixabay.com/photos/glasses-beach-goa-2543393/"
+   }
   },
   {
    "id": "p0110",
@@ -2978,7 +3554,13 @@
    "text": [],
    "title": null,
    "caption": "Sunset over the sea with silhouettes on the beach.",
-   "shotId": "goa-2021/sunset/01"
+   "shotId": "goa-2021/sunset/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1846235,
+    "photographer": "Pexels",
+    "url": "https://pixabay.com/photos/beach-horizon-reflection-1846235/"
+   }
   },
   {
    "id": "p0111",
@@ -3034,7 +3616,13 @@
    "text": [],
    "title": null,
    "caption": "Friends together on the beach in Goa.",
-   "shotId": "goa-2021/friends/02"
+   "shotId": "goa-2021/friends/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 8208513,
+    "photographer": "NamikazeMinato",
+    "url": "https://pixabay.com/photos/young-sea-friend-outdoors-beach-8208513/"
+   }
   },
   {
    "id": "p0113",
@@ -3061,7 +3649,13 @@
    "text": [],
    "title": null,
    "caption": "Food and coffee at a café in Goa.",
-   "shotId": "goa-2021/cafe/02"
+   "shotId": "goa-2021/cafe/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 5434034,
+    "photographer": "fahrullaharslan",
+    "url": "https://pixabay.com/photos/breakfast-food-jam-istanbul-5434034/"
+   }
   },
   {
    "id": "p0114",
@@ -3088,7 +3682,13 @@
    "text": [],
    "title": null,
    "caption": "A day on a Goa beach.",
-   "shotId": "goa-2021/beach/03"
+   "shotId": "goa-2021/beach/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 2355885,
+    "photographer": "Sumit_T",
+    "url": "https://pixabay.com/photos/goa-india-beach-sunset-2355885/"
+   }
   },
   {
    "id": "p0115",
@@ -3115,7 +3715,13 @@
    "text": [],
    "title": null,
    "caption": "Sunset over the sea with silhouettes on the beach.",
-   "shotId": "goa-2021/sunset/02"
+   "shotId": "goa-2021/sunset/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 10117989,
+    "photographer": "dpaolaphoto",
+    "url": "https://pixabay.com/photos/ipanema-copacabana-leblon-arpoador-10117989/"
+   }
   },
   {
    "id": "p0116",
@@ -3142,7 +3748,13 @@
    "text": [],
    "title": null,
    "caption": "A night market with lights.",
-   "shotId": "goa-2021/market/01"
+   "shotId": "goa-2021/market/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 2494520,
+    "photographer": "mailanmaik",
+    "url": "https://pixabay.com/photos/market-lamps-light-person-hoi-an-2494520/"
+   }
   },
   {
    "id": "p0117",
@@ -3169,7 +3781,13 @@
    "text": [],
    "title": null,
    "caption": "A day on a Goa beach.",
-   "shotId": "goa-2021/beach/04"
+   "shotId": "goa-2021/beach/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 4987314,
+    "photographer": "elysianconsultancy04",
+    "url": "https://pixabay.com/photos/sunset-goa-beach-nature-water-4987314/"
+   }
   },
   {
    "id": "p0118",
@@ -3196,7 +3814,13 @@
    "text": [],
    "title": null,
    "caption": "A day on a Goa beach.",
-   "shotId": "goa-2021/beach/05"
+   "shotId": "goa-2021/beach/05",
+   "credit": {
+    "source": "pixabay",
+    "id": 2614857,
+    "photographer": "the_darker_knight",
+    "url": "https://pixabay.com/photos/travel-travelphotography-goa-2614857/"
+   }
   },
   {
    "id": "p0119",
@@ -3223,7 +3847,13 @@
    "text": [],
    "title": null,
    "caption": "Food and coffee at a café in Goa.",
-   "shotId": "goa-2021/cafe/03"
+   "shotId": "goa-2021/cafe/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 4929729,
+    "photographer": "minhthai0105",
+    "url": "https://pixabay.com/photos/coffee-coffeetime-breakfast-food-4929729/"
+   }
   },
   {
    "id": "p0120",
@@ -3250,7 +3880,13 @@
    "text": [],
    "title": null,
    "caption": "Sunset over the sea with silhouettes on the beach.",
-   "shotId": "goa-2021/sunset/03"
+   "shotId": "goa-2021/sunset/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 2203720,
+    "photographer": "PublicCo",
+    "url": "https://pixabay.com/photos/ocean-sunset-person-silhouette-2203720/"
+   }
   },
   {
    "id": "p0121",
@@ -3280,7 +3916,13 @@
    "text": [],
    "title": null,
    "caption": "A day on a Goa beach.",
-   "shotId": "goa-2021/beach/06"
+   "shotId": "goa-2021/beach/06",
+   "credit": {
+    "source": "pixabay",
+    "id": 4878501,
+    "photographer": "mirkosajkov",
+    "url": "https://pixabay.com/photos/goa-anjuna-india-travel-asia-4878501/"
+   }
   },
   {
    "id": "p0122",
@@ -3309,7 +3951,13 @@
    "text": [],
    "title": null,
    "caption": "A day on a Goa beach.",
-   "shotId": "goa-2021/beach/07"
+   "shotId": "goa-2021/beach/07",
+   "credit": {
+    "source": "pixabay",
+    "id": 4878503,
+    "photographer": "mirkosajkov",
+    "url": "https://pixabay.com/photos/goa-anjuna-india-travel-asia-4878503/"
+   }
   },
   {
    "id": "p0123",
@@ -3336,7 +3984,13 @@
    "text": [],
    "title": null,
    "caption": "Food and coffee at a café in Goa.",
-   "shotId": "goa-2021/cafe/04"
+   "shotId": "goa-2021/cafe/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 3203625,
+    "photographer": "Rebeccaburg",
+    "url": "https://pixabay.com/photos/food-sweet-refreshment-breakfast-3203625/"
+   }
   },
   {
    "id": "p0124",
@@ -3367,7 +4021,13 @@
    "text": [],
    "title": null,
    "caption": "Friends together on the beach in Goa.",
-   "shotId": "goa-2021/friends/03"
+   "shotId": "goa-2021/friends/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 3266211,
+    "photographer": "FotografieLink",
+    "url": "https://pixabay.com/photos/women-friends-beach-sea-summer-3266211/"
+   }
   },
   {
    "id": "p0125",
@@ -3394,7 +4054,13 @@
    "text": [],
    "title": null,
    "caption": "Sunset over the sea with silhouettes on the beach.",
-   "shotId": "goa-2021/sunset/04"
+   "shotId": "goa-2021/sunset/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 7087722,
+    "photographer": "Duncan_Dao",
+    "url": "https://pixabay.com/photos/beach-couple-sunset-scenery-7087722/"
+   }
   },
   {
    "id": "p0126",
@@ -3421,7 +4087,13 @@
    "text": [],
    "title": null,
    "caption": "A night market with lights.",
-   "shotId": "goa-2021/market/02"
+   "shotId": "goa-2021/market/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 6564496,
+    "photographer": "NguyenDo",
+    "url": "https://pixabay.com/photos/hoi-an-vietnam-lanterns-store-shop-6564496/"
+   }
   },
   {
    "id": "p0127",
@@ -3448,7 +4120,13 @@
    "text": [],
    "title": null,
    "caption": "Food and coffee at a café in Goa.",
-   "shotId": "goa-2021/cafe/05"
+   "shotId": "goa-2021/cafe/05",
+   "credit": {
+    "source": "pixabay",
+    "id": 2100299,
+    "photographer": "cromaconceptovisual",
+    "url": "https://pixabay.com/photos/coffee-breakfast-food-cafe-hot-2100299/"
+   }
   },
   {
    "id": "p0128",
@@ -3477,7 +4155,13 @@
    "text": [],
    "title": null,
    "caption": "A day on a Goa beach.",
-   "shotId": "goa-2021/beach/08"
+   "shotId": "goa-2021/beach/08",
+   "credit": {
+    "source": "pixabay",
+    "id": 4092844,
+    "photographer": "travelphotographer",
+    "url": "https://pixabay.com/photos/india-goa-vacator-woman-sunset-4092844/"
+   }
   },
   {
    "id": "p0129",
@@ -3507,7 +4191,13 @@
    "text": [],
    "title": null,
    "caption": "Friends together on the beach in Goa.",
-   "shotId": "goa-2021/friends/04"
+   "shotId": "goa-2021/friends/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 2565956,
+    "photographer": "StockSnap",
+    "url": "https://pixabay.com/photos/sea-ocean-blue-water-waves-nature-2565956/"
+   }
   },
   {
    "id": "p0130",
@@ -3534,7 +4224,13 @@
    "text": [],
    "title": null,
    "caption": "Sunset over the sea with silhouettes on the beach.",
-   "shotId": "goa-2021/sunset/05"
+   "shotId": "goa-2021/sunset/05",
+   "credit": {
+    "source": "pixabay",
+    "id": 593401,
+    "photographer": "Republica",
+    "url": "https://pixabay.com/photos/beach-sunset-boardwalk-sand-593401/"
+   }
   },
   {
    "id": "p0131",
@@ -3563,7 +4259,13 @@
    "text": [],
    "title": null,
    "caption": "A day on a Goa beach.",
-   "shotId": "goa-2021/beach/10"
+   "shotId": "goa-2021/beach/10",
+   "credit": {
+    "source": "pixabay",
+    "id": 827200,
+    "photographer": "justorace",
+    "url": "https://pixabay.com/photos/cow-beach-visitor-birds-india-goa-827200/"
+   }
   },
   {
    "id": "p0132",
@@ -3590,7 +4292,13 @@
    "text": [],
    "title": null,
    "caption": "Food and coffee at a café in Goa.",
-   "shotId": "goa-2021/cafe/06"
+   "shotId": "goa-2021/cafe/06",
+   "credit": {
+    "source": "pixabay",
+    "id": 10099140,
+    "photographer": "kumarsu6745_",
+    "url": "https://pixabay.com/photos/indian-sweets-indian-sweet-10099140/"
+   }
   },
   {
    "id": "p0133",
@@ -3622,7 +4330,13 @@
    "text": [],
    "title": null,
    "caption": "Friends together on the beach in Goa.",
-   "shotId": "goa-2021/friends/05"
+   "shotId": "goa-2021/friends/05",
+   "credit": {
+    "source": "pixabay",
+    "id": 1664925,
+    "photographer": "baluda",
+    "url": "https://pixabay.com/photos/women-beach-water-woman-sea-india-1664925/"
+   }
   },
   {
    "id": "p0134",
@@ -3649,7 +4363,13 @@
    "text": [],
    "title": null,
    "caption": "A day on a Goa beach.",
-   "shotId": "goa-2021/beach/09"
+   "shotId": "goa-2021/beach/09",
+   "credit": {
+    "source": "pixabay",
+    "id": 1028432,
+    "photographer": "Peggy_Marco",
+    "url": "https://pixabay.com/photos/cow-beach-goa-india-cows-water-1028432/"
+   }
   },
   {
    "id": "p0135",
@@ -3676,7 +4396,13 @@
    "text": [],
    "title": null,
    "caption": "Sunset over the sea with silhouettes on the beach.",
-   "shotId": "goa-2021/sunset/06"
+   "shotId": "goa-2021/sunset/06",
+   "credit": {
+    "source": "pixabay",
+    "id": 1854081,
+    "photographer": "Pexels",
+    "url": "https://pixabay.com/photos/couple-silhouette-beach-sunset-1854081/"
+   }
   },
   {
    "id": "p0136",
@@ -3703,7 +4429,13 @@
    "text": [],
    "title": null,
    "caption": "A night market with lights.",
-   "shotId": "goa-2021/market/03"
+   "shotId": "goa-2021/market/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 4670035,
+    "photographer": "tathanhtuan",
+    "url": "https://pixabay.com/photos/lantern-street-hoi-an-night-4670035/"
+   }
   },
   {
    "id": "p0137",
@@ -3727,7 +4459,13 @@
    "text": [],
    "title": null,
    "caption": "The city at sunset from the balcony.",
-   "shotId": "everyday/flat-sunset/02"
+   "shotId": "everyday/flat-sunset/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 7070605,
+    "photographer": "17831348",
+    "url": "https://pixabay.com/photos/buildings-balcony-sunset-outlook-7070605/"
+   }
   },
   {
    "id": "p0138",
@@ -3757,7 +4495,13 @@
    "text": [],
    "title": null,
    "caption": "Friends celebrating a birthday.",
-   "shotId": "ananya-bday-2022/group/01"
+   "shotId": "ananya-bday-2022/group/01",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0139",
@@ -3779,13 +4523,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "ananya-bday-2022/cake/01"
+   "shotId": "ananya-bday-2022/cake/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 847907,
+    "photographer": "onanacha",
+    "url": "https://pixabay.com/photos/cake-gift-dessert-chocolate-847907/"
+   }
   },
   {
    "id": "p0140",
@@ -3807,13 +4556,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "ananya-bday-2022/cake/02"
+   "shotId": "ananya-bday-2022/cake/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 2872128,
+    "photographer": "Lolame",
+    "url": "https://pixabay.com/photos/chocolate-cake-chocolate-cakes-cake-2872128/"
+   }
   },
   {
    "id": "p0141",
@@ -3888,7 +4642,13 @@
    "text": [],
    "title": null,
    "caption": "A plate of food at a restaurant.",
-   "shotId": "everyday/food/04"
+   "shotId": "everyday/food/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 3856052,
+    "photographer": "ArtificialOG",
+    "url": "https://pixabay.com/photos/gulab-jamun-indian-food-3856052/"
+   }
   },
   {
    "id": "p0144",
@@ -3910,7 +4670,13 @@
    "text": [],
    "title": null,
    "caption": "Trees in the park in the morning.",
-   "shotId": "everyday/cubbon/02"
+   "shotId": "everyday/cubbon/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 6126432,
+    "photographer": "LUCA_Finardi",
+    "url": "https://pixabay.com/photos/fog-park-fence-trees-silhouettes-6126432/"
+   }
   },
   {
    "id": "p0145",
@@ -3934,7 +4700,13 @@
    "text": [],
    "title": null,
    "caption": "A selfie.",
-   "shotId": "everyday/selfie/03"
+   "shotId": "everyday/selfie/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 970042,
+    "photographer": "1475341",
+    "url": "https://pixabay.com/photos/selfie-woman-young-selfie-stick-970042/"
+   }
   },
   {
    "id": "p0146",
@@ -4010,13 +4782,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "riya-bday-2022/cake/01"
+   "shotId": "riya-bday-2022/cake/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 4516387,
+    "photographer": "manfredrichter",
+    "url": "https://pixabay.com/photos/cake-cream-cake-chocolate-cake-4516387/"
+   }
   },
   {
    "id": "p0149",
@@ -4046,7 +4823,13 @@
    "text": [],
    "title": null,
    "caption": "Friends at a birthday dinner.",
-   "shotId": "riya-bday-2022/friends/02"
+   "shotId": "riya-bday-2022/friends/02",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0150",
@@ -4068,13 +4851,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "riya-bday-2022/cake/02"
+   "shotId": "riya-bday-2022/cake/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 1850011,
+    "photographer": "Pexels",
+    "url": "https://pixabay.com/photos/cake-chocolate-chocolate-cake-1850011/"
+   }
   },
   {
    "id": "p0151",
@@ -4104,7 +4892,13 @@
    "text": [],
    "title": null,
    "caption": "Friends at a birthday dinner.",
-   "shotId": "riya-bday-2022/friends/01"
+   "shotId": "riya-bday-2022/friends/01",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0152",
@@ -4126,7 +4920,13 @@
    "text": [],
    "title": null,
    "caption": "A plate of food at a restaurant.",
-   "shotId": "everyday/food/05"
+   "shotId": "everyday/food/05",
+   "credit": {
+    "source": "pixabay",
+    "id": 1768906,
+    "photographer": "nurabooo",
+    "url": "https://pixabay.com/photos/indian-vegetarian-food-hong-kong-1768906/"
+   }
   },
   {
    "id": "p0153",
@@ -4180,7 +4980,13 @@
    "text": [],
    "title": null,
    "caption": "Monsoon rain on a Pune street.",
-   "shotId": "pune-visit-2022/rain/02"
+   "shotId": "pune-visit-2022/rain/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 1867665,
+    "photographer": "Pexels",
+    "url": "https://pixabay.com/photos/adult-blur-bokeh-city-evening-1867665/"
+   }
   },
   {
    "id": "p0155",
@@ -4207,7 +5013,13 @@
    "text": [],
    "title": null,
    "caption": "Monsoon rain on a Pune street.",
-   "shotId": "pune-visit-2022/rain/01"
+   "shotId": "pune-visit-2022/rain/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 4768502,
+    "photographer": "RahulPandit",
+    "url": "https://pixabay.com/photos/street-rain-traffic-umbrella-4768502/"
+   }
   },
   {
    "id": "p0156",
@@ -4233,7 +5045,13 @@
    "text": [],
    "title": null,
    "caption": "A busy street in Pune.",
-   "shotId": "pune-visit-2022/street/01"
+   "shotId": "pune-visit-2022/street/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 6372164,
+    "photographer": "TRDStudios",
+    "url": "https://pixabay.com/photos/man-vendor-worker-street-market-6372164/"
+   }
   },
   {
    "id": "p0157",
@@ -4262,7 +5080,13 @@
    "text": [],
    "title": null,
    "caption": "Monsoon rain on a Pune street.",
-   "shotId": "pune-visit-2022/rain/03"
+   "shotId": "pune-visit-2022/rain/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 4425160,
+    "photographer": "holdmypixels",
+    "url": "https://pixabay.com/photos/umbrella-rain-wet-weather-cold-4425160/"
+   }
   },
   {
    "id": "p0158",
@@ -4288,7 +5112,13 @@
    "text": [],
    "title": null,
    "caption": "A busy street in Pune.",
-   "shotId": "pune-visit-2022/street/02"
+   "shotId": "pune-visit-2022/street/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 2181892,
+    "photographer": "Pexels",
+    "url": "https://pixabay.com/photos/asia-street-bicycle-bike-busy-2181892/"
+   }
   },
   {
    "id": "p0159",
@@ -4314,7 +5144,13 @@
    "text": [],
    "title": null,
    "caption": "A busy street in Pune.",
-   "shotId": "pune-visit-2022/street/03"
+   "shotId": "pune-visit-2022/street/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 2592859,
+    "photographer": "StockSnap",
+    "url": "https://pixabay.com/photos/bokeh-lights-wet-gutter-2592859/"
+   }
   },
   {
    "id": "p0160",
@@ -4341,7 +5177,13 @@
    "text": [],
    "title": null,
    "caption": "Monsoon rain on a Pune street.",
-   "shotId": "pune-visit-2022/rain/05"
+   "shotId": "pune-visit-2022/rain/05",
+   "credit": {
+    "source": "pixabay",
+    "id": 4807339,
+    "photographer": "binmassam",
+    "url": "https://pixabay.com/photos/woman-umbrella-street-weather-4807339/"
+   }
   },
   {
    "id": "p0161",
@@ -4370,7 +5212,13 @@
    "text": [],
    "title": null,
    "caption": "Monsoon rain on a Pune street.",
-   "shotId": "pune-visit-2022/rain/04"
+   "shotId": "pune-visit-2022/rain/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 4421893,
+    "photographer": "nikondian",
+    "url": "https://pixabay.com/photos/rain-umbrella-pavement-red-black-4421893/"
+   }
   },
   {
    "id": "p0162",
@@ -4394,7 +5242,13 @@
    "text": [],
    "title": null,
    "caption": "The city at sunset from the balcony.",
-   "shotId": "everyday/flat-sunset/03"
+   "shotId": "everyday/flat-sunset/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 5569242,
+    "photographer": "zapCulture",
+    "url": "https://pixabay.com/photos/building-apartments-structure-5569242/"
+   }
   },
   {
    "id": "p0163",
@@ -4443,7 +5297,13 @@
    "text": [],
    "title": null,
    "caption": "A selfie.",
-   "shotId": "everyday/selfie/04"
+   "shotId": "everyday/selfie/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 970044,
+    "photographer": "1475341",
+    "url": "https://pixabay.com/photos/selfie-woman-young-selfie-stick-970044/"
+   }
   },
   {
    "id": "p0165",
@@ -4493,7 +5353,13 @@
    "text": [],
    "title": null,
    "caption": "Balloons and decorations for a kid's birthday.",
-   "shotId": "aarav-bday-2022/decor/01"
+   "shotId": "aarav-bday-2022/decor/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1761634,
+    "photographer": "Tama66",
+    "url": "https://pixabay.com/photos/balloons-colorful-swimming-pool-1761634/"
+   }
   },
   {
    "id": "p0167",
@@ -4525,7 +5391,13 @@
    "text": [],
    "title": null,
    "caption": "Family at a kid's birthday party.",
-   "shotId": "aarav-bday-2022/family/02"
+   "shotId": "aarav-bday-2022/family/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 7048667,
+    "photographer": "Anilsharma26",
+    "url": "https://pixabay.com/photos/baby-girl-birthday-kid-party-7048667/"
+   }
   },
   {
    "id": "p0168",
@@ -4547,13 +5419,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "aarav-bday-2022/cake/02"
+   "shotId": "aarav-bday-2022/cake/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 7172587,
+    "photographer": "mariya_m",
+    "url": "https://pixabay.com/photos/black-forest-cake-cake-celebrate-7172587/"
+   }
   },
   {
    "id": "p0169",
@@ -4583,7 +5460,13 @@
    "text": [],
    "title": null,
    "caption": "A child blowing out candles on a chocolate cake.",
-   "shotId": "aarav-bday-2022/cake/01"
+   "shotId": "aarav-bday-2022/cake/01",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0170",
@@ -4604,13 +5487,18 @@
    "subEvent": null,
    "things": [
     "cake",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A birthday cake.",
-   "shotId": "aarav-bday-2022/cake/03"
+   "shotId": "aarav-bday-2022/cake/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 889754,
+    "photographer": "maria-anne",
+    "url": "https://pixabay.com/photos/cake-cakes-ornament-pastries-889754/"
+   }
   },
   {
    "id": "p0171",
@@ -4640,7 +5528,13 @@
    "text": [],
    "title": null,
    "caption": "Family at a kid's birthday party.",
-   "shotId": "aarav-bday-2022/family/01"
+   "shotId": "aarav-bday-2022/family/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 7048670,
+    "photographer": "Anilsharma26",
+    "url": "https://pixabay.com/photos/baby-girl-birthday-kid-party-7048670/"
+   }
   },
   {
    "id": "p0172",
@@ -4662,7 +5556,13 @@
    "text": [],
    "title": null,
    "caption": "A plate of food at a restaurant.",
-   "shotId": "everyday/food/06"
+   "shotId": "everyday/food/06",
+   "credit": {
+    "source": "pixabay",
+    "id": 7201670,
+    "photographer": "2SIF",
+    "url": "https://pixabay.com/photos/biryani-south-indian-masala-7201670/"
+   }
   },
   {
    "id": "p0173",
@@ -4688,7 +5588,13 @@
    "text": [],
    "title": null,
    "caption": "A colourful rangoli for Diwali.",
-   "shotId": "diwali-2022/rangoli/01"
+   "shotId": "diwali-2022/rangoli/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 344942,
+    "photographer": "ParagKini",
+    "url": "https://pixabay.com/photos/diwali-rangoli-tradition-indian-344942/"
+   }
   },
   {
    "id": "p0174",
@@ -4715,7 +5621,13 @@
    "text": [],
    "title": null,
    "caption": "Diyas lit for Diwali.",
-   "shotId": "diwali-2022/diya/01"
+   "shotId": "diwali-2022/diya/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 2923658,
+    "photographer": "Tanuj_handa",
+    "url": "https://pixabay.com/photos/diya-light-flame-ignite-fire-2923658/"
+   }
   },
   {
    "id": "p0175",
@@ -4745,7 +5657,13 @@
    "text": [],
    "title": null,
    "caption": "Family together for Diwali.",
-   "shotId": "diwali-2022/family/01"
+   "shotId": "diwali-2022/family/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 7736705,
+    "photographer": "r-q",
+    "url": "https://pixabay.com/photos/fireworks-firecrackers-7736705/"
+   }
   },
   {
    "id": "p0176",
@@ -4771,7 +5689,13 @@
    "text": [],
    "title": null,
    "caption": "A plate of Diwali sweets.",
-   "shotId": "diwali-2022/sweets/01"
+   "shotId": "diwali-2022/sweets/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 2290593,
+    "photographer": "veeroo18",
+    "url": "https://pixabay.com/photos/indian-diwali-food-laddu-sweet-2290593/"
+   }
   },
   {
    "id": "p0177",
@@ -4797,7 +5721,13 @@
    "text": [],
    "title": null,
    "caption": "A colourful rangoli for Diwali.",
-   "shotId": "diwali-2022/rangoli/02"
+   "shotId": "diwali-2022/rangoli/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 231339,
+    "photographer": "prasadganapule69",
+    "url": "https://pixabay.com/photos/rangoli-colorful-indian-festival-231339/"
+   }
   },
   {
    "id": "p0178",
@@ -4824,7 +5754,13 @@
    "text": [],
    "title": null,
    "caption": "Diyas lit for Diwali.",
-   "shotId": "diwali-2022/diya/02"
+   "shotId": "diwali-2022/diya/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 2865412,
+    "photographer": "ask2sam",
+    "url": "https://pixabay.com/photos/happy-diwali-diya-deepavali-2865412/"
+   }
   },
   {
    "id": "p0179",
@@ -4856,7 +5792,13 @@
    "text": [],
    "title": null,
    "caption": "Family together for Diwali.",
-   "shotId": "diwali-2022/family/02"
+   "shotId": "diwali-2022/family/02",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0180",
@@ -4879,7 +5821,13 @@
    "text": [],
    "title": null,
    "caption": "The pink façade of Hawa Mahal with its many small windows.",
-   "shotId": "jaipur-2022/hawa-mahal/01"
+   "shotId": "jaipur-2022/hawa-mahal/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 6156123,
+    "photographer": "dedishari",
+    "url": "https://pixabay.com/photos/hawa-mahal-palace-architecture-6156123/"
+   }
   },
   {
    "id": "p0181",
@@ -4905,7 +5853,13 @@
    "text": [],
    "title": null,
    "caption": "The pink façade of Hawa Mahal with its many small windows.",
-   "shotId": "jaipur-2022/hawa-mahal/02"
+   "shotId": "jaipur-2022/hawa-mahal/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 4697399,
+    "photographer": "hhach",
+    "url": "https://pixabay.com/photos/hawa-mahal-palace-of-winds-building-4697399/"
+   }
   },
   {
    "id": "p0182",
@@ -4927,7 +5881,13 @@
    "text": [],
    "title": null,
    "caption": "Amer Fort on the hill.",
-   "shotId": "jaipur-2022/amer-fort/01"
+   "shotId": "jaipur-2022/amer-fort/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 6772812,
+    "photographer": "mkumar123",
+    "url": "https://pixabay.com/photos/fort-travel-tourism-amer-rajasthan-6772812/"
+   }
   },
   {
    "id": "p0183",
@@ -4956,7 +5916,13 @@
    "text": [],
    "title": null,
    "caption": "Friends playing in the snow in the mountains.",
-   "shotId": "manali-2022/snow/02"
+   "shotId": "manali-2022/snow/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 2124113,
+    "photographer": "Kanenori",
+    "url": "https://pixabay.com/photos/mountain-climbing-5-dragon-peak-2124113/"
+   }
   },
   {
    "id": "p0184",
@@ -4985,7 +5951,13 @@
    "text": [],
    "title": null,
    "caption": "Friends playing in the snow in the mountains.",
-   "shotId": "manali-2022/snow/01"
+   "shotId": "manali-2022/snow/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 4766495,
+    "photographer": "Ri_Ya",
+    "url": "https://pixabay.com/photos/skiing-mountain-winter-snow-4766495/"
+   }
   },
   {
    "id": "p0185",
@@ -5012,7 +5984,13 @@
    "text": [],
    "title": null,
    "caption": "Mountains around Manali.",
-   "shotId": "manali-2022/mountains/01"
+   "shotId": "manali-2022/mountains/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 9643430,
+    "photographer": "arjayneyra",
+    "url": "https://pixabay.com/photos/mountains-nature-landscape-mountain-9643430/"
+   }
   },
   {
    "id": "p0186",
@@ -5067,7 +6045,13 @@
    "text": [],
    "title": null,
    "caption": "Friends playing in the snow in the mountains.",
-   "shotId": "manali-2022/snow/03"
+   "shotId": "manali-2022/snow/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 6657399,
+    "photographer": "Mariakray",
+    "url": "https://pixabay.com/photos/chairlift-snow-mountain-fog-winter-6657399/"
+   }
   },
   {
    "id": "p0188",
@@ -5094,7 +6078,13 @@
    "text": [],
    "title": null,
    "caption": "A cosy café in the mountains.",
-   "shotId": "manali-2022/cafe/01"
+   "shotId": "manali-2022/cafe/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 7183474,
+    "photographer": "KailashKumarPhotography",
+    "url": "https://pixabay.com/photos/sweet-food-cuisine-sugary-dessert-7183474/"
+   }
   },
   {
    "id": "p0189",
@@ -5124,7 +6114,13 @@
    "text": [],
    "title": null,
    "caption": "Friends in winter jackets.",
-   "shotId": "manali-2022/friends/01"
+   "shotId": "manali-2022/friends/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 8509637,
+    "photographer": "Surprising_Media",
+    "url": "https://pixabay.com/photos/women-beauty-outdoors-casual-8509637/"
+   }
   },
   {
    "id": "p0190",
@@ -5151,7 +6147,13 @@
    "text": [],
    "title": null,
    "caption": "Mountains around Manali.",
-   "shotId": "manali-2022/mountains/02"
+   "shotId": "manali-2022/mountains/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 2064522,
+    "photographer": "12019",
+    "url": "https://pixabay.com/photos/ama-dablam-snow-mountain-peak-2064522/"
+   }
   },
   {
    "id": "p0191",
@@ -5205,7 +6207,13 @@
    "text": [],
    "title": null,
    "caption": "Friends playing in the snow in the mountains.",
-   "shotId": "manali-2022/snow/05"
+   "shotId": "manali-2022/snow/05",
+   "credit": {
+    "source": "pixabay",
+    "id": 15958,
+    "photographer": "PublicDomainPictures",
+    "url": "https://pixabay.com/photos/active-downhill-fun-lifestyle-15958/"
+   }
   },
   {
    "id": "p0193",
@@ -5235,7 +6243,13 @@
    "text": [],
    "title": null,
    "caption": "Friends in a snowball fight in the mountains.",
-   "shotId": "manali-2022/snow/04"
+   "shotId": "manali-2022/snow/04",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1",
+    "photographer": "AI-generated (gpt-image-1)",
+    "url": ""
+   }
   },
   {
    "id": "p0194",
@@ -5262,7 +6276,13 @@
    "text": [],
    "title": null,
    "caption": "Mountains around Manali.",
-   "shotId": "manali-2022/mountains/03"
+   "shotId": "manali-2022/mountains/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 7858482,
+    "photographer": "wholesome_manik",
+    "url": "https://pixabay.com/photos/mountain-fishtail-himalaya-nepal-7858482/"
+   }
   },
   {
    "id": "p0195",
@@ -5289,7 +6309,13 @@
    "text": [],
    "title": null,
    "caption": "A cosy café in the mountains.",
-   "shotId": "manali-2022/cafe/02"
+   "shotId": "manali-2022/cafe/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 5885584,
+    "photographer": "Jaye28",
+    "url": "https://pixabay.com/photos/food-dish-indian-dessert-dessert-5885584/"
+   }
   },
   {
    "id": "p0196",
@@ -5318,7 +6344,13 @@
    "text": [],
    "title": null,
    "caption": "Friends playing in the snow in the mountains.",
-   "shotId": "manali-2022/snow/07"
+   "shotId": "manali-2022/snow/07",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0197",
@@ -5348,7 +6380,13 @@
    "text": [],
    "title": null,
    "caption": "Friends playing in the snow in the mountains.",
-   "shotId": "manali-2022/snow/06"
+   "shotId": "manali-2022/snow/06",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0198",
@@ -5375,7 +6413,13 @@
    "text": [],
    "title": null,
    "caption": "Mountains around Manali.",
-   "shotId": "manali-2022/mountains/04"
+   "shotId": "manali-2022/mountains/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 6043079,
+    "photographer": "pehrlich",
+    "url": "https://pixabay.com/photos/mountains-summit-landscape-trees-6043079/"
+   }
   },
   {
    "id": "p0199",
@@ -5404,7 +6448,13 @@
    "text": [],
    "title": null,
    "caption": "Friends playing in the snow in the mountains.",
-   "shotId": "manali-2022/snow/08"
+   "shotId": "manali-2022/snow/08",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0200",
@@ -5434,7 +6484,13 @@
    "text": [],
    "title": null,
    "caption": "Friends in winter jackets.",
-   "shotId": "manali-2022/friends/02"
+   "shotId": "manali-2022/friends/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 4707539,
+    "photographer": "ottawagraphics",
+    "url": "https://pixabay.com/photos/women-snow-friends-happy-playing-4707539/"
+   }
   },
   {
    "id": "p0201",
@@ -5461,7 +6517,13 @@
    "text": [],
    "title": null,
    "caption": "A cosy café in the mountains.",
-   "shotId": "manali-2022/cafe/03"
+   "shotId": "manali-2022/cafe/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 7405204,
+    "photographer": "RavendraSingh",
+    "url": "https://pixabay.com/photos/almonds-aroma-cream-fatty-7405204/"
+   }
   },
   {
    "id": "p0202",
@@ -5490,7 +6552,13 @@
    "text": [],
    "title": null,
    "caption": "Friends playing in the snow in the mountains.",
-   "shotId": "manali-2022/snow/10"
+   "shotId": "manali-2022/snow/10",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0203",
@@ -5517,7 +6585,13 @@
    "text": [],
    "title": null,
    "caption": "Mountains around Manali.",
-   "shotId": "manali-2022/mountains/05"
+   "shotId": "manali-2022/mountains/05",
+   "credit": {
+    "source": "pixabay",
+    "id": 7775867,
+    "photographer": "balajisrinivasan",
+    "url": "https://pixabay.com/photos/mountain-himalaya-snow-7775867/"
+   }
   },
   {
    "id": "p0204",
@@ -5547,7 +6621,13 @@
    "text": [],
    "title": null,
    "caption": "Friends playing in the snow in the mountains.",
-   "shotId": "manali-2022/snow/09"
+   "shotId": "manali-2022/snow/09",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0205",
@@ -5569,7 +6649,13 @@
    "text": [],
    "title": null,
    "caption": "Trees in the park in the morning.",
-   "shotId": "everyday/cubbon/03"
+   "shotId": "everyday/cubbon/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 4209944,
+    "photographer": "johnNaturePhotos",
+    "url": "https://pixabay.com/photos/sad-man-person-atmosphere-mood-4209944/"
+   }
   },
   {
    "id": "p0206",
@@ -5616,7 +6702,13 @@
    "text": [],
    "title": null,
    "caption": "A plate of food at a restaurant.",
-   "shotId": "everyday/food/07"
+   "shotId": "everyday/food/07",
+   "credit": {
+    "source": "pixabay",
+    "id": 1481498,
+    "photographer": "GOLDINPIC",
+    "url": "https://pixabay.com/photos/india-indian-indian-food-chicken-1481498/"
+   }
   },
   {
    "id": "p0208",
@@ -5640,7 +6732,13 @@
    "text": [],
    "title": null,
    "caption": "The city at sunset from the balcony.",
-   "shotId": "everyday/flat-sunset/04"
+   "shotId": "everyday/flat-sunset/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 6017233,
+    "photographer": "LYUCHI",
+    "url": "https://pixabay.com/photos/building-balcony-city-haze-fog-6017233/"
+   }
   },
   {
    "id": "p0209",
@@ -5695,7 +6793,13 @@
    "text": [],
    "title": null,
    "caption": "Turmeric paste and marigolds at the haldi.",
-   "shotId": "rohan-wedding-2023/haldi/ritual-04"
+   "shotId": "rohan-wedding-2023/haldi/ritual-04",
+   "credit": {
+    "source": "pixabay",
+    "id": 6615901,
+    "photographer": "yogendras31",
+    "url": "https://pixabay.com/photos/outdoor-bihar-ganges-celebration-6615901/"
+   }
   },
   {
    "id": "p0211",
@@ -5725,7 +6829,13 @@
    "text": [],
    "title": null,
    "caption": "Turmeric paste and marigolds at the haldi.",
-   "shotId": "rohan-wedding-2023/haldi/ritual-03"
+   "shotId": "rohan-wedding-2023/haldi/ritual-03",
+   "credit": {
+    "source": "pixabay",
+    "id": 2932548,
+    "photographer": "SwadhinManov",
+    "url": "https://pixabay.com/photos/indian-rituals-during-marriage-2932548/"
+   }
   },
   {
    "id": "p0212",
@@ -5755,7 +6865,13 @@
    "text": [],
    "title": null,
    "caption": "Turmeric paste and marigolds at the haldi.",
-   "shotId": "rohan-wedding-2023/haldi/ritual-02"
+   "shotId": "rohan-wedding-2023/haldi/ritual-02",
+   "credit": {
+    "source": "pixabay",
+    "id": 5050547,
+    "photographer": "Natalye2409",
+    "url": "https://pixabay.com/photos/haldi-ceremony-rituals-india-5050547/"
+   }
   },
   {
    "id": "p0213",
@@ -5784,7 +6900,13 @@
    "text": [],
    "title": null,
    "caption": "Turmeric paste and marigolds at the haldi.",
-   "shotId": "rohan-wedding-2023/haldi/ritual-01"
+   "shotId": "rohan-wedding-2023/haldi/ritual-01",
+   "credit": {
+    "source": "pixabay",
+    "id": 5050550,
+    "photographer": "Natalye2409",
+    "url": "https://pixabay.com/photos/haldi-ceremony-rituals-india-5050550/"
+   }
   },
   {
    "id": "p0214",
@@ -5814,7 +6936,13 @@
    "text": [],
    "title": null,
    "caption": "Turmeric paste and marigolds at the haldi.",
-   "shotId": "rohan-wedding-2023/haldi/ritual-06"
+   "shotId": "rohan-wedding-2023/haldi/ritual-06",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0215",
@@ -5844,7 +6972,13 @@
    "text": [],
    "title": null,
    "caption": "Turmeric paste and marigolds at the haldi.",
-   "shotId": "rohan-wedding-2023/haldi/ritual-05"
+   "shotId": "rohan-wedding-2023/haldi/ritual-05",
+   "credit": {
+    "source": "pixabay",
+    "id": 4004294,
+    "photographer": "ApertureWorks",
+    "url": "https://pixabay.com/photos/mehendi-hands-wedding-bangles-4004294/"
+   }
   },
   {
    "id": "p0216",
@@ -5877,7 +7011,13 @@
    "text": [],
    "title": null,
    "caption": "A group dance in yellow at the haldi.",
-   "shotId": "rohan-wedding-2023/haldi/dance-03"
+   "shotId": "rohan-wedding-2023/haldi/dance-03",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0217",
@@ -5909,7 +7049,13 @@
    "text": [],
    "title": null,
    "caption": "A group dance in yellow at the haldi.",
-   "shotId": "rohan-wedding-2023/haldi/dance-04"
+   "shotId": "rohan-wedding-2023/haldi/dance-04",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0218",
@@ -5941,7 +7087,13 @@
    "text": [],
    "title": null,
    "caption": "A group dance in yellow at the haldi.",
-   "shotId": "rohan-wedding-2023/haldi/dance-02"
+   "shotId": "rohan-wedding-2023/haldi/dance-02",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1",
+    "photographer": "AI-generated (gpt-image-1)",
+    "url": ""
+   }
   },
   {
    "id": "p0219",
@@ -5974,7 +7126,13 @@
    "text": [],
    "title": null,
    "caption": "A group dance in yellow at the haldi.",
-   "shotId": "rohan-wedding-2023/haldi/dance-01"
+   "shotId": "rohan-wedding-2023/haldi/dance-01",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0220",
@@ -6005,7 +7163,13 @@
    "text": [],
    "title": null,
    "caption": "Friends in yellow at the haldi.",
-   "shotId": "rohan-wedding-2023/haldi/group-02"
+   "shotId": "rohan-wedding-2023/haldi/group-02",
+   "credit": {
+    "source": "pixabay",
+    "id": 9325558,
+    "photographer": "fotographiya",
+    "url": "https://pixabay.com/photos/wedding-couple-marriage-culture-9325558/"
+   }
   },
   {
    "id": "p0221",
@@ -6036,7 +7200,13 @@
    "text": [],
    "title": null,
    "caption": "Friends in yellow at the haldi.",
-   "shotId": "rohan-wedding-2023/haldi/group-03"
+   "shotId": "rohan-wedding-2023/haldi/group-03",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0222",
@@ -6067,7 +7237,13 @@
    "text": [],
    "title": null,
    "caption": "Friends in yellow at the haldi.",
-   "shotId": "rohan-wedding-2023/haldi/group-04"
+   "shotId": "rohan-wedding-2023/haldi/group-04",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0223",
@@ -6099,7 +7275,13 @@
    "text": [],
    "title": null,
    "caption": "Friends in yellow at the haldi.",
-   "shotId": "rohan-wedding-2023/haldi/group-01"
+   "shotId": "rohan-wedding-2023/haldi/group-01",
+   "credit": {
+    "source": "pixabay",
+    "id": 7640653,
+    "photographer": "Jigneshvsv",
+    "url": "https://pixabay.com/photos/indian-wedding-haldi-pose-bride-7640653/"
+   }
   },
   {
    "id": "p0224",
@@ -6127,7 +7309,13 @@
    "text": [],
    "title": null,
    "caption": "The lit-up stage at the sangeet.",
-   "shotId": "rohan-wedding-2023/sangeet/stage-02"
+   "shotId": "rohan-wedding-2023/sangeet/stage-02",
+   "credit": {
+    "source": "pixabay",
+    "id": 3084876,
+    "photographer": "mikewallimages",
+    "url": "https://pixabay.com/photos/concert-crowd-silhouette-3084876/"
+   }
   },
   {
    "id": "p0225",
@@ -6155,7 +7343,13 @@
    "text": [],
    "title": null,
    "caption": "The lit-up stage at the sangeet.",
-   "shotId": "rohan-wedding-2023/sangeet/stage-03"
+   "shotId": "rohan-wedding-2023/sangeet/stage-03",
+   "credit": {
+    "source": "pixabay",
+    "id": 5644247,
+    "photographer": "JanBrzezinski",
+    "url": "https://pixabay.com/photos/performers-dancing-silhouette-dance-5644247/"
+   }
   },
   {
    "id": "p0226",
@@ -6187,7 +7381,13 @@
    "text": [],
    "title": null,
    "caption": "Friends dressed up for the sangeet.",
-   "shotId": "rohan-wedding-2023/sangeet/group-01"
+   "shotId": "rohan-wedding-2023/sangeet/group-01",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0227",
@@ -6219,7 +7419,13 @@
    "text": [],
    "title": null,
    "caption": "A group dance under stage lights at the sangeet.",
-   "shotId": "rohan-wedding-2023/sangeet/dance-03"
+   "shotId": "rohan-wedding-2023/sangeet/dance-03",
+   "credit": {
+    "source": "pixabay",
+    "id": 4906807,
+    "photographer": "Chuotanhls",
+    "url": "https://pixabay.com/photos/black-group-crowd-dancing-crew-4906807/"
+   }
   },
   {
    "id": "p0228",
@@ -6250,7 +7456,13 @@
    "text": [],
    "title": null,
    "caption": "Friends dressed up for the sangeet.",
-   "shotId": "rohan-wedding-2023/sangeet/group-05"
+   "shotId": "rohan-wedding-2023/sangeet/group-05",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0229",
@@ -6281,7 +7493,13 @@
    "text": [],
    "title": null,
    "caption": "Friends dressed up for the sangeet.",
-   "shotId": "rohan-wedding-2023/sangeet/group-02"
+   "shotId": "rohan-wedding-2023/sangeet/group-02",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0230",
@@ -6312,7 +7530,13 @@
    "text": [],
    "title": null,
    "caption": "Friends dressed up for the sangeet.",
-   "shotId": "rohan-wedding-2023/sangeet/group-06"
+   "shotId": "rohan-wedding-2023/sangeet/group-06",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0231",
@@ -6340,7 +7564,13 @@
    "text": [],
    "title": null,
    "caption": "The lit-up stage at the sangeet.",
-   "shotId": "rohan-wedding-2023/sangeet/stage-01"
+   "shotId": "rohan-wedding-2023/sangeet/stage-01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1056764,
+    "photographer": "Activedia",
+    "url": "https://pixabay.com/photos/crowd-concert-music-festival-party-1056764/"
+   }
   },
   {
    "id": "p0232",
@@ -6372,7 +7602,13 @@
    "text": [],
    "title": null,
    "caption": "Friends dressed up for the sangeet.",
-   "shotId": "rohan-wedding-2023/sangeet/group-03"
+   "shotId": "rohan-wedding-2023/sangeet/group-03",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0233",
@@ -6405,7 +7641,13 @@
    "text": [],
    "title": null,
    "caption": "Friends dressed up for the sangeet.",
-   "shotId": "rohan-wedding-2023/sangeet/group-04"
+   "shotId": "rohan-wedding-2023/sangeet/group-04",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0234",
@@ -6438,7 +7680,13 @@
    "text": [],
    "title": null,
    "caption": "A group dance under stage lights at the sangeet.",
-   "shotId": "rohan-wedding-2023/sangeet/dance-01"
+   "shotId": "rohan-wedding-2023/sangeet/dance-01",
+   "credit": {
+    "source": "pixabay",
+    "id": 92449,
+    "photographer": "12019",
+    "url": "https://pixabay.com/photos/bodoland-india-women-girls-dancing-92449/"
+   }
   },
   {
    "id": "p0235",
@@ -6469,7 +7717,13 @@
    "text": [],
    "title": null,
    "caption": "A group dance under stage lights at the sangeet.",
-   "shotId": "rohan-wedding-2023/sangeet/dance-05"
+   "shotId": "rohan-wedding-2023/sangeet/dance-05",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0236",
@@ -6502,7 +7756,13 @@
    "text": [],
    "title": null,
    "caption": "A group dance under stage lights at the sangeet.",
-   "shotId": "rohan-wedding-2023/sangeet/dance-06"
+   "shotId": "rohan-wedding-2023/sangeet/dance-06",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0237",
@@ -6533,7 +7793,13 @@
    "text": [],
    "title": null,
    "caption": "A group dance under stage lights at the sangeet.",
-   "shotId": "rohan-wedding-2023/sangeet/dance-02"
+   "shotId": "rohan-wedding-2023/sangeet/dance-02",
+   "credit": {
+    "source": "pixabay",
+    "id": 5321562,
+    "photographer": "clarencealford",
+    "url": "https://pixabay.com/photos/dance-dancers-performance-art-5321562/"
+   }
   },
   {
    "id": "p0238",
@@ -6561,7 +7827,13 @@
    "text": [],
    "title": null,
    "caption": "The lit-up stage at the sangeet.",
-   "shotId": "rohan-wedding-2023/sangeet/stage-04"
+   "shotId": "rohan-wedding-2023/sangeet/stage-04",
+   "credit": {
+    "source": "pixabay",
+    "id": 1868137,
+    "photographer": "Pexels",
+    "url": "https://pixabay.com/photos/audience-backlit-band-battle-1868137/"
+   }
   },
   {
    "id": "p0239",
@@ -6593,7 +7865,13 @@
    "text": [],
    "title": null,
    "caption": "A group dance under stage lights at the sangeet.",
-   "shotId": "rohan-wedding-2023/sangeet/dance-04"
+   "shotId": "rohan-wedding-2023/sangeet/dance-04",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0240",
@@ -6623,7 +7901,13 @@
    "text": [],
    "title": null,
    "caption": "A group photo with the couple.",
-   "shotId": "rohan-wedding-2023/pheras/group-02"
+   "shotId": "rohan-wedding-2023/pheras/group-02",
+   "credit": {
+    "source": "pixabay",
+    "id": 7743478,
+    "photographer": "snapitostudio",
+    "url": "https://pixabay.com/photos/couple-marriage-wedding-love-heart-7743478/"
+   }
   },
   {
    "id": "p0241",
@@ -6652,7 +7936,13 @@
    "text": [],
    "title": null,
    "caption": "The couple with garlands at the wedding.",
-   "shotId": "rohan-wedding-2023/pheras/couple-03"
+   "shotId": "rohan-wedding-2023/pheras/couple-03",
+   "credit": {
+    "source": "pixabay",
+    "id": 6888615,
+    "photographer": "drakcode",
+    "url": "https://pixabay.com/photos/bride-groom-wedding-day-6888615/"
+   }
   },
   {
    "id": "p0242",
@@ -6681,7 +7971,13 @@
    "text": [],
    "title": null,
    "caption": "The couple with garlands at the wedding.",
-   "shotId": "rohan-wedding-2023/pheras/couple-01"
+   "shotId": "rohan-wedding-2023/pheras/couple-01",
+   "credit": {
+    "source": "pixabay",
+    "id": 6595090,
+    "photographer": "vatsalrbhatt",
+    "url": "https://pixabay.com/photos/wedding-couple-hands-wedding-rings-6595090/"
+   }
   },
   {
    "id": "p0243",
@@ -6708,7 +8004,13 @@
    "text": [],
    "title": null,
    "caption": "The flower-decked mandap.",
-   "shotId": "rohan-wedding-2023/pheras/mandap-02"
+   "shotId": "rohan-wedding-2023/pheras/mandap-02",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0244",
@@ -6737,7 +8039,13 @@
    "text": [],
    "title": null,
    "caption": "The couple with garlands at the wedding.",
-   "shotId": "rohan-wedding-2023/pheras/couple-02"
+   "shotId": "rohan-wedding-2023/pheras/couple-02",
+   "credit": {
+    "source": "pixabay",
+    "id": 6570391,
+    "photographer": "anoop1992",
+    "url": "https://pixabay.com/photos/couple-wedding-indian-wedding-india-6570391/"
+   }
   },
   {
    "id": "p0245",
@@ -6764,7 +8072,13 @@
    "text": [],
    "title": null,
    "caption": "The flower-decked mandap.",
-   "shotId": "rohan-wedding-2023/pheras/mandap-03"
+   "shotId": "rohan-wedding-2023/pheras/mandap-03",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0246",
@@ -6791,7 +8105,13 @@
    "text": [],
    "title": null,
    "caption": "The flower-decked mandap.",
-   "shotId": "rohan-wedding-2023/pheras/mandap-01"
+   "shotId": "rohan-wedding-2023/pheras/mandap-01",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0247",
@@ -6822,7 +8142,13 @@
    "text": [],
    "title": null,
    "caption": "A group photo with the couple.",
-   "shotId": "rohan-wedding-2023/pheras/group-03"
+   "shotId": "rohan-wedding-2023/pheras/group-03",
+   "credit": {
+    "source": "pixabay",
+    "id": 4615557,
+    "photographer": "OlcayErtem",
+    "url": "https://pixabay.com/photos/happy-valentines-day-couple-wedding-4615557/"
+   }
   },
   {
    "id": "p0248",
@@ -6853,7 +8179,13 @@
    "text": [],
    "title": null,
    "caption": "A group photo with the couple.",
-   "shotId": "rohan-wedding-2023/pheras/group-01"
+   "shotId": "rohan-wedding-2023/pheras/group-01",
+   "credit": {
+    "source": "pixabay",
+    "id": 3081931,
+    "photographer": "huynhthientu",
+    "url": "https://pixabay.com/photos/wedding-wedding-photography-3081931/"
+   }
   },
   {
    "id": "p0249",
@@ -6880,7 +8212,13 @@
    "text": [],
    "title": null,
    "caption": "The flower-decked mandap.",
-   "shotId": "rohan-wedding-2023/pheras/mandap-04"
+   "shotId": "rohan-wedding-2023/pheras/mandap-04",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0250",
@@ -6934,7 +8272,13 @@
    "text": [],
    "title": null,
    "caption": "A selfie.",
-   "shotId": "everyday/selfie/05"
+   "shotId": "everyday/selfie/05",
+   "credit": {
+    "source": "pixabay",
+    "id": 3653320,
+    "photographer": "F1Digitals",
+    "url": "https://pixabay.com/photos/girl-bean-bag-couch-sitting-people-3653320/"
+   }
   },
   {
    "id": "p0252",
@@ -7013,7 +8357,13 @@
    "text": [],
    "title": null,
    "caption": "A slice of chocolate cake at a café.",
-   "shotId": "everyday/dessert/01"
+   "shotId": "everyday/dessert/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1935187,
+    "photographer": "Michelle-Maria",
+    "url": "https://pixabay.com/photos/dessert-case-chocolate-food-gourmet-1935187/"
+   }
   },
   {
    "id": "p0255",
@@ -7035,13 +8385,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "neha-bday-2023/cake/02"
+   "shotId": "neha-bday-2023/cake/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 6290100,
+    "photographer": "refuser0786",
+    "url": "https://pixabay.com/photos/cakes-chocolate-frosting-icing-6290100/"
+   }
   },
   {
    "id": "p0256",
@@ -7070,7 +8425,13 @@
    "text": [],
    "title": null,
    "caption": "Friends celebrating a birthday.",
-   "shotId": "neha-bday-2023/group/01"
+   "shotId": "neha-bday-2023/group/01",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0257",
@@ -7092,13 +8453,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "neha-bday-2023/cake/01"
+   "shotId": "neha-bday-2023/cake/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 847915,
+    "photographer": "onanacha",
+    "url": "https://pixabay.com/photos/sweets-cake-gift-dessert-chocolate-847915/"
+   }
   },
   {
    "id": "p0258",
@@ -7121,7 +8487,13 @@
    "text": [],
    "title": null,
    "caption": "A desk with a laptop at the office.",
-   "shotId": "everyday/office/02"
+   "shotId": "everyday/office/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 2846221,
+    "photographer": "6689062",
+    "url": "https://pixabay.com/photos/business-computer-mobile-smartphone-2846221/"
+   }
   },
   {
    "id": "p0259",
@@ -7147,7 +8519,13 @@
    "text": [],
    "title": null,
    "caption": "Team lunch with colleagues.",
-   "shotId": "everyday/team-lunch/02"
+   "shotId": "everyday/team-lunch/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 6833014,
+    "photographer": "SwastikArora",
+    "url": "https://pixabay.com/photos/tea-chai-street-street-food-6833014/"
+   }
   },
   {
    "id": "p0260",
@@ -7169,7 +8547,13 @@
    "text": [],
    "title": null,
    "caption": "A plate of food at a restaurant.",
-   "shotId": "everyday/food/08"
+   "shotId": "everyday/food/08",
+   "credit": {
+    "source": "pixabay",
+    "id": 315691,
+    "photographer": "PublicDomainPictures",
+    "url": "https://pixabay.com/photos/buffet-indian-food-spices-lunch-315691/"
+   }
   },
   {
    "id": "p0261",
@@ -7233,7 +8617,13 @@
    "text": [],
    "title": null,
    "caption": "Friends at a birthday dinner.",
-   "shotId": "riya-bday-2023/friends/02"
+   "shotId": "riya-bday-2023/friends/02",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0263",
@@ -7264,7 +8654,13 @@
    "text": [],
    "title": null,
    "caption": "Friends at a birthday dinner.",
-   "shotId": "riya-bday-2023/friends/01"
+   "shotId": "riya-bday-2023/friends/01",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0264",
@@ -7286,13 +8682,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "riya-bday-2023/cake/01"
+   "shotId": "riya-bday-2023/cake/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 3544619,
+    "photographer": "guvo59",
+    "url": "https://pixabay.com/photos/cakes-baked-to-bake-cute-calories-3544619/"
+   }
   },
   {
    "id": "p0265",
@@ -7314,13 +8715,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "riya-bday-2023/cake/02"
+   "shotId": "riya-bday-2023/cake/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 4695734,
+    "photographer": "MrGajowy3",
+    "url": "https://pixabay.com/photos/cake-delicious-chocolate-birthday-4695734/"
+   }
   },
   {
    "id": "p0266",
@@ -7369,7 +8775,13 @@
    "text": [],
    "title": null,
    "caption": "A selfie.",
-   "shotId": "everyday/selfie/06"
+   "shotId": "everyday/selfie/06",
+   "credit": {
+    "source": "pixabay",
+    "id": 6930081,
+    "photographer": "mahbubhasan2550",
+    "url": "https://pixabay.com/photos/woman-model-portrait-pose-phone-6930081/"
+   }
   },
   {
    "id": "p0268",
@@ -7395,7 +8807,13 @@
    "text": [],
    "title": null,
    "caption": "Boxes and a new room after moving flat.",
-   "shotId": "move-hsr-2023/flat/01"
+   "shotId": "move-hsr-2023/flat/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1931740,
+    "photographer": "congerdesign",
+    "url": "https://pixabay.com/photos/wrapping-paper-fragile-wrap-up-move-1931740/"
+   }
   },
   {
    "id": "p0269",
@@ -7421,7 +8839,13 @@
    "text": [],
    "title": null,
    "caption": "Boxes and a new room after moving flat.",
-   "shotId": "move-hsr-2023/flat/02"
+   "shotId": "move-hsr-2023/flat/02",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0270",
@@ -7447,7 +8871,13 @@
    "text": [],
    "title": null,
    "caption": "Boxes and a new room after moving flat.",
-   "shotId": "move-hsr-2023/flat/03"
+   "shotId": "move-hsr-2023/flat/03",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0271",
@@ -7473,7 +8903,13 @@
    "text": [],
    "title": null,
    "caption": "Boxes and a new room after moving flat.",
-   "shotId": "move-hsr-2023/flat/04"
+   "shotId": "move-hsr-2023/flat/04",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0272",
@@ -7499,7 +8935,13 @@
    "text": [],
    "title": null,
    "caption": "Boxes and a new room after moving flat.",
-   "shotId": "move-hsr-2023/flat/05"
+   "shotId": "move-hsr-2023/flat/05",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0273",
@@ -7525,7 +8967,13 @@
    "text": [],
    "title": null,
    "caption": "Boxes and a new room after moving flat.",
-   "shotId": "move-hsr-2023/flat/06"
+   "shotId": "move-hsr-2023/flat/06",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0274",
@@ -7549,7 +8997,13 @@
    "text": [],
    "title": null,
    "caption": "The city at sunset from the balcony.",
-   "shotId": "everyday/flat-sunset/05"
+   "shotId": "everyday/flat-sunset/05",
+   "credit": {
+    "source": "pixabay",
+    "id": 5488418,
+    "photographer": "Arshadwazir",
+    "url": "https://pixabay.com/photos/sunrise-urban-daw-clouds-sun-sky-5488418/"
+   }
   },
   {
    "id": "p0275",
@@ -7602,7 +9056,13 @@
    "text": [],
    "title": null,
    "caption": "A plate of food at a restaurant.",
-   "shotId": "everyday/food/09"
+   "shotId": "everyday/food/09",
+   "credit": {
+    "source": "pixabay",
+    "id": 1481499,
+    "photographer": "GOLDINPIC",
+    "url": "https://pixabay.com/photos/india-indian-indian-food-chicken-1481499/"
+   }
   },
   {
    "id": "p0277",
@@ -7623,7 +9083,13 @@
    "text": [],
    "title": null,
    "caption": "Strips of medicine tablets.",
-   "shotId": "fever-2023/medicine/01"
+   "shotId": "fever-2023/medicine/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 257336,
+    "photographer": "jarmoluk",
+    "url": "https://pixabay.com/photos/medications-tablets-medicine-cure-257336/"
+   }
   },
   {
    "id": "p0278",
@@ -7644,7 +9110,13 @@
    "text": [],
    "title": null,
    "caption": "A digital thermometer.",
-   "shotId": "fever-2023/thermometer/01"
+   "shotId": "fever-2023/thermometer/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1935504,
+    "photographer": "Myriams-Fotos",
+    "url": "https://pixabay.com/photos/clinical-thermometer-thermometer-1935504/"
+   }
   },
   {
    "id": "p0279",
@@ -7697,7 +9169,13 @@
    "text": [],
    "title": null,
    "caption": "A slice of chocolate cake at a café.",
-   "shotId": "everyday/dessert/02"
+   "shotId": "everyday/dessert/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 282313,
+    "photographer": "jarmoluk",
+    "url": "https://pixabay.com/photos/bananas-dessert-sweets-282313/"
+   }
   },
   {
    "id": "p0281",
@@ -7718,7 +9196,13 @@
    "text": [],
    "title": null,
    "caption": "Strips of medicine tablets.",
-   "shotId": "fever-2023/medicine/02"
+   "shotId": "fever-2023/medicine/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 6127501,
+    "photographer": "HeungSoon",
+    "url": "https://pixabay.com/photos/pills-supplement-medicine-treatment-6127501/"
+   }
   },
   {
    "id": "p0282",
@@ -7771,7 +9255,13 @@
    "text": [],
    "title": null,
    "caption": "Trees in the park in the morning.",
-   "shotId": "everyday/cubbon/04"
+   "shotId": "everyday/cubbon/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 4211946,
+    "photographer": "wal_172619",
+    "url": "https://pixabay.com/photos/jogging-fitness-jogger-movement-4211946/"
+   }
   },
   {
    "id": "p0284",
@@ -7823,7 +9313,13 @@
    "text": [],
    "title": null,
    "caption": "A beach in Gokarna.",
-   "shotId": "gokarna-2023/beach/01"
+   "shotId": "gokarna-2023/beach/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 6292382,
+    "photographer": "Kanenori",
+    "url": "https://pixabay.com/photos/beach-sea-footprints-sand-6292382/"
+   }
   },
   {
    "id": "p0286",
@@ -7852,7 +9348,13 @@
    "text": [],
    "title": null,
    "caption": "A beach in Gokarna.",
-   "shotId": "gokarna-2023/beach/02"
+   "shotId": "gokarna-2023/beach/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 3369140,
+    "photographer": "stux",
+    "url": "https://pixabay.com/photos/beach-sand-sea-sandy-beach-3369140/"
+   }
   },
   {
    "id": "p0287",
@@ -7879,7 +9381,13 @@
    "text": [],
    "title": null,
    "caption": "Sunset over the sea from the cliffs.",
-   "shotId": "gokarna-2023/sunset/01"
+   "shotId": "gokarna-2023/sunset/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 4538160,
+    "photographer": "ansgarscheffold",
+    "url": "https://pixabay.com/photos/etretat-beach-sunrise-normandy-4538160/"
+   }
   },
   {
    "id": "p0288",
@@ -7910,7 +9418,13 @@
    "text": [],
    "title": null,
    "caption": "Friends on the beach in Gokarna.",
-   "shotId": "gokarna-2023/friends/01"
+   "shotId": "gokarna-2023/friends/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 4878504,
+    "photographer": "mirkosajkov",
+    "url": "https://pixabay.com/photos/goa-anjuna-india-travel-asia-4878504/"
+   }
   },
   {
    "id": "p0289",
@@ -7939,7 +9453,13 @@
    "text": [],
    "title": null,
    "caption": "A beach in Gokarna.",
-   "shotId": "gokarna-2023/beach/03"
+   "shotId": "gokarna-2023/beach/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 1761410,
+    "photographer": "Walkerssk",
+    "url": "https://pixabay.com/photos/beach-paradise-island-palm-trees-1761410/"
+   }
   },
   {
    "id": "p0290",
@@ -7966,7 +9486,13 @@
    "text": [],
    "title": null,
    "caption": "A beach in Gokarna.",
-   "shotId": "gokarna-2023/beach/05"
+   "shotId": "gokarna-2023/beach/05",
+   "credit": {
+    "source": "pixabay",
+    "id": 3098951,
+    "photographer": "7060673",
+    "url": "https://pixabay.com/photos/valentines-day-background-couple-3098951/"
+   }
   },
   {
    "id": "p0291",
@@ -7995,7 +9521,13 @@
    "text": [],
    "title": null,
    "caption": "A beach in Gokarna.",
-   "shotId": "gokarna-2023/beach/04"
+   "shotId": "gokarna-2023/beach/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 9179589,
+    "photographer": "breaklessbiker",
+    "url": "https://pixabay.com/photos/crab-beach-wildlife-sand-nature-9179589/"
+   }
   },
   {
    "id": "p0292",
@@ -8054,7 +9586,13 @@
    "text": [],
    "title": null,
    "caption": "Sunset over the sea from the cliffs.",
-   "shotId": "gokarna-2023/sunset/02"
+   "shotId": "gokarna-2023/sunset/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 5954980,
+    "photographer": "Rudy1412",
+    "url": "https://pixabay.com/photos/cliff-coast-beach-island-coastline-5954980/"
+   }
   },
   {
    "id": "p0294",
@@ -8085,7 +9623,13 @@
    "text": [],
    "title": null,
    "caption": "Friends on the beach in Gokarna.",
-   "shotId": "gokarna-2023/friends/02"
+   "shotId": "gokarna-2023/friends/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 1841316,
+    "photographer": "Walkerssk",
+    "url": "https://pixabay.com/photos/port-de-soller-soles-mallorca-1841316/"
+   }
   },
   {
    "id": "p0295",
@@ -8114,7 +9658,13 @@
    "text": [],
    "title": null,
    "caption": "A beach in Gokarna.",
-   "shotId": "gokarna-2023/beach/06"
+   "shotId": "gokarna-2023/beach/06",
+   "credit": {
+    "source": "pixabay",
+    "id": 1845311,
+    "photographer": "Pexels",
+    "url": "https://pixabay.com/photos/woman-beach-beach-chair-feet-1845311/"
+   }
   },
   {
    "id": "p0296",
@@ -8141,7 +9691,13 @@
    "text": [],
    "title": null,
    "caption": "A beach in Gokarna.",
-   "shotId": "gokarna-2023/beach/07"
+   "shotId": "gokarna-2023/beach/07",
+   "credit": {
+    "source": "pixabay",
+    "id": 1751455,
+    "photographer": "12019",
+    "url": "https://pixabay.com/photos/beach-sea-sunset-sun-sunlight-1751455/"
+   }
   },
   {
    "id": "p0297",
@@ -8171,7 +9727,13 @@
    "text": [],
    "title": null,
    "caption": "Friends on the beach in Gokarna.",
-   "shotId": "gokarna-2023/friends/03"
+   "shotId": "gokarna-2023/friends/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 420173,
+    "photographer": "Jade0626",
+    "url": "https://pixabay.com/photos/beach-sand-girl-shore-sunbathing-420173/"
+   }
   },
   {
    "id": "p0298",
@@ -8198,7 +9760,13 @@
    "text": [],
    "title": null,
    "caption": "Sunset over the sea from the cliffs.",
-   "shotId": "gokarna-2023/sunset/03"
+   "shotId": "gokarna-2023/sunset/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 2663528,
+    "photographer": "iansmaskell",
+    "url": "https://pixabay.com/photos/beach-sunset-cliff-2663528/"
+   }
   },
   {
    "id": "p0299",
@@ -8228,7 +9796,13 @@
    "text": [],
    "title": null,
    "caption": "A beach in Gokarna.",
-   "shotId": "gokarna-2023/beach/09"
+   "shotId": "gokarna-2023/beach/09",
+   "credit": {
+    "source": "pixabay",
+    "id": 778246,
+    "photographer": "PatricioHurtado",
+    "url": "https://pixabay.com/photos/beach-sea-people-playing-game-778246/"
+   }
   },
   {
    "id": "p0300",
@@ -8259,7 +9833,13 @@
    "text": [],
    "title": null,
    "caption": "Friends on the beach in Gokarna.",
-   "shotId": "gokarna-2023/friends/04"
+   "shotId": "gokarna-2023/friends/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 4900403,
+    "photographer": "Missingstripy",
+    "url": "https://pixabay.com/photos/bull-cow-beach-goa-india-cattle-4900403/"
+   }
   },
   {
    "id": "p0301",
@@ -8286,7 +9866,13 @@
    "text": [],
    "title": null,
    "caption": "A beach in Gokarna.",
-   "shotId": "gokarna-2023/beach/08"
+   "shotId": "gokarna-2023/beach/08",
+   "credit": {
+    "source": "pixabay",
+    "id": 4591457,
+    "photographer": "Aussiepics",
+    "url": "https://pixabay.com/photos/beach-waves-sea-ocean-rocky-4591457/"
+   }
   },
   {
    "id": "p0302",
@@ -8316,7 +9902,13 @@
    "text": [],
    "title": null,
    "caption": "A beach in Gokarna.",
-   "shotId": "gokarna-2023/beach/10"
+   "shotId": "gokarna-2023/beach/10",
+   "credit": {
+    "source": "pixabay",
+    "id": 8588842,
+    "photographer": "roadcarrier",
+    "url": "https://pixabay.com/photos/iguana-lizard-reptile-beach-sand-8588842/"
+   }
   },
   {
    "id": "p0303",
@@ -8343,7 +9935,13 @@
    "text": [],
    "title": null,
    "caption": "Sunset over the sea from the cliffs.",
-   "shotId": "gokarna-2023/sunset/04"
+   "shotId": "gokarna-2023/sunset/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 1462388,
+    "photographer": "diego_torres",
+    "url": "https://pixabay.com/photos/seven-sisters-ocean-cliffs-sea-1462388/"
+   }
   },
   {
    "id": "p0304",
@@ -8369,7 +9967,13 @@
    "text": [],
    "title": null,
    "caption": "Balloons and decorations for a kid's birthday.",
-   "shotId": "aarav-bday-2023/decor/01"
+   "shotId": "aarav-bday-2023/decor/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1869269,
+    "photographer": "Pexels",
+    "url": "https://pixabay.com/photos/balloons-birthday-celebrate-1869269/"
+   }
   },
   {
    "id": "p0305",
@@ -8396,7 +10000,13 @@
    "text": [],
    "title": null,
    "caption": "A birthday cake.",
-   "shotId": "aarav-bday-2023/cake/03"
+   "shotId": "aarav-bday-2023/cake/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 380178,
+    "photographer": "cbaquiran",
+    "url": "https://pixabay.com/photos/cupcakes-candles-birthday-380178/"
+   }
   },
   {
    "id": "p0306",
@@ -8418,13 +10028,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "aarav-bday-2023/cake/02"
+   "shotId": "aarav-bday-2023/cake/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 4703609,
+    "photographer": "jennijii",
+    "url": "https://pixabay.com/photos/cake-party-birthday-sweet-dessert-4703609/"
+   }
   },
   {
    "id": "p0307",
@@ -8454,7 +10069,13 @@
    "text": [],
    "title": null,
    "caption": "A child blowing out candles on a chocolate cake.",
-   "shotId": "aarav-bday-2023/cake/01"
+   "shotId": "aarav-bday-2023/cake/01",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0308",
@@ -8485,7 +10106,13 @@
    "text": [],
    "title": null,
    "caption": "Family at a kid's birthday party.",
-   "shotId": "aarav-bday-2023/family/01"
+   "shotId": "aarav-bday-2023/family/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 7048660,
+    "photographer": "Anilsharma26",
+    "url": "https://pixabay.com/photos/baby-girl-portrait-party-kid-7048660/"
+   }
   },
   {
    "id": "p0309",
@@ -8516,7 +10143,13 @@
    "text": [],
    "title": null,
    "caption": "Family at a kid's birthday party.",
-   "shotId": "aarav-bday-2023/family/02"
+   "shotId": "aarav-bday-2023/family/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 7048662,
+    "photographer": "Anilsharma26",
+    "url": "https://pixabay.com/photos/baby-girl-crying-kid-child-7048662/"
+   }
   },
   {
    "id": "p0310",
@@ -8542,7 +10175,13 @@
    "text": [],
    "title": null,
    "caption": "A colourful rangoli for Diwali.",
-   "shotId": "diwali-2023/rangoli/01"
+   "shotId": "diwali-2023/rangoli/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 2726175,
+    "photographer": "josephvm",
+    "url": "https://pixabay.com/photos/pookkalam-floral-rangoli-onam-2726175/"
+   }
   },
   {
    "id": "p0311",
@@ -8572,7 +10211,13 @@
    "text": [],
    "title": null,
    "caption": "Family together for Diwali.",
-   "shotId": "diwali-2023/family/01"
+   "shotId": "diwali-2023/family/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 5134828,
+    "photographer": "DAVM2598",
+    "url": "https://pixabay.com/photos/play-children-summer-freedom-5134828/"
+   }
   },
   {
    "id": "p0312",
@@ -8599,7 +10244,13 @@
    "text": [],
    "title": null,
    "caption": "Diyas lit for Diwali.",
-   "shotId": "diwali-2023/diya/01"
+   "shotId": "diwali-2023/diya/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 4640724,
+    "photographer": "abdullahsaghirahmad",
+    "url": "https://pixabay.com/photos/happy-diwali-india-diwali-light-4640724/"
+   }
   },
   {
    "id": "p0313",
@@ -8625,7 +10276,13 @@
    "text": [],
    "title": null,
    "caption": "A plate of Diwali sweets.",
-   "shotId": "diwali-2023/sweets/01"
+   "shotId": "diwali-2023/sweets/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 5977496,
+    "photographer": "veeroo18",
+    "url": "https://pixabay.com/photos/laddu-food-dish-indian-dish-5977496/"
+   }
   },
   {
    "id": "p0314",
@@ -8651,7 +10308,13 @@
    "text": [],
    "title": null,
    "caption": "A colourful rangoli for Diwali.",
-   "shotId": "diwali-2023/rangoli/02"
+   "shotId": "diwali-2023/rangoli/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 237701,
+    "photographer": "Vijayanarasimha",
+    "url": "https://pixabay.com/photos/ganesha-god-rangoli-dharwad-india-237701/"
+   }
   },
   {
    "id": "p0315",
@@ -8681,7 +10344,13 @@
    "text": [],
    "title": null,
    "caption": "Family together for Diwali.",
-   "shotId": "diwali-2023/family/02"
+   "shotId": "diwali-2023/family/02",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0316",
@@ -8708,7 +10377,13 @@
    "text": [],
    "title": null,
    "caption": "Diyas lit for Diwali.",
-   "shotId": "diwali-2023/diya/02"
+   "shotId": "diwali-2023/diya/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 2890605,
+    "photographer": "bhuppigraphy",
+    "url": "https://pixabay.com/photos/diwali-diya-lamp-india-clay-2890605/"
+   }
   },
   {
    "id": "p0317",
@@ -8759,7 +10434,13 @@
    "text": [],
    "title": null,
    "caption": "A plate of food at a restaurant.",
-   "shotId": "everyday/food/10"
+   "shotId": "everyday/food/10",
+   "credit": {
+    "source": "pixabay",
+    "id": 139165,
+    "photographer": "Thacreations",
+    "url": "https://pixabay.com/photos/shrimp-curry-spices-taste-meal-139165/"
+   }
   },
   {
    "id": "p0319",
@@ -8808,7 +10489,13 @@
    "text": [],
    "title": null,
    "caption": "A selfie.",
-   "shotId": "everyday/selfie/07"
+   "shotId": "everyday/selfie/07",
+   "credit": {
+    "source": "pixabay",
+    "id": 6920625,
+    "photographer": "mahbubhasan2550",
+    "url": "https://pixabay.com/photos/girl-woman-female-ginger-red-6920625/"
+   }
   },
   {
    "id": "p0321",
@@ -8962,7 +10649,13 @@
    "text": [],
    "title": null,
    "caption": "A slice of chocolate cake at a café.",
-   "shotId": "everyday/dessert/03"
+   "shotId": "everyday/dessert/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 398966,
+    "photographer": "JESHOOTS-com",
+    "url": "https://pixabay.com/photos/orange-cake-dessert-pastry-food-398966/"
+   }
   },
   {
    "id": "p0326",
@@ -9112,7 +10805,13 @@
    "text": [],
    "title": null,
    "caption": "The city at sunset from the balcony.",
-   "shotId": "everyday/flat-sunset/06"
+   "shotId": "everyday/flat-sunset/06",
+   "credit": {
+    "source": "pixabay",
+    "id": 5539,
+    "photographer": "Hans",
+    "url": "https://pixabay.com/photos/sunset-heaven-clouds-5539/"
+   }
   },
   {
    "id": "p0331",
@@ -9162,7 +10861,13 @@
    "text": [],
    "title": null,
    "caption": "A plate of food at a restaurant.",
-   "shotId": "everyday/food/11"
+   "shotId": "everyday/food/11",
+   "credit": {
+    "source": "pixabay",
+    "id": 8991043,
+    "photographer": "u_yzh9bcc8mz",
+    "url": "https://pixabay.com/photos/bowl-dish-paneer-indian-recipe-8991043/"
+   }
   },
   {
    "id": "p0333",
@@ -9191,7 +10896,13 @@
    "text": [],
    "title": null,
    "caption": "Friends celebrating a birthday.",
-   "shotId": "sana-bday-2024/group/01"
+   "shotId": "sana-bday-2024/group/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1903348,
+    "photographer": "3194556",
+    "url": "https://pixabay.com/photos/sweet-sixteen-girls-sweet-sixteen-1903348/"
+   }
   },
   {
    "id": "p0334",
@@ -9213,13 +10924,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "sana-bday-2024/cake/01"
+   "shotId": "sana-bday-2024/cake/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 827399,
+    "photographer": "jsbaw7160",
+    "url": "https://pixabay.com/photos/cake-chocolate-coffee-827399/"
+   }
   },
   {
    "id": "p0335",
@@ -9241,13 +10957,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "sana-bday-2024/cake/02"
+   "shotId": "sana-bday-2024/cake/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 3347905,
+    "photographer": "leppäkerttu",
+    "url": "https://pixabay.com/photos/dessert-chocolate-tart-suede-pieces-3347905/"
+   }
   },
   {
    "id": "p0336",
@@ -9455,7 +11176,13 @@
    "text": [],
    "title": null,
    "caption": "Trees in the park in the morning.",
-   "shotId": "everyday/cubbon/05"
+   "shotId": "everyday/cubbon/05",
+   "credit": {
+    "source": "pixabay",
+    "id": 4800810,
+    "photographer": "unitea",
+    "url": "https://pixabay.com/photos/man-runner-running-fitness-canal-4800810/"
+   }
   },
   {
    "id": "p0343",
@@ -9479,7 +11206,13 @@
    "text": [],
    "title": null,
    "caption": "A selfie.",
-   "shotId": "everyday/selfie/08"
+   "shotId": "everyday/selfie/08",
+   "credit": {
+    "source": "pixabay",
+    "id": 6930087,
+    "photographer": "mahbubhasan2550",
+    "url": "https://pixabay.com/photos/woman-model-portrait-pose-phone-6930087/"
+   }
   },
   {
    "id": "p0344",
@@ -9503,7 +11236,13 @@
    "text": [],
    "title": null,
    "caption": "A slice of chocolate cake at a café.",
-   "shotId": "everyday/dessert/04"
+   "shotId": "everyday/dessert/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 1194524,
+    "photographer": "biancamentil",
+    "url": "https://pixabay.com/photos/sachertorte-cake-cakes-sweet-dish-1194524/"
+   }
   },
   {
    "id": "p0345",
@@ -9558,7 +11297,13 @@
    "text": [],
    "title": null,
    "caption": "Friends at a birthday dinner.",
-   "shotId": "riya-bday-2024/friends/01"
+   "shotId": "riya-bday-2024/friends/01",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0347",
@@ -9589,7 +11334,13 @@
    "text": [],
    "title": null,
    "caption": "Friends at a birthday dinner.",
-   "shotId": "riya-bday-2024/friends/02"
+   "shotId": "riya-bday-2024/friends/02",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0348",
@@ -9611,13 +11362,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "riya-bday-2024/cake/01"
+   "shotId": "riya-bday-2024/cake/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 2853307,
+    "photographer": "Zozz_",
+    "url": "https://pixabay.com/photos/esterhazy-esterhazy-cake-cake-2853307/"
+   }
   },
   {
    "id": "p0349",
@@ -9639,13 +11395,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "riya-bday-2024/cake/02"
+   "shotId": "riya-bday-2024/cake/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 6133059,
+    "photographer": "albertoadan",
+    "url": "https://pixabay.com/photos/cake-chocolate-bakery-sweet-6133059/"
+   }
   },
   {
    "id": "p0350",
@@ -9698,7 +11459,13 @@
    "text": [],
    "title": null,
    "caption": "A plate of food at a restaurant.",
-   "shotId": "everyday/food/12"
+   "shotId": "everyday/food/12",
+   "credit": {
+    "source": "pixabay",
+    "id": 3856045,
+    "photographer": "ArtificialOG",
+    "url": "https://pixabay.com/photos/tandoori-chicken-tikka-indian-food-3856045/"
+   }
   },
   {
    "id": "p0352",
@@ -9882,7 +11649,13 @@
    "text": [],
    "title": null,
    "caption": "A team photo at the office.",
-   "shotId": "arjun-farewell-2024/group/01"
+   "shotId": "arjun-farewell-2024/group/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1979261,
+    "photographer": "089photoshootings",
+    "url": "https://pixabay.com/photos/people-business-meeting-1979261/"
+   }
   },
   {
    "id": "p0358",
@@ -9911,7 +11684,13 @@
    "text": [],
    "title": null,
    "caption": "A team photo at the office.",
-   "shotId": "arjun-farewell-2024/group/04"
+   "shotId": "arjun-farewell-2024/group/04",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0359",
@@ -9937,7 +11716,13 @@
    "text": [],
    "title": null,
    "caption": "A farewell card and gift.",
-   "shotId": "arjun-farewell-2024/card/02"
+   "shotId": "arjun-farewell-2024/card/02",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0360",
@@ -9963,7 +11748,13 @@
    "text": [],
    "title": null,
    "caption": "A farewell card and gift.",
-   "shotId": "arjun-farewell-2024/card/01"
+   "shotId": "arjun-farewell-2024/card/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 3094260,
+    "photographer": "Darkmoon_Art",
+    "url": "https://pixabay.com/photos/heart-paper-envelope-letter-3094260/"
+   }
   },
   {
    "id": "p0361",
@@ -9990,7 +11781,13 @@
    "text": [],
    "title": null,
    "caption": "A chocolate farewell cake at the office.",
-   "shotId": "arjun-farewell-2024/cake/01"
+   "shotId": "arjun-farewell-2024/cake/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1227842,
+    "photographer": "Couleur",
+    "url": "https://pixabay.com/photos/cake-cakes-cream-cake-cream-yummy-1227842/"
+   }
   },
   {
    "id": "p0362",
@@ -10016,7 +11813,13 @@
    "text": [],
    "title": null,
    "caption": "The farewell cake at the office.",
-   "shotId": "arjun-farewell-2024/cake/02"
+   "shotId": "arjun-farewell-2024/cake/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 1835443,
+    "photographer": "Pexels",
+    "url": "https://pixabay.com/photos/birthday-cake-candles-birthday-cake-1835443/"
+   }
   },
   {
    "id": "p0363",
@@ -10046,7 +11849,13 @@
    "text": [],
    "title": null,
    "caption": "A team photo at the office.",
-   "shotId": "arjun-farewell-2024/group/03"
+   "shotId": "arjun-farewell-2024/group/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 5395615,
+    "photographer": "WebTechExperts",
+    "url": "https://pixabay.com/photos/meeting-workplace-team-office-5395615/"
+   }
   },
   {
    "id": "p0364",
@@ -10075,7 +11884,13 @@
    "text": [],
    "title": null,
    "caption": "A team photo at the office.",
-   "shotId": "arjun-farewell-2024/group/02"
+   "shotId": "arjun-farewell-2024/group/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 4784909,
+    "photographer": "14995841",
+    "url": "https://pixabay.com/photos/meeting-adults-business-people-4784909/"
+   }
   },
   {
    "id": "p0365",
@@ -10127,7 +11942,13 @@
    "text": [],
    "title": null,
    "caption": "The city at sunset from the balcony.",
-   "shotId": "everyday/flat-sunset/07"
+   "shotId": "everyday/flat-sunset/07",
+   "credit": {
+    "source": "pixabay",
+    "id": 7480116,
+    "photographer": "NguyenHoangThach",
+    "url": "https://pixabay.com/photos/building-dawn-sunrise-sky-morning-7480116/"
+   }
   },
   {
    "id": "p0367",
@@ -10306,7 +12127,13 @@
    "text": [],
    "title": null,
    "caption": "A desk with a laptop at the office.",
-   "shotId": "everyday/office/03"
+   "shotId": "everyday/office/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 4840790,
+    "photographer": "bossytutu",
+    "url": "https://pixabay.com/photos/laptop-camera-desk-blogging-blog-4840790/"
+   }
   },
   {
    "id": "p0373",
@@ -10333,7 +12160,13 @@
    "text": [],
    "title": null,
    "caption": "Team lunch with colleagues.",
-   "shotId": "everyday/team-lunch/03"
+   "shotId": "everyday/team-lunch/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 6765031,
+    "photographer": "SwastikArora",
+    "url": "https://pixabay.com/photos/india-indian-food-indian-cuisine-6765031/"
+   }
   },
   {
    "id": "p0374",
@@ -10355,7 +12188,13 @@
    "text": [],
    "title": null,
    "caption": "A plate of food at a restaurant.",
-   "shotId": "everyday/food/13"
+   "shotId": "everyday/food/13",
+   "credit": {
+    "source": "pixabay",
+    "id": 139166,
+    "photographer": "Thacreations",
+    "url": "https://pixabay.com/photos/shrimp-curry-spices-taste-meal-139166/"
+   }
   },
   {
    "id": "p0375",
@@ -10381,7 +12220,13 @@
    "text": [],
    "title": null,
    "caption": "Balloons and decorations for a kid's birthday.",
-   "shotId": "aarav-bday-2024/decor/01"
+   "shotId": "aarav-bday-2024/decor/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1869816,
+    "photographer": "Pexels",
+    "url": "https://pixabay.com/photos/balloons-birthday-celebration-1869816/"
+   }
   },
   {
    "id": "p0376",
@@ -10402,13 +12247,18 @@
    "subEvent": null,
    "things": [
     "cake",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A birthday cake.",
-   "shotId": "aarav-bday-2024/cake/03"
+   "shotId": "aarav-bday-2024/cake/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 1851191,
+    "photographer": "Pexels",
+    "url": "https://pixabay.com/photos/birthday-birthday-cake-cake-1851191/"
+   }
   },
   {
    "id": "p0377",
@@ -10438,7 +12288,13 @@
    "text": [],
    "title": null,
    "caption": "A child blowing out candles on a chocolate cake.",
-   "shotId": "aarav-bday-2024/cake/01"
+   "shotId": "aarav-bday-2024/cake/01",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0378",
@@ -10460,13 +12316,18 @@
    "things": [
     "cake",
     "chocolate",
-    "candles",
     "dessert"
    ],
    "text": [],
    "title": null,
    "caption": "A chocolate birthday cake.",
-   "shotId": "aarav-bday-2024/cake/02"
+   "shotId": "aarav-bday-2024/cake/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 5959694,
+    "photographer": "19901745",
+    "url": "https://pixabay.com/photos/cake-slice-food-pastry-baked-5959694/"
+   }
   },
   {
    "id": "p0379",
@@ -10497,7 +12358,13 @@
    "text": [],
    "title": null,
    "caption": "Family at a kid's birthday party.",
-   "shotId": "aarav-bday-2024/family/01"
+   "shotId": "aarav-bday-2024/family/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 6890141,
+    "photographer": "eraaftab786",
+    "url": "https://pixabay.com/photos/birthday-party-boy-love-happy-6890141/"
+   }
   },
   {
    "id": "p0380",
@@ -10528,7 +12395,13 @@
    "text": [],
    "title": null,
    "caption": "Family at a kid's birthday party.",
-   "shotId": "aarav-bday-2024/family/02"
+   "shotId": "aarav-bday-2024/family/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 6890140,
+    "photographer": "eraaftab786",
+    "url": "https://pixabay.com/photos/baby-birthday-child-boy-girl-6890140/"
+   }
   },
   {
    "id": "p0381",
@@ -10586,7 +12459,13 @@
    "text": [],
    "title": null,
    "caption": "A colourful rangoli for Diwali.",
-   "shotId": "diwali-2024/rangoli/01"
+   "shotId": "diwali-2024/rangoli/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 799993,
+    "photographer": "JanTemmel",
+    "url": "https://pixabay.com/photos/rangoli-nature-art-country-style-799993/"
+   }
   },
   {
    "id": "p0383",
@@ -10613,7 +12492,13 @@
    "text": [],
    "title": null,
    "caption": "Diyas lit for Diwali.",
-   "shotId": "diwali-2024/diya/01"
+   "shotId": "diwali-2024/diya/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 4545501,
+    "photographer": "balouriarajesh",
+    "url": "https://pixabay.com/photos/diwali-diya-deepawali-deepavali-4545501/"
+   }
   },
   {
    "id": "p0384",
@@ -10644,7 +12529,13 @@
    "text": [],
    "title": null,
    "caption": "Family together for Diwali.",
-   "shotId": "diwali-2024/family/01"
+   "shotId": "diwali-2024/family/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 7702570,
+    "photographer": "F1Digitals",
+    "url": "https://pixabay.com/photos/woman-diwali-indian-festival-7702570/"
+   }
   },
   {
    "id": "p0385",
@@ -10670,7 +12561,13 @@
    "text": [],
    "title": null,
    "caption": "A plate of Diwali sweets.",
-   "shotId": "diwali-2024/sweets/01"
+   "shotId": "diwali-2024/sweets/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 2832678,
+    "photographer": "saumendra",
+    "url": "https://pixabay.com/photos/diwali-sweets-indian-sweets-peda-2832678/"
+   }
   },
   {
    "id": "p0386",
@@ -10696,7 +12593,13 @@
    "text": [],
    "title": null,
    "caption": "A colourful rangoli for Diwali.",
-   "shotId": "diwali-2024/rangoli/02"
+   "shotId": "diwali-2024/rangoli/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 958810,
+    "photographer": "Photocurry",
+    "url": "https://pixabay.com/photos/colors-floor-festival-indian-hindu-958810/"
+   }
   },
   {
    "id": "p0387",
@@ -10727,7 +12630,13 @@
    "text": [],
    "title": null,
    "caption": "Family together for Diwali.",
-   "shotId": "diwali-2024/family/02"
+   "shotId": "diwali-2024/family/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 10084332,
+    "photographer": "kumarsu6745_",
+    "url": "https://pixabay.com/photos/affection-brother-festival-function-10084332/"
+   }
   },
   {
    "id": "p0388",
@@ -10751,7 +12660,13 @@
    "text": [],
    "title": null,
    "caption": "A selfie.",
-   "shotId": "everyday/selfie/09"
+   "shotId": "everyday/selfie/09",
+   "credit": {
+    "source": "pixabay",
+    "id": 6930085,
+    "photographer": "mahbubhasan2550",
+    "url": "https://pixabay.com/photos/woman-model-portrait-pose-phone-6930085/"
+   }
   },
   {
    "id": "p0389",
@@ -10778,7 +12693,13 @@
    "text": [],
    "title": null,
    "caption": "Diyas lit for Diwali.",
-   "shotId": "diwali-2024/diya/02"
+   "shotId": "diwali-2024/diya/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 1782403,
+    "photographer": "dileepp89",
+    "url": "https://pixabay.com/photos/diya-light-diwali-deepavali-1782403/"
+   }
   },
   {
    "id": "p0390",
@@ -10858,7 +12779,13 @@
    "text": [],
    "title": null,
    "caption": "A pastry at a café.",
-   "shotId": "everyday/dessert/05"
+   "shotId": "everyday/dessert/05",
+   "credit": {
+    "source": "pixabay",
+    "id": 3975569,
+    "photographer": "Brida_staright",
+    "url": "https://pixabay.com/photos/strawberry-cake-cafe-cake-italy-3975569/"
+   }
   },
   {
    "id": "p0393",
@@ -11020,7 +12947,13 @@
    "text": [],
    "title": null,
    "caption": "Turmeric and marigolds at the haldi.",
-   "shotId": "kavya-wedding-2024/haldi/03"
+   "shotId": "kavya-wedding-2024/haldi/03",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0398",
@@ -11052,7 +12985,13 @@
    "text": [],
    "title": null,
    "caption": "Dancing in yellow at the haldi.",
-   "shotId": "kavya-wedding-2024/haldi/02"
+   "shotId": "kavya-wedding-2024/haldi/02",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0399",
@@ -11083,7 +13022,13 @@
    "text": [],
    "title": null,
    "caption": "Turmeric and marigolds at the haldi.",
-   "shotId": "kavya-wedding-2024/haldi/05"
+   "shotId": "kavya-wedding-2024/haldi/05",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0400",
@@ -11115,7 +13060,13 @@
    "text": [],
    "title": null,
    "caption": "Dancing in yellow at the haldi.",
-   "shotId": "kavya-wedding-2024/haldi/01"
+   "shotId": "kavya-wedding-2024/haldi/01",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0401",
@@ -11146,7 +13097,13 @@
    "text": [],
    "title": null,
    "caption": "Turmeric and marigolds at the haldi.",
-   "shotId": "kavya-wedding-2024/haldi/04"
+   "shotId": "kavya-wedding-2024/haldi/04",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0402",
@@ -11177,7 +13134,13 @@
    "text": [],
    "title": null,
    "caption": "Family dressed up for the sangeet.",
-   "shotId": "kavya-wedding-2024/sangeet/05"
+   "shotId": "kavya-wedding-2024/sangeet/05",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0403",
@@ -11209,7 +13172,13 @@
    "text": [],
    "title": null,
    "caption": "Dancing under the lights at the sangeet.",
-   "shotId": "kavya-wedding-2024/sangeet/03"
+   "shotId": "kavya-wedding-2024/sangeet/03",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0404",
@@ -11240,7 +13209,13 @@
    "text": [],
    "title": null,
    "caption": "Family dressed up for the sangeet.",
-   "shotId": "kavya-wedding-2024/sangeet/04"
+   "shotId": "kavya-wedding-2024/sangeet/04",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0405",
@@ -11272,7 +13247,13 @@
    "text": [],
    "title": null,
    "caption": "Dancing under the lights at the sangeet.",
-   "shotId": "kavya-wedding-2024/sangeet/01"
+   "shotId": "kavya-wedding-2024/sangeet/01",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0406",
@@ -11303,7 +13284,13 @@
    "text": [],
    "title": null,
    "caption": "Dancing under the lights at the sangeet.",
-   "shotId": "kavya-wedding-2024/sangeet/02"
+   "shotId": "kavya-wedding-2024/sangeet/02",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0407",
@@ -11332,7 +13319,13 @@
    "text": [],
    "title": null,
    "caption": "The mandap decorated with flowers.",
-   "shotId": "kavya-wedding-2024/pheras/01"
+   "shotId": "kavya-wedding-2024/pheras/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1846114,
+    "photographer": "Pexels",
+    "url": "https://pixabay.com/photos/wedding-aisle-flower-arrangement-1846114/"
+   }
   },
   {
    "id": "p0408",
@@ -11359,7 +13352,13 @@
    "text": [],
    "title": null,
    "caption": "The mandap decorated with flowers.",
-   "shotId": "kavya-wedding-2024/pheras/02"
+   "shotId": "kavya-wedding-2024/pheras/02",
+   "credit": {
+    "source": "ai",
+    "id": "gpt-image-1-mini",
+    "photographer": "AI-generated (gpt-image-1-mini)",
+    "url": ""
+   }
   },
   {
    "id": "p0409",
@@ -11417,7 +13416,13 @@
    "text": [],
    "title": null,
    "caption": "The rocky shore of Promenade Beach.",
-   "shotId": "pondy-2024/beach/01"
+   "shotId": "pondy-2024/beach/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 1985086,
+    "photographer": "12019",
+    "url": "https://pixabay.com/photos/sunset-rocks-beach-dusk-twilight-1985086/"
+   }
   },
   {
    "id": "p0411",
@@ -11445,7 +13450,13 @@
    "text": [],
    "title": null,
    "caption": "The rocky shore of Promenade Beach.",
-   "shotId": "pondy-2024/beach/02"
+   "shotId": "pondy-2024/beach/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 8016782,
+    "photographer": "wal_172619",
+    "url": "https://pixabay.com/photos/men-run-sprint-competition-sports-8016782/"
+   }
   },
   {
    "id": "p0412",
@@ -11472,7 +13483,13 @@
    "text": [],
    "title": null,
    "caption": "Sunset over the sea by the promenade.",
-   "shotId": "pondy-2024/sunset/01"
+   "shotId": "pondy-2024/sunset/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 4271798,
+    "photographer": "Peggychoucair",
+    "url": "https://pixabay.com/photos/sunset-dusk-evening-light-4271798/"
+   }
   },
   {
    "id": "p0413",
@@ -11498,7 +13515,13 @@
    "text": [],
    "title": null,
    "caption": "A street of yellow colonial houses.",
-   "shotId": "pondy-2024/street/01"
+   "shotId": "pondy-2024/street/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 2095414,
+    "photographer": "p2beijing",
+    "url": "https://pixabay.com/photos/old-colonial-house-cuba-2095414/"
+   }
   },
   {
    "id": "p0414",
@@ -11524,7 +13547,13 @@
    "text": [],
    "title": null,
    "caption": "A street of yellow colonial houses.",
-   "shotId": "pondy-2024/street/02"
+   "shotId": "pondy-2024/street/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 4430675,
+    "photographer": "fernandozhiminaicela",
+    "url": "https://pixabay.com/photos/cathedral-street-travel-4430675/"
+   }
   },
   {
    "id": "p0415",
@@ -11550,7 +13579,13 @@
    "text": [],
    "title": null,
    "caption": "The rocky shore of Promenade Beach.",
-   "shotId": "pondy-2024/beach/03"
+   "shotId": "pondy-2024/beach/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 4967176,
+    "photographer": "MatthewZheng",
+    "url": "https://pixabay.com/photos/beach-marine-water-travel-relax-4967176/"
+   }
   },
   {
    "id": "p0416",
@@ -11578,7 +13613,13 @@
    "text": [],
    "title": null,
    "caption": "The rocky shore of Promenade Beach.",
-   "shotId": "pondy-2024/beach/04"
+   "shotId": "pondy-2024/beach/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 9280759,
+    "photographer": "JulianShen",
+    "url": "https://pixabay.com/photos/sunset-nature-sky-dusk-seascape-9280759/"
+   }
   },
   {
    "id": "p0417",
@@ -11605,7 +13646,13 @@
    "text": [],
    "title": null,
    "caption": "Sunset over the sea by the promenade.",
-   "shotId": "pondy-2024/sunset/02"
+   "shotId": "pondy-2024/sunset/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 4267121,
+    "photographer": "vrolanas",
+    "url": "https://pixabay.com/photos/sea-tenerife-water-nature-4267121/"
+   }
   },
   {
    "id": "p0418",
@@ -11631,7 +13678,13 @@
    "text": [],
    "title": null,
    "caption": "A street of yellow colonial houses.",
-   "shotId": "pondy-2024/street/03"
+   "shotId": "pondy-2024/street/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 2584620,
+    "photographer": "loilamtan",
+    "url": "https://pixabay.com/photos/old-man-poor-person-building-bike-2584620/"
+   }
   },
   {
    "id": "p0419",
@@ -11657,7 +13710,13 @@
    "text": [],
    "title": null,
    "caption": "The rocky shore of Promenade Beach.",
-   "shotId": "pondy-2024/beach/06"
+   "shotId": "pondy-2024/beach/06",
+   "credit": {
+    "source": "pixabay",
+    "id": 1850059,
+    "photographer": "Pexels",
+    "url": "https://pixabay.com/photos/beach-sunset-rocks-shore-seashore-1850059/"
+   }
   },
   {
    "id": "p0420",
@@ -11685,7 +13744,13 @@
    "text": [],
    "title": null,
    "caption": "The rocky shore of Promenade Beach.",
-   "shotId": "pondy-2024/beach/05"
+   "shotId": "pondy-2024/beach/05",
+   "credit": {
+    "source": "pixabay",
+    "id": 7345735,
+    "photographer": "Peggychoucair",
+    "url": "https://pixabay.com/photos/to-stage-surf-breakwater-beach-7345735/"
+   }
   },
   {
    "id": "p0421",
@@ -11712,7 +13777,13 @@
    "text": [],
    "title": null,
    "caption": "Sunset over the sea by the promenade.",
-   "shotId": "pondy-2024/sunset/03"
+   "shotId": "pondy-2024/sunset/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 821578,
+    "photographer": "fancycrave1",
+    "url": "https://pixabay.com/photos/rocks-coast-sand-beach-sunset-821578/"
+   }
   },
   {
    "id": "p0422",
@@ -11738,7 +13809,13 @@
    "text": [],
    "title": null,
    "caption": "The rocky shore of Promenade Beach.",
-   "shotId": "pondy-2024/beach/07"
+   "shotId": "pondy-2024/beach/07",
+   "credit": {
+    "source": "pixabay",
+    "id": 355596,
+    "photographer": "Stevebidmead",
+    "url": "https://pixabay.com/photos/deckchairs-beach-sea-coast-shore-355596/"
+   }
   },
   {
    "id": "p0423",
@@ -11764,7 +13841,13 @@
    "text": [],
    "title": null,
    "caption": "The rocky shore of Promenade Beach.",
-   "shotId": "pondy-2024/beach/08"
+   "shotId": "pondy-2024/beach/08",
+   "credit": {
+    "source": "pixabay",
+    "id": 6822823,
+    "photographer": "davidvives90",
+    "url": "https://pixabay.com/photos/beach-ocean-sea-spain-water-6822823/"
+   }
   },
   {
    "id": "p0424",
@@ -11791,7 +13874,13 @@
    "text": [],
    "title": null,
    "caption": "Sunset over the sea by the promenade.",
-   "shotId": "pondy-2024/sunset/04"
+   "shotId": "pondy-2024/sunset/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 5560658,
+    "photographer": "Peggy_Marco",
+    "url": "https://pixabay.com/photos/sunset-volleyball-beach-silhouette-5560658/"
+   }
   },
   {
    "id": "p0425",
@@ -11817,7 +13906,13 @@
    "text": [],
    "title": null,
    "caption": "A street of yellow colonial houses.",
-   "shotId": "pondy-2024/street/04"
+   "shotId": "pondy-2024/street/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 10119091,
+    "photographer": "Jupilu",
+    "url": "https://pixabay.com/photos/classic-bike-old-house-kiss-love-10119091/"
+   }
   },
   {
    "id": "p0426",
@@ -11972,7 +14067,13 @@
    "text": [],
    "title": null,
    "caption": "A plate of food at a restaurant.",
-   "shotId": "everyday/food/14"
+   "shotId": "everyday/food/14",
+   "credit": {
+    "source": "pixabay",
+    "id": 3856050,
+    "photographer": "ArtificialOG",
+    "url": "https://pixabay.com/photos/indian-food-indian-kitchen-meal-3856050/"
+   }
   },
   {
    "id": "p0431",
@@ -12046,7 +14147,13 @@
    "text": [],
    "title": null,
    "caption": "Trees in the park in the morning.",
-   "shotId": "everyday/cubbon/06"
+   "shotId": "everyday/cubbon/06",
+   "credit": {
+    "source": "pixabay",
+    "id": 7347041,
+    "photographer": "Michael_Pointner",
+    "url": "https://pixabay.com/photos/deer-sunset-park-trees-shilouette-7347041/"
+   }
   },
   {
    "id": "p0434",
@@ -12205,7 +14312,13 @@
    "text": [],
    "title": null,
    "caption": "Friends covered in Holi colours.",
-   "shotId": "holi-2025/colours/02"
+   "shotId": "holi-2025/colours/02",
+   "credit": {
+    "source": "pixabay",
+    "id": 7426792,
+    "photographer": "PavanPrasad_IND",
+    "url": "https://pixabay.com/photos/kids-festival-colour-contest-7426792/"
+   }
   },
   {
    "id": "p0439",
@@ -12234,7 +14347,13 @@
    "text": [],
    "title": null,
    "caption": "Friends covered in Holi colours.",
-   "shotId": "holi-2025/colours/08"
+   "shotId": "holi-2025/colours/08",
+   "credit": {
+    "source": "pixabay",
+    "id": 438152,
+    "photographer": "GLady",
+    "url": "https://pixabay.com/photos/girls-colorful-smile-funny-438152/"
+   }
   },
   {
    "id": "p0440",
@@ -12264,7 +14383,13 @@
    "text": [],
    "title": null,
    "caption": "Friends covered in Holi colours.",
-   "shotId": "holi-2025/colours/06"
+   "shotId": "holi-2025/colours/06",
+   "credit": {
+    "source": "pixabay",
+    "id": 594333,
+    "photographer": "shekharchopra85",
+    "url": "https://pixabay.com/photos/holi-india-children-color-culture-594333/"
+   }
   },
   {
    "id": "p0441",
@@ -12293,7 +14418,13 @@
    "text": [],
    "title": null,
    "caption": "Friends covered in Holi colours.",
-   "shotId": "holi-2025/colours/04"
+   "shotId": "holi-2025/colours/04",
+   "credit": {
+    "source": "pixabay",
+    "id": 7842785,
+    "photographer": "picturism",
+    "url": "https://pixabay.com/photos/girl-happy-smile-colorful-festival-7842785/"
+   }
   },
   {
    "id": "p0442",
@@ -12322,7 +14453,13 @@
    "text": [],
    "title": null,
    "caption": "Friends covered in Holi colours.",
-   "shotId": "holi-2025/colours/03"
+   "shotId": "holi-2025/colours/03",
+   "credit": {
+    "source": "pixabay",
+    "id": 7842780,
+    "photographer": "picturism",
+    "url": "https://pixabay.com/photos/girl-happy-smile-colorful-festival-7842780/"
+   }
   },
   {
    "id": "p0443",
@@ -12351,7 +14488,13 @@
    "text": [],
    "title": null,
    "caption": "Friends covered in Holi colours.",
-   "shotId": "holi-2025/colours/01"
+   "shotId": "holi-2025/colours/01",
+   "credit": {
+    "source": "pixabay",
+    "id": 2416686,
+    "photographer": "murtaza_ali",
+    "url": "https://pixabay.com/photos/holi-girl-indian-india-dance-fun-2416686/"
+   }
   },
   {
    "id": "p0444",
@@ -12381,7 +14524,13 @@
    "text": [],
    "title": null,
    "caption": "Friends covered in Holi colours.",
-   "shotId": "holi-2025/colours/07"
+   "shotId": "holi-2025/colours/07",
+   "credit": {
+    "source": "pixabay",
+    "id": 438139,
+    "photographer": "GLady",
+    "url": "https://pixabay.com/photos/girl-painted-colorful-funny-438139/"
+   }
   },
   {
    "id": "p0445",
@@ -12410,7 +14559,13 @@
    "text": [],
    "title": null,
    "caption": "Friends covered in Holi colours.",
-   "shotId": "holi-2025/colours/05"
+   "shotId": "holi-2025/colours/05",
+   "credit": {
+    "source": "pixabay",
+    "id": 5900410,
+    "photographer": "yogendras31",
+    "url": "https://pixabay.com/photos/old-man-pagri-indian-turban-smile-5900410/"
+   }
   },
   {
    "id": "p0446",
@@ -12434,7 +14589,13 @@
    "text": [],
    "title": null,
    "caption": "The city at sunset from the balcony.",
-   "shotId": "everyday/flat-sunset/08"
+   "shotId": "everyday/flat-sunset/08",
+   "credit": {
+    "source": "pixabay",
+    "id": 1834990,
+    "photographer": "Pexels",
+    "url": "https://pixabay.com/photos/balcony-woman-standing-sunshine-1834990/"
+   }
   },
   {
    "id": "p0447",
@@ -12487,7 +14648,13 @@
    "text": [],
    "title": null,
    "caption": "A pastry at a café.",
-   "shotId": "everyday/dessert/06"
+   "shotId": "everyday/dessert/06",
+   "credit": {
+    "source": "pixabay",
+    "id": 6851675,
+    "photographer": "24457758",
+    "url": "https://pixabay.com/photos/sweets-macaroon-sweetness-tea-6851675/"
+   }
   },
   {
    "id": "p0449",
@@ -12511,7 +14678,13 @@
    "text": [],
    "title": null,
    "caption": "A selfie.",
-   "shotId": "everyday/selfie/10"
+   "shotId": "everyday/selfie/10",
+   "credit": {
+    "source": "pixabay",
+    "id": 3013487,
+    "photographer": "isacatelas",
+    "url": "https://pixabay.com/photos/selfie-model-woman-young-cellular-3013487/"
+   }
   },
   {
    "id": "p0450",
@@ -12586,7 +14759,13 @@
    "text": [],
    "title": null,
    "caption": "A plate of food at a restaurant.",
-   "shotId": "everyday/food/15"
+   "shotId": "everyday/food/15",
+   "credit": {
+    "source": "pixabay",
+    "id": 1481497,
+    "photographer": "GOLDINPIC",
+    "url": "https://pixabay.com/photos/india-indian-indian-food-chicken-1481497/"
+   }
   },
   {
    "id": "p0453",

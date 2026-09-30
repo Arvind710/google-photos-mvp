@@ -36,6 +36,11 @@ type Selection = { pixabayId: number; user: string; pageURL: string; visible?: s
 const selections: Record<string, Selection> = existsSync("scripts/plan/selections.json")
   ? JSON.parse(readFileSync("scripts/plan/selections.json", "utf8"))
   : {};
+/** Rendered documents, boards and screenshots (scripts/render-docs.ts), used with --with-photos. */
+const renderedOf = (shotId: string) => {
+  const path = `scripts/cache/render/${shotId.replace(/\//g, "__")}.png`;
+  return withPhotos && existsSync(path) ? path : null;
+};
 const WHERE_VISIBLE_TAGS = new Set(["candles"]); // mirrors scripts/photos.ts WHERE_VISIBLE
 const originalOf = (key: string) => {
   if (!withPhotos) return null;
@@ -160,6 +165,7 @@ const items: Item[] = drafts.map((d, n) => {
 });
 const stockCount = drafts.filter((d) => d.stock).length;
 const realCount = items.filter((it) => it.credit).length;
+const renderedCount = items.filter((it) => !it.credit && renderedOf(it.shotId)).length;
 
 // ---- 3. Vocabulary (spec §8.3, plus D16 place aliases) ---------------------------------
 
@@ -248,7 +254,7 @@ for (const [id, title, kind] of [["documents", "Documents", "document"], ["scree
 // ---- 5. Write the library ------------------------------------------------------------------
 
 const library: Library = {
-  version: realCount === stockCount ? "real-photos" : "placeholder",
+  version: realCount === stockCount && renderedCount === items.length - stockCount ? "real" : realCount === stockCount ? "real-photos" : "placeholder",
   demoToday: DEMO_TODAY,
   persona: {
     name: "Riya Sharma",
@@ -314,9 +320,12 @@ async function writeImages() {
   const groupKeyOf = new Map(drafts.map((d, n) => [items[n].id, d.event?.id ?? d.groupId]));
   for (const item of items) {
     const real = item.credit ? originalOf(item.shotId) : null;
+    const rendered = item.credit ? null : renderedOf(item.shotId);
     const source = real
       ? await sharp(real.path).rotate().toBuffer()
-      : await sharp(Buffer.from(placeholderSvg(item, groupKeyOf.get(item.id)!))).png().toBuffer();
+      : rendered
+        ? await sharp(rendered).toBuffer()
+        : await sharp(Buffer.from(placeholderSvg(item, groupKeyOf.get(item.id)!))).png().toBuffer();
     // Full size: long side 1,080 px, WebP quality 78 (spec §6.8.2).
     await sharp(source).resize(1080, 1080, { fit: "inside", withoutEnlargement: true }).webp({ quality: 78 }).toFile(`public/library/full/${item.id}.webp`);
     await writeThumb(source, `public/library/thumb/${item.id}.webp`);
@@ -375,5 +384,6 @@ function stats() {
   if (withImages) await writeImages();
   stats();
   console.log(`  ${"real stock photos".padEnd(34)} ${realCount}/${stockCount}${realCount === stockCount ? "" : " (the rest are placeholders)"}`);
+  console.log(`  ${"rendered documents".padEnd(34)} ${renderedCount}/${items.length - stockCount}`);
   console.log(`\n✓ wrote data/library.json${withImages ? " and images" : " (images skipped)"}`);
 })();
