@@ -33,14 +33,15 @@ import { Viewer } from "@/components/viewer/Viewer";
 import { library, pl } from "@/lib/library";
 import { resolveQuery, runSearch } from "@/lib/engine/search";
 import { summarise } from "@/lib/engine/summary";
-import { EMPTY_COMPOSE, derive } from "@/lib/parse/compose";
+import { EMPTY_COMPOSE, derive, enteredText } from "@/lib/parse/compose";
 import type { Item, Term } from "@/lib/engine/types";
 import { AI_DEBOUNCE, askAI, needsAI, settleAI } from "@/lib/parse/client";
-import { useApp } from "@/lib/store/AppStore";
+import { flagged, useApp, type Version } from "@/lib/store/AppStore";
 import { scrollToTop } from "@/lib/task/visible";
 import { BottomPill, GeminiToggle, Shimmer, useShimmer } from "./AskParts";
 import { NoResults } from "./NoResults";
 import { Results } from "./Results";
+import { ResultsMenu } from "./ResultsMenu";
 import { completions } from "./suggest";
 
 /**
@@ -60,6 +61,12 @@ const ASK_PROMPTS = ["Do I take more photos of nature or cities?", "Show me Sept
 
 const resultsUrl = (text: string) => `/search?q=${encodeURIComponent(text.trim())}`;
 
+/**
+ * Where a bar fixed to the bottom sits: above the home indicator, or on top of
+ * the keyboard while one is open (`--kb`, set by KeyboardFix; edgecase §10A.2).
+ */
+export const BOTTOM_BAR = "max(calc(var(--safe-bottom) + 12px), calc(var(--kb, 0px) + 8px))";
+
 /** A results page as it rendered: what the test harness logs as results_shown (spec §13.2). */
 export type ResultsInfo = { query: string; terms: Term[]; N: number; results: Item[]; parser: "local" | "ai" };
 
@@ -73,7 +80,8 @@ export type ResultsInfo = { query: string; terms: Term[]; N: number; results: It
  */
 export type SearchNav = {
   query: string | null;
-  showResults: (text: string) => void;
+  /** `version`: the results are for this version (the ⋯ menu's switch), not the current one. */
+  showResults: (text: string, version?: Version) => void;
   toSheet: () => void;
   close: (() => void) | null;
   corner?: ReactNode;
@@ -89,17 +97,17 @@ const useNav = () => useContext(NavCtx)!;
 export function SearchScreen() {
   const params = useSearchParams();
   const router = useRouter();
-  const { href } = useApp();
+  const { href, explore, ask } = useApp();
   // Sheet ⇄ results is the same page with a different ?q=, so it changes the URL in place
   // (Next keeps useSearchParams in step with history.pushState): no server round trip, so it
   // works on a flaky network and in airplane mode (edgecase §11). Back and refresh still work.
-  const within = (url: string) => {
-    window.history.pushState(null, "", href(url));
+  const within = (url: string, version?: Version) => {
+    window.history.pushState(null, "", version ? flagged(url, { version, explore, ask }) : href(url));
     scrollToTop();
   };
   const nav: SearchNav = {
     query: params.get("q"),
-    showResults: (text) => within(resultsUrl(text)),
+    showResults: (text, version) => within(resultsUrl(text), version),
     toSheet: () => within("/search"),
     close: () => router.push(href("/")),
   };
@@ -293,7 +301,7 @@ function AskSheet() {
       )}
       <form
         className="glass fixed inset-x-[16px] z-40 flex h-[56px] items-center gap-[10px] rounded-full pl-[22px] pr-[8px]"
-        style={{ bottom: "calc(var(--safe-bottom) + 12px)" }}
+        style={{ bottom: BOTTOM_BAR }}
         onSubmit={(e) => {
           e.preventDefault();
           submit(text);
@@ -508,11 +516,7 @@ function TodayResults({ query }: { query: string }) {
             <span className="flex-1" />
           </>
         )}
-        {nav.corner ?? (
-          <RoundButton label="More options" inert>
-            <MoreIcon size={24} />
-          </RoundButton>
-        )}
+        {nav.corner ?? <ResultsMore />}
       </header>
       {nav.toolbar ?? <ResultsHeaderRow />}
       <ExploreBar />
@@ -533,6 +537,35 @@ function TodayResults({ query }: { query: string }) {
       {ask && <BottomPill placeholder="Search or follow up" onClick={nav.toSheet} />}
       <Viewer actions={nav.viewerActions} />
     </main>
+  );
+}
+
+/**
+ * The ⋯ on a results page: the app's menu, with Pinpoint's switch at the top.
+ * Switching keeps the words (edgecase §8): if they were refined on Pinpoint's
+ * results, Today's search shows the refined words. Not in task mode, where the
+ * timer takes this corner (criterion 12).
+ */
+function ResultsMore() {
+  const nav = useNav();
+  const { version, setVersion, compose, setCompose, ask } = useApp();
+  return (
+    <ResultsMenu
+      pinpoint={version === "pinpoint"}
+      ask={ask}
+      onPinpoint={(on) => {
+        const version = on ? "pinpoint" : "today";
+        setVersion(version);
+        // Words refined on the results page get their own results URL, flagged for the new version
+        // (Next keeps the last URL it saw, so the flag can't be edited after the push).
+        const words = compose.rawText.trim();
+        if (words && words !== (nav.query ?? "").trim()) nav.showResults(words, version);
+      }}
+      onNewSearch={() => {
+        setCompose(EMPTY_COMPOSE);
+        nav.toSheet();
+      }}
+    />
   );
 }
 
@@ -576,7 +609,7 @@ function PinpointSheet({ pp }: { pp: PP }) {
     start(text);
     void showResults(text, true);
   };
-  const input = <TokenInput pp={pp} onSubmit={show} autoFocus wrap fewer={pp.result.rescue?.kind === "fewer"} className={ask ? "min-h-[56px] flex-1" : "flex-1"} />;
+  const input = <TokenInput pp={pp} onSubmit={show} autoFocus wrap fewer={pp.result.rescue?.kind === "fewer"} ask={ask ? "sheet" : undefined} className={ask ? "min-h-[56px] flex-1" : "flex-1"} />;
   const panel = <PinpointPanel pp={pp} onShow={show} onMore={() => setMore(true)} />;
 
   return (
@@ -600,8 +633,13 @@ function PinpointSheet({ pp }: { pp: PP }) {
       {ask ? (
         <>
           {!typed && <Landing onPick={pickAndShow} ask />}
-          <div className="fixed inset-x-[12px] z-40 flex flex-col gap-[10px]" style={{ bottom: "calc(var(--safe-bottom) + 12px)" }}>
-            {typed && <div className="glass max-h-[52vh] overflow-y-auto rounded-[24px]">{panel}</div>}
+          <div className="fixed inset-x-[12px] z-40 flex flex-col gap-[10px]" style={{ bottom: BOTTOM_BAR }}>
+            {/* The panel fits between the top of the screen and the bar, keyboard or not. */}
+            {typed && (
+              <div className="glass overflow-y-auto overscroll-contain rounded-[24px]" style={{ maxHeight: "min(52vh, calc(var(--vvh, 100dvh) - var(--safe-top) - 150px))" }}>
+                {panel}
+              </div>
+            )}
             {input}
           </div>
         </>
@@ -631,9 +669,12 @@ function PinpointResults({ pp }: { pp: PP }) {
   const [expanded, setExpanded] = useState(false);
   const { result, derived } = pp;
   const raw = pp.compose.rawText;
-  const loading = useShimmer(`${ask}:${raw}`);
+  // "Gemini is thinking" belongs to a submitted search, never to a keystroke (edgecase §10A.3).
+  const loading = useShimmer(`${ask}:${nav.query}`);
   const summary = useMemo(() => summarise(derived.terms, result.results, library.vocab.cities), [derived.terms, result.results]);
-  const title = raw.trim().charAt(0).toUpperCase() + raw.trim().slice(1);
+  // The chat's name is what's entered now, not every word ever typed (edgecase §10A.4).
+  const entered = enteredText(pp.compose, derived);
+  const title = entered.charAt(0).toUpperCase() + entered.slice(1);
   const fewer = result.rescue?.kind === "fewer";
   useReportResults(raw.trim(), derived.terms, result.results, pp.compose.ai?.text.trim() === raw.trim() ? "ai" : "local");
 
@@ -661,11 +702,7 @@ function PinpointResults({ pp }: { pp: PP }) {
         ) : (
           <TokenInput pp={pp} onSubmit={() => undefined} fewer={fewer} className="flex-1" />
         )}
-        {nav.corner ?? (
-          <RoundButton label="More options" inert>
-            <MoreIcon size={24} />
-          </RoundButton>
-        )}
+        {nav.corner ?? <ResultsMore />}
       </header>
       {nav.toolbar ?? <ResultsHeaderRow />}
       <ExploreBar />
@@ -686,8 +723,8 @@ function PinpointResults({ pp }: { pp: PP }) {
         </>
       )}
       {ask && (
-        <div className="fixed inset-x-[12px] z-40" style={{ bottom: "calc(var(--safe-bottom) + 12px)" }}>
-          <TokenInput pp={pp} onSubmit={() => undefined} fewer={fewer} className="h-[56px]" />
+        <div className="fixed inset-x-[12px] z-40" style={{ bottom: BOTTOM_BAR }}>
+          <TokenInput pp={pp} onSubmit={() => undefined} fewer={fewer} ask="results" className="h-[56px]" />
         </div>
       )}
       {more && <MoreSheet pp={pp} onClose={() => setMore(false)} />}

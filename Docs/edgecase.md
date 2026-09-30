@@ -237,7 +237,7 @@ The engine resolves every change to exactly one of these. There are no others.
 | **Input zoom on focus** | Every input is ≥ 16 px, so iOS Safari doesn't zoom the page when the search bar is tapped. | **DEMO-CRITICAL** |
 | **iOS autocorrect rewriting `haldi` → "hardy", `sangeet` → "sanger"** | `autocorrect="off"`, `autocapitalize="off"` and `spellcheck={false}` on the search input **in both versions** (E4). | **DEMO-CRITICAL** + TEST-CRITICAL |
 | Keyboard return key | `enterKeyHint="search"`, the blue "search" key on iOS. | CORRECTNESS |
-| The keyboard covers the panel | Status and hints sit directly under the bar, inside the ~500 px left above the keyboard at 844 px. Show is also reachable through Enter. `visualViewport` is used to keep the bar in view. | DEMO-CRITICAL |
+| The keyboard covers the panel | Status and hints sit directly under the bar, inside the ~500 px left above the keyboard at 844 px. Show is also reachable through Enter. `visualViewport` is used to keep the bar in view (**not built until P7; see §10A**). | DEMO-CRITICAL |
 | Dismissing the keyboard | Scrolling the grid or tapping Show blurs the input. | CORRECTNESS |
 | Safe areas (notch, home indicator) | `viewportFit: cover` + `env(safe-area-inset-*)` on the top bar, tab bar and sheets (the Myntra P6 lesson). | DEMO-CRITICAL |
 | Back swipe on iOS | Closes the top overlay first, then the view, then the tab route (the history entries in architecture §5). | DEMO-CRITICAL |
@@ -246,6 +246,107 @@ The engine resolves every change to exactly one of these. There are no others.
 | Desktop Chrome, Safari, Edge | The phone frame; keyboard reaches everything, with visible focus rings. | CORRECTNESS |
 | Private browsing / `localStorage` unavailable | All storage calls are wrapped in `try/catch`. Task mode keeps logging in memory; only resume is lost. | TEST-CRITICAL |
 | The tab backgrounded, e.g. by a phone call | Timers use wall-clock time (§12). | TEST-CRITICAL |
+
+---
+
+## 10A. On a real phone: keyboard, viewport, touch and gestures
+
+*Added in P7, after the PM used the production build on an iPhone (`Docs/bugs.md`, bugs 1–5; `Docs/a.png`, `Docs/b.png`).*
+
+**Why this needs its own section.** Every automated test so far ran WebKit or Chromium with **no on-screen keyboard, no browser toolbars and no finger**: Playwright's "iPhone 13" is a desktop engine at a phone's size. Everything the PM found lives in exactly those three gaps. Every browser on iOS (Safari, Chrome, the Google app) is WebKit underneath, so one set of rules covers the demo phone and most testers; Android Chrome is the secondary target.
+
+### 10A.1 The mechanism behind most phone bugs: two viewports
+
+A phone browser has two rectangles, and they disagree whenever the keyboard is involved:
+
+| | What it is | What's positioned against it |
+|---|---|---|
+| **Layout viewport** | The box the page is laid out in. On iOS it does **not** shrink when the keyboard opens. | `position: fixed` bars (the tab bar, the Ask pill, sheets), `100dvh`, `window.innerHeight`, `getBoundingClientRect()` |
+| **Visual viewport** (`window.visualViewport`) | The part of the page actually on the glass: the layout viewport minus the keyboard, possibly panned. | Nothing, unless the app reads it |
+
+When an input is focused, iOS **pans** the visual viewport so the input is visible above the keyboard (`visualViewport.offsetTop` > 0). When the keyboard closes, iOS is supposed to pan back to 0. **Current iOS sometimes doesn't:** the visual viewport stays shifted by roughly a header's height until something scrolls. The result is exactly `a.png` and `b.png`: the top of the page is hidden above the glass, and every fixed bottom bar floats a header-height above the real bottom with blank space under it. The shift survives an in-app navigation, so the next tab (Photos) opens with its header cut off.
+
+A **fixed bar at the bottom** (the Ask "Search or ask" pill) sits at the bottom of the *layout* viewport, i.e. **behind the keyboard**, unless the app lifts it by the keyboard's height: `innerHeight − visualViewport.height − visualViewport.offsetTop`.
+
+**Rules for this section (K1–K5)**, applied to every case below:
+
+| # | Rule |
+|---|---|
+| **K1** | **The bar you're typing in is always visible, above the keyboard, and doesn't move while you type.** |
+| **K2** | **Closing the keyboard puts the page back exactly as it was:** header visible, bottom bars on the bottom, no gap. Changing tab always starts the new page aligned at its top. |
+| **K3** | **One tap to type.** Typing never takes focus away, never remounts the input and never needs the keyboard closed and reopened. |
+| **K4** | **Nothing "loads" while you type.** Live refinement changes the grid below the bar; skeletons and shimmers belong to a submitted search only. |
+| **K5** | **Gestures follow the finger** and settle with a short animation; a release decides open or closed by distance and speed, never by a jump. |
+
+### 10A.2 Keyboard and viewport
+
+| Case | Behaviour | Severity |
+|---|---|---|
+| **Keyboard closes and iOS leaves the visual viewport shifted** (`a.png`, `b.png`) | When the keyboard closes (focus leaves a text field, or the visual viewport grows back to full height), the app checks `visualViewport.offsetTop` and the document's scroll. If either is stale, it scrolls the page back into place (clamped to the page's real height), which makes iOS re-align the visual viewport. No gap under the bottom bars; the header is visible. | **DEMO-CRITICAL** |
+| **Changing tab after typing** (Search → Photos with the shift still present) | Every route change resets the page to its top and re-aligns the viewport, so the Photos header (pinwheel, +, bell, avatar) is always visible on arrival. | **DEMO-CRITICAL** |
+| **Focusing a bottom bar** (Ask sheet "Search or ask", Pinpoint's Ask stack, the results "Search or follow up" pill) | The bar is lifted by the keyboard's height (a `--kb` inset read from `visualViewport`) so it rides on top of the keyboard, as in the app. Pinpoint's floating panel above it is capped to the space left between the top of the screen and the bar, and scrolls inside itself. | **DEMO-CRITICAL** |
+| Focusing the Classic top bar (sticky) | The bar stays at the top; the page doesn't scroll it away. Status and hints sit under it, in the ~350–500 pt left above the keyboard. | DEMO-CRITICAL |
+| Keyboard height changes while open (predictive bar on/off, emoji keyboard, a Hindi keyboard) | `--kb` follows every `visualViewport` resize; the lifted bar follows. | CORRECTNESS |
+| Pinch-zoom (the visual viewport shrinks and pans with no keyboard) | Not mistaken for a keyboard: the inset is applied only while a text field is focused, and the re-align only runs when focus leaves a field or scale is back to 1. | CORRECTNESS |
+| A hardware keyboard, iPad, or a desktop browser | No soft keyboard, so the inset stays 0; nothing moves. | CORRECTNESS |
+| Android Chrome | Chrome resizes the visual viewport (not the layout) by default, like iOS; the same handling applies. | CORRECTNESS |
+| Browser toolbars expanding and collapsing (Safari's bottom bar, Chrome iOS's top and bottom bars) | Fixed bars use `--safe-bottom` and the visible height; they're never positioned from a height measured once. | CORRECTNESS |
+| Add to Home Screen (standalone, no browser bars) | Safe areas come from `env(safe-area-inset-*)`; the drawn status bar is absent; the keyboard handling is identical. | DEMO-CRITICAL (the demo phone) |
+| Rotating to landscape while the keyboard is open | The rotate prompt shows (§9); rotating back re-aligns (K2). | CORRECTNESS |
+| Every text field ≥ 16 px | iOS doesn't zoom on focus (§10). Covers the token bar, the Classic and Ask inputs, the More sheet filter, the participant number, the distraction sums and the final comment. | **DEMO-CRITICAL** |
+
+### 10A.3 Typing on the results page (bug 4)
+
+| Case | Behaviour | Severity |
+|---|---|---|
+| **Ask mode, Pinpoint results: typing a follow-up word** ("Riya" → "Riya Goa") | The "Gemini is thinking" shimmer plays **only when a search is submitted** (sheet → results, a Related chip), never per keystroke. Before this fix it replayed on every letter, collapsing the page to a skeleton under the open keyboard. | **DEMO-CRITICAL** |
+| Live refinement shrinks the results under the open keyboard (93 → 9) | The grid below changes; the bar, the status line and the scroll position don't. The page keeps at least one screen of height, so a short result can't pull the bar down. | **DEMO-CRITICAL** |
+| The input is re-rendered as chips form | The `<input>` element is never remounted while typing (the chip strip re-renders around it), so focus and the keyboard stay (K3). A test checks that `document.activeElement` is the same element after every keystroke. | **DEMO-CRITICAL** |
+| A half-typed word ("g", "go") | The count uses everything typed (P4 decision) so it may change; nothing else does (no shimmer, no scroll). | CORRECTNESS |
+| Return / Search key on the keyboard | Submits (Today, Pinpoint sheet) or confirms (Pinpoint results); the keyboard closes and K2 applies. | CORRECTNESS |
+| Scrolling the grid while the keyboard is open | The keyboard closes (focus leaves), K2 applies; the scroll continues from where the finger is. | CORRECTNESS |
+
+### 10A.4 Ask mode on a phone (bugs 1 and 3)
+
+| Case | Behaviour | Severity |
+|---|---|---|
+| **The Ask input's words and glyph** | With Ask on, in both versions: "Search or ask" on the sheet, "Search or follow up" on results, each with the sparkle-magnifier glyph (a magnifier with the four-point sparkle at its top right), never the plain magnifier. Pinpoint's chip bar follows the same rule when it is the Ask pill. Classic keeps "Search your photos" and the plain magnifier. | **DEMO-CRITICAL** (fidelity, the PM's own phone) |
+| **The chat title after editing** | The title is **what's entered now**: in Pinpoint, the words of the chips still in the bar (a removed chip's words drop out, even though they're kept in `rawText` for the hedge rule, DECISIONS P4) plus unrecognised words still in the bar, plus details added by hints, More or check; a follow-up word joins it as it's typed. In Today's search, the submitted query. Never a name from an earlier search. | **DEMO-CRITICAL** |
+| Consent sheet on a small phone | Scrolls inside itself; its buttons stay above the home indicator. | CORRECTNESS |
+
+### 10A.5 Touch and taps
+
+| Case | Behaviour | Severity |
+|---|---|---|
+| A tap right after typing (the P6 lost-tap bug) | On a phone the order is `touchstart → touchend → mousedown → focus change → click`. The panel, explore bar and task toolbar cancel `mousedown`, so the bar keeps focus and nothing moves before the `click`. Verified with real touch taps (`tap()`), not mouse clicks. | **DEMO-CRITICAL** |
+| The grey tap flash on buttons (`-webkit-tap-highlight-color`) | Transparent, as in the native app. | CORRECTNESS (fidelity) |
+| Long-press on a thumbnail or the viewer photo | No iOS "Save image / Copy" callout and no text selection (`-webkit-touch-callout: none`, `user-select: none` on tiles and the viewer). | CORRECTNESS |
+| Tap targets | ≥ 44 pt (§17 of the architecture); the chip's ✕ in "fewer" mode included. | CORRECTNESS |
+| Rubber-banding inside a sheet pulling the page behind it | `overscroll-behavior: contain` on sheets and the More list. | CORRECTNESS |
+
+### 10A.6 Gestures in the viewer (bug 2)
+
+| Case | Behaviour | Severity |
+|---|---|---|
+| **Swipe up on the photo** | The info sheet rises **with the finger**. On release it opens if dragged more than a third of its height or flicked up; otherwise it slides back. The movement settles in ~250 ms. | **DEMO-CRITICAL** |
+| **Swipe down on the open sheet** | If the sheet's content is at its top, the sheet follows the finger down and closes past a third (or on a flick), else springs back. If the content is scrolled, the swipe scrolls it first; only once at the top does the sheet start to move. | **DEMO-CRITICAL** |
+| Swipe down on the photo above the open sheet | Closes the sheet the same way (it already did; now animated). | CORRECTNESS |
+| Swipe down on the photo with no sheet | Closes the viewer (unchanged). | CORRECTNESS |
+| Horizontal vs vertical | Decided by the first 10 pt of movement; a sideways swipe never nudges the sheet, and a vertical one never changes photo. A movement under 10 pt is a tap (chrome toggle). | CORRECTNESS |
+| iOS edge back-swipe | Goes back in history, which closes the viewer (its history entry, §9). | CORRECTNESS |
+
+### 10A.7 Sizes and the rest of the phone
+
+| Case | Behaviour | Severity |
+|---|---|---|
+| iPhone SE (375×667) with the keyboard open | ~ 330 pt remain: the wrapped bar, the status line and the first hint row fit; Show is reachable by the Search key. | DEMO-CRITICAL (a tester's phone) |
+| Chrome on iOS draws bars top and bottom (~ 190 pt together, `a.png`) | Fewer results fit; D26's first-screen success is measured in the tester's browser on what was actually visible, so it stays honest. | TEST-CRITICAL (reported per viewport) |
+| iOS reloads a backgrounded tab (a call, the camera) | The app: a clean start keeping the URL flags. Task mode: Resume (§12). | TEST-CRITICAL |
+| Low-power mode / slow CPU | Nothing on the typing path waits on an animation; the engine stays synchronous. | CORRECTNESS |
+
+### 10A.8 What only a real phone can show
+
+A simulated keyboard (a controllable `visualViewport` in the browser tests, `evals.md` §7.7) proves the app's **logic**: that it lifts the bar by the reported inset, re-aligns after the keyboard closes, never shimmers while typing and never loses focus. It can't prove that **iOS reports** what we expect, how the keyboard animates, how Chrome's toolbars behave, or how a swipe feels. Those are checked by hand on the PM's iPhone (Safari **and** Chrome) and one Android phone, with the script in `evals.md` §7.7.2, before the demo and before the first tester.
 
 ---
 
@@ -354,6 +455,7 @@ The engine resolves every change to exactly one of these. There are no others.
 10. Any visible error, dead tap or empty results screen after a cold load (§9, §11).
 11. An unknown word ("dog") producing silence instead of an honest answer (§2, §14).
 12. Rate limiting a room on one Wi-Fi (§3.4).
+13. **On a real phone** (§10A, added in P7): the page left shifted after the keyboard closes (header gone, gap under the bottom bars); the Ask bar hidden behind the keyboard; a shimmer or jump while typing on results; a tap after typing that doesn't land; the info sheet that jumps instead of following the finger; Ask's input words, glyph and chat title.
 
 **Fix before the first tester (TEST-CRITICAL):**
 1. The two versions interpreting text differently in any way: autocorrect, the AI wait, late results (E4).

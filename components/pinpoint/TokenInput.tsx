@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ClearIcon, SearchIcon } from "@/components/icons";
+import { AskGlyph } from "@/components/shell/AskGlyph";
 import { CHIP_PAUSE_MS, AI_MAX_CHARS } from "@/lib/engine/constants";
 import type { Term } from "@/lib/engine/types";
 import { pl } from "@/lib/library";
@@ -30,6 +31,7 @@ export function TokenInput({
   autoFocus = false,
   fewer = false,
   wrap = false,
+  ask,
   className = "",
 }: {
   pp: PP;
@@ -39,8 +41,11 @@ export function TokenInput({
   fewer?: boolean;
   /** Compose: the bar grows onto more lines so every chip stays readable. Results: one line (D26's layout). */
   wrap?: boolean;
+  /** This bar is Ask mode's bottom pill: its words and the sparkle magnifier (edgecase §10A.4). */
+  ask?: "sheet" | "results";
   className?: string;
 }) {
+  const placeholder = ask === "sheet" ? "Search or ask" : ask === "results" ? "Search or follow up" : "Search your photos";
   const { compose, derived, actions } = pp;
   const raw = compose.rawText;
   const [committed, setCommitted] = useState(raw.length);
@@ -143,7 +148,17 @@ export function TokenInput({
       }}
       data-testid="token-input"
     >
-      {(wrap || items.length === 0) && <SearchIcon size={24} className="shrink-0 text-text-primary" />}
+      {ask ? (
+        <span className="shrink-0 text-text-primary" data-glyph="ask">
+          <AskGlyph size={24} />
+        </span>
+      ) : (
+        (wrap || items.length === 0) && (
+          <span className="shrink-0 text-text-primary" data-glyph="search">
+            <SearchIcon size={24} />
+          </span>
+        )
+      )}
       <div
         ref={strip}
         className={`no-scrollbar flex min-w-0 flex-1 items-center gap-[5px] ${wrap ? "flex-wrap" : "overflow-x-auto"}`}
@@ -175,8 +190,8 @@ export function TokenInput({
           onCompositionStart={() => (composing.current = true)}
           onCompositionEnd={() => (composing.current = false)}
           onKeyDown={onKeyDown}
-          placeholder={empty ? "Search your photos" : ""}
-          aria-label="Search your photos"
+          placeholder={empty ? placeholder : ""}
+          aria-label={placeholder}
           maxLength={Math.max(0, AI_MAX_CHARS - at)}
           autoFocus={autoFocus}
           autoComplete="off"

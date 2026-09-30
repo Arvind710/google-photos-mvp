@@ -1,4 +1,5 @@
 import { DeviceFrame } from "@/components/shell/DeviceFrame";
+import { KeyboardFix } from "@/components/shell/KeyboardFix";
 import { StatusBar } from "@/components/shell/StatusBar";
 import { AppStoreProvider } from "@/lib/store/AppStore";
 import "@/components/shell/device-frame.css";
@@ -14,6 +15,7 @@ export default function PhoneLayout({ children }: { children: React.ReactNode })
     <AppStoreProvider>
       <DeviceFrame>
         <StatusBar />
+        <KeyboardFix />
         {children}
       </DeviceFrame>
     </AppStoreProvider>

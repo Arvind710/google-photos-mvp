@@ -24,6 +24,9 @@ const ICONS: Record<string, string> = {
   // Pinpoint (P4): facet glyphs for chips and hints, status and tools.
   tag: "sell", celebration: "celebration", festival: "festival", textFields: "text_fields", checkCircle: "check_circle",
   searchOff: "search_off", closeSmall: "close_small", labs: "labs", undo: "undo", tune: "tune", manageSearch: "manage_search",
+  // The results ⋯ menu (capture §4.5, 4-11 n).
+  selectCircle: "check_circle", gridView: "grid_view", cantFind: "search_insights", feedback: "feedback", refresh: "refresh",
+  newSearch: "edit_square", whichYou: "familiar_face_and_zone", personEdit: "person_edit", rememberList: "assignment_turned_in",
 };
 
 let out = `/**

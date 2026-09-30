@@ -45,6 +45,10 @@ body {
   color: var(--text-primary);
   background: var(--surface);
   -webkit-font-smoothing: antialiased;
+  /* A phone, not a web page (edgecase §10A.5): no grey flash on a tap, no
+     "Save image" callout on a long-press of a photo or a button. */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
 }
 
 /* Focus rings exist for keyboard-driven demoing (architectureplan.md §17).

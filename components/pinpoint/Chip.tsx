@@ -51,6 +51,9 @@ export function Chip({ term, selected, onTap, onRemove }: { term: Term; selected
   );
 }
 
+/** Three 46 pt rows and the card's padding. */
+const POPOVER_HEIGHT = 3 * 46 + 12;
+
 /**
  * Sure · Maybe (around) · Remove, with the current one checked; changes apply
  * at once (spec §9.1). Anchored under the chip. Inside the desktop frame,
@@ -62,9 +65,16 @@ export function ChipPopover({ term, anchor, onPick, onClose }: { term: Term; anc
   // Measured once, when the popover opens (the anchor is already on screen).
   const [pos] = useState(() => {
     const frame = anchor.closest(".device-frame");
-    const cb = frame && getComputedStyle(frame).transform !== "none" ? frame.getBoundingClientRect() : { left: 0, top: 0, width: window.innerWidth };
+    const inFrame = frame && getComputedStyle(frame).transform !== "none";
+    const vv = window.visualViewport;
+    const cb = inFrame ? frame.getBoundingClientRect() : { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+    // The bottom of what's visible (above the keyboard on a phone).
+    const visibleBottom = inFrame ? cb.height : vv ? vv.offsetTop + vv.height : window.innerHeight;
     const r = anchor.getBoundingClientRect();
-    return { top: r.bottom - cb.top + 6, left: Math.max(8, Math.min(r.left - cb.left, cb.width - 220 - 8)) };
+    const left = Math.max(8, Math.min(r.left - cb.left, cb.width - 220 - 8));
+    // A chip in Ask mode's bottom pill has no room below it: open upwards (edgecase §10A.4).
+    if (r.bottom - cb.top + 6 + POPOVER_HEIGHT > visibleBottom - 8) return { bottom: cb.height - (r.top - cb.top) + 6, left };
+    return { top: r.bottom - cb.top + 6, left };
   });
 
   useEffect(() => {

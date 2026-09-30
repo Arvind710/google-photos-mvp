@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { AskGlyph } from "@/components/shell/AskGlyph";
 import { useApp } from "@/lib/store/AppStore";
-import { SearchIcon } from "@/components/icons";
 
 /**
  * Ask Photos (Gemini) mode pieces (capture §5, D24): the results toggle, the
@@ -110,11 +109,14 @@ export function BottomPill({ placeholder, onClick }: { placeholder: string; onCl
       type="button"
       onClick={onClick}
       className="glass fixed inset-x-[16px] z-40 flex h-[56px] items-center justify-between rounded-full px-[22px] text-[17px] text-text-placeholder"
-      style={{ bottom: "calc(var(--safe-bottom) + 12px)" }}
+      style={{ bottom: "max(calc(var(--safe-bottom) + 12px), calc(var(--kb, 0px) + 8px))" }}
       data-testid="ask-pill"
     >
       {placeholder}
-      <SearchIcon size={24} className="text-text-primary" />
+      {/* The sparkle magnifier whenever Ask is on (PM, bugs.md 1; the capture shows a plain one here). */}
+      <span className="text-text-primary" data-glyph="ask">
+        <AskGlyph size={24} />
+      </span>
     </button>
   );
 }

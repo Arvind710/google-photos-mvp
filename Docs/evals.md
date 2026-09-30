@@ -353,6 +353,53 @@ The executive script (the steps in architecture §3.1, finalised in `walkthrough
 - **Key leak:** no `sk-` prefix and no `OPENAI_API_KEY` value anywhere in `.next/static`; the build fails if one appears.
 - `robots.txt` disallows all; every page carries `noindex, nofollow`.
 
+### 7.7 Phone evals (added in P7; `edgecase.md` §10A)
+
+The P0–P6 suite never saw a keyboard, a browser toolbar or a finger, and the PM's first run on an iPhone found five bugs there. This section closes that gap in two halves: what a browser test can prove about **the app's logic**, and what only a **real phone** can show.
+
+#### 7.7.1 Automated: `tests/e2e/e8-phone.spec.ts` (WebKit iPhone 13, plus iPhone SE for the keyboard-fit rows)
+
+**The simulated keyboard.** An init script replaces `window.visualViewport` with a controllable object (same fields and events as the real one: `height`, `width`, `offsetTop`, `scale`, `resize`/`scroll` listeners). A helper `keyboard(page, open, { stuckOffset })` sets `height = innerHeight − 336` (an iPhone keyboard with the predictive bar) and fires `resize`; closing restores the height and, with `stuckOffset`, leaves `offsetTop` shifted and the document scrolled, reproducing iOS's stale shift (`a.png`). Taps use `tap()` (real touch events, `hasTouch`), not mouse clicks.
+
+| # | Assertion | `edgecase.md` |
+|---|---|---|
+| PH1 | Ask sheet (both versions): with the keyboard open, the bottom pill's bottom edge sits above the keyboard's top (within 16 pt), and its input is still the focused element. | §10A.2, K1 |
+| PH2 | Pinpoint Ask sheet: the floating panel's top is inside the screen and its bottom is above the pill, with the keyboard open. | §10A.2 |
+| PH3 | Closing the keyboard with a stale shift: the app re-aligns; the page scroll is back within the page's real range, the sheet's first row is on screen and the bottom pill sits at `safe-bottom + 12` from the bottom (no gap). | §10A.2, K2 (`a.png`) |
+| PH4 | Search → Photos after typing, with a stale shift: the Photos header (avatar link) is on screen at the top on arrival. | §10A.2, K2 (`b.png`) |
+| PH5 | Ask mode, Pinpoint results for `riya`: typing ` goa` letter by letter never shows the shimmer (`ask-shimmer` count stays 0 after each key), the pill stays above the keyboard, and `document.activeElement` is the same input throughout. | §10A.3, K3–K4 (bug 4) |
+| PH6 | Classic Pinpoint results for `riya` scrolled to top: typing ` goa` keeps the header bar at the same y (± 1 pt) after every key, even as the grid shrinks. | §10A.3 |
+| PH7 | Placeholders and glyph: Classic "Search your photos" + plain magnifier; Ask sheet "Search or ask", Ask results "Search or follow up", each with the sparkle glyph (`data-glyph="ask"`), in both versions. | §10A.4 (bug 1) |
+| PH8 | The chat title follows the entry: Pinpoint Ask results for `goa sunset`; remove the Goa chip → title "Sunset"; type ` beach` in the pill → title "Sunset beach". Today: submit `cake`, follow up, clear, submit `goa` → title "Goa". | §10A.4 (bug 3) |
+| PH9 | Lost tap by touch: type `rohan wedding sangeet dance ` with the keyboard open, then `tap()` Haldi → the chips become [Rohan's wedding, Haldi, dance]. | §10A.5 |
+| PH10 | Viewer: a vertical drag on the photo moves the sheet with the finger (its top follows the pointer mid-drag); released past a third it opens, a short drag springs back; a drag down on the open sheet at scroll 0 closes it; a drag down on a scrolled sheet scrolls it and leaves it open. | §10A.6 (bug 2) |
+| PH11 | Tap feedback and callouts: tiles and the viewer image carry `-webkit-touch-callout: none`; the tap highlight is transparent. | §10A.5 |
+| PH12 | iPhone SE, keyboard open, Pinpoint sheet after `cake `: the status line and the first hint are inside the visible (keyboard-less) area. | §10A.7 |
+
+All twelve run in `npm test` (local production build) and with `EVAL_BASE_URL` against production.
+
+#### 7.7.2 By hand, on real phones (the PM; before the demo and before the first tester)
+
+Run on the **PM's iPhone in Safari**, the **same iPhone in Chrome** (`a.png` and `b.png` were taken in a browser with bars at top and bottom), and **one Android phone in Chrome**. About 10 minutes each. Record each run in `evals/chrome/p7.md` under "Phone runs" (device, browser, pass / what went wrong, a screenshot of any failure).
+
+1. Open the demo URL. Photos tab: the header (pinwheel, +, bell, avatar) is at the top; the tab bar sits just above the browser's bottom bar.
+2. Tap 🔍. Tap the bar; type `goa sunset 2022`. The bar stays put; the keyboard doesn't cover the text. Tap **Search** on the keyboard.
+3. On results: tap ‹, then ✕ (back to Photos). **The header is fully visible; no blank strip anywhere.** (`b.png`)
+4. Switch Pinpoint on (avatar → Google Photos settings → Preferences → Gemini features → Pinpoint · Labs). Back to search; tap the bar; type `rohan wedding sangeet dance ` slowly. Tap **Haldi · 4** once: it lands the first time.
+5. Close the keyboard (swipe the grid down, or tap Search). **Nothing is cut off at the top; no gap under anything.** (`a.png`)
+6. Clear the bar, type `riya`, tap Show. On results, tap the bar and type ` goa`. **No loading skeleton; the bar doesn't move; one tap was enough to type.** (bug 4)
+7. Turn Ask on (the toggle on results, Turn on). The bottom pill reads **"Search or follow up"** with the sparkle glyph. Tap it: it rides **on top of the keyboard**. Type ` beach`: the title follows. Remove a chip (Backspace twice): **the title drops that word.** (bugs 1, 3)
+8. ‹ back to the sheet: the bottom bar reads **"Search or ask"** with the sparkle glyph; focus it; it sits on the keyboard; the panel above it is readable.
+9. Open any photo. Drag up slowly: **the sheet follows the finger**; let go halfway: it opens. Drag the sheet down: it follows and closes. Open it, scroll its content, drag down: it scrolls first, then closes. (bug 2)
+10. Long-press a thumbnail: no "Save image" menu. Rotate the phone: the rotate prompt; rotate back: everything aligned.
+11. Add to Home Screen (iPhone only), open from the icon, repeat steps 2–5.
+
+**Pass:** every bold line holds on all three browsers. A failure is a DEMO-CRITICAL bug: fixed, re-tested by the automated row that should have caught it (add one if none did), and the step re-run on the phone.
+
+#### 7.7.3 What stays untested
+
+How the keyboard animates, the exact inset iOS reports on each model, the feel of a swipe, and Chrome iOS toolbar behaviour while scrolling. §7.7.2 is the only guard for these; it's why the PM's two real phones are in the E7 gate.
+
 ---
 
 ## 8. L5: the evidence pipeline (must be 100% before the first tester)
@@ -453,7 +500,7 @@ A malformed file is listed and skipped; duplicate files are de-duplicated; a dup
 | **E4** | **P4: Pinpoint ★** | §7.1 criteria 1–10 and 15; §7.2 walkthrough (draft); §6.4 feature fidelity; the sweep's R2 and R4; error injection (§7.4); GIFs of every demo-critical path |
 | **E5** | P5: real photos and AI | §5.1–§5.5 re-run on the real library; the PM's contact-sheet sign-off; §4.9 golden set passes; criteria 13–14; offline (§7.4) |
 | **E6** | P6: test flow and dashboard | L5 §8.1–§8.6 at 100%; criteria 11–12; the pilot session |
-| **E7** | P7: release | Everything below |
+| **E7** | P7: release | Everything below, including the phone evals (§7.7.1 automated, §7.7.2 by hand on the PM's iPhone in Safari and Chrome, and an Android phone) |
 
 ### Before the artefact is shown to anyone (E7)
 - Every DEMO-CRITICAL item in `edgecase.md` §16 verified individually (the cross-reference in §12).
@@ -500,6 +547,7 @@ The effort stays proportionate: nothing here needs infrastructure beyond Vitest,
 | Demo #10 errors, dead taps, cold loads | §7.3; §7.4 error injection |
 | Demo #11 honest "not found" | §4.2 `dog`; the sweep |
 | Demo #12 rate limiting a room | §4.9 mocked rate-limit test |
+| Demo #13 on a real phone (keyboard, viewport, taps, gestures, Ask words) | §7.7.1 PH1–PH12; §7.7.2 real phones |
 | Test #1 equal interpretation | §4.8; §7.5; bot p=5 |
 | Test #2 first-search metrics | §8.3 bots p=1–3 |
 | Test #3 resume and visibility | §8.2 |

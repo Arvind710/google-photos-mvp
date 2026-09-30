@@ -43,6 +43,8 @@ export type Derived = Query & {
   typed: { term: Term; start: number; end: number }[];
   escalated: Set<string>;
   hasText: boolean;
+  /** typed chips the user removed or replaced since: where their words sit, and what now stands there (null = removed) */
+  edited: { start: number; end: number; text: string | null }[];
 };
 
 export function derive(state: ComposeState, pl: PreparedLibrary): Derived {
@@ -50,10 +52,13 @@ export function derive(state: ComposeState, pl: PreparedLibrary): Derived {
   // The AI's reading applies only to the exact text it read.
   const q = state.ai && state.ai.text.trim() === state.rawText.trim() ? mergeAI(local, state.ai, state.rawText) : local;
   const typed: Derived["typed"] = [];
+  const edited: Derived["edited"] = [];
   q.terms.forEach((t, i) => {
     const o = state.overrides[t.id];
-    if (o?.removed) return;
-    typed.push({ term: o?.term ?? t, start: q.spans[i].start, end: q.spans[i].end });
+    const { start, end } = q.spans[i];
+    if (o?.removed) return void edited.push({ start, end, text: null });
+    if (o?.term && o.term.id !== t.id) edited.push({ start, end, text: o.term.label });
+    typed.push({ term: o?.term ?? t, start, end });
   });
   const terms = typed.map((t) => t.term);
   for (const t of state.added) if (!terms.some((x) => x.id === t.id)) terms.push(t);
@@ -64,7 +69,21 @@ export function derive(state: ComposeState, pl: PreparedLibrary): Derived {
     typed,
     escalated: new Set(state.escalated.filter((id) => live.has(id))),
     hasText: state.rawText.trim().length > 0,
+    edited,
   };
+}
+
+/**
+ * What the person has entered now, as words (the Ask title, edgecase §10A.4):
+ * the typed text with removed chips' words taken out and replaced chips' new
+ * labels put in (the words stay in rawText for the hedge rule, DECISIONS P4),
+ * then details added by hints, More or check.
+ */
+export function enteredText(state: ComposeState, d: Derived): string {
+  let text = state.rawText;
+  for (const e of [...d.edited].sort((a, b) => b.start - a.start)) text = text.slice(0, e.start) + (e.text ?? "") + text.slice(e.end);
+  const added = state.added.filter((t) => d.terms.some((x) => x.id === t.id)).map((t) => t.label);
+  return [text.replace(/\s+/g, " ").trim(), ...added].filter(Boolean).join(" ");
 }
 
 // ---- Actions ------------------------------------------------------------------------------

@@ -96,6 +96,10 @@ Header as in 4.3 (the chip truncates a long query). Centred content: a spotlight
 ### 4.5 The results ⋯ menu (Gemini on, 4-11 n)
 A glass menu with: Select · Layout › · **Can't find photo or video** · Send feedback · Help | Retry · New search · Which one is you? · Names and relationships · Remember List. (The existing "Can't find photo" item is worth a line in the deck.)
 
+**Classic (Gemini off), `Docs/c.png`, added 1 Oct:** a small secondary "Include" label, **✓ Shared with me**, a divider, then Select · Layout › · Can't find photo or video · Send feedback · Help. The card starts just under the status bar at the right (~248 pt wide, ~24 pt radius), rows ~42 pt, 17 pt text, 24 pt outline icons. The clone adds **Pinpoint · Labs** with a switch as the card's first row, in both modes (DECISIONS P7).
+
+**The Ask pills' glyphs:** "Search or ask" shows no glyph; "Search or follow up" shows a plain 🔍 at the right. The clone uses the sparkle magnifier wherever Ask shows a glyph, at the PM's request (DECISIONS P7).
+
 ---
 
 ## 5. Search, Ask (Gemini on) (screens 4-11 "on", R3)
