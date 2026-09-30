@@ -1,4 +1,8 @@
 /**
+ * @OnlyCurrentDoc  Limits this script to the one Sheet it's bound to (not all your Sheets).
+ */
+
+/**
  * Pinpoint test sessions → Google Sheet (spec §13.3, architecture §12.5).
  *
  * The app's /api/log forwards each session here at the end of each block and
