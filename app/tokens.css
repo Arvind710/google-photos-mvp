@@ -46,6 +46,13 @@
   --ground: #eef0f3;                /* desktop ground behind the phone */
   --success: #146c2e;
 
+  /* ---- Pinpoint (P4): drawn in the app's own chip language (capture §6) ---- */
+  --chip-sure-border: rgba(28, 72, 114, 0.28);   /* on-tonal at 28%: the 1 px solid edge of a sure chip */
+  --chip-maybe-border: #1c4872;                  /* on-tonal: the 1.5 px dashed edge of a maybe chip */
+  --hint-border: #c4c6c5;                        /* §4.3 refinement chips: outline style */
+  --snackbar: #313131;                           /* iOS/Material snackbar ground */
+  --card-tonal: #f1f5fb;                         /* rescue / check cards: a faint tonal ground */
+
   /* ---- Overlays and shadows ----------------------------------------------- */
   --scrim: rgba(0, 0, 0, 0.32);
   --photo-dim: rgba(0, 0, 0, 0.45);   /* the "+N" tile */

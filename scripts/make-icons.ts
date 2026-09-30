@@ -21,6 +21,9 @@ const ICONS: Record<string, string> = {
   help: "help", sync: "sync", mobileCheck: "mobile_check", dataShield: "admin_panel_settings", openInNew: "open_in_new", cloud: "cloud",
   schedule: "schedule", sticker: "sticker", sparkles: "star_shine", swapVert: "swap_vert", arrowForward: "arrow_forward",
   moments: "view_column_2",
+  // Pinpoint (P4): facet glyphs for chips and hints, status and tools.
+  tag: "sell", celebration: "celebration", festival: "festival", textFields: "text_fields", checkCircle: "check_circle",
+  searchOff: "search_off", closeSmall: "close_small", labs: "labs", undo: "undo", tune: "tune", manageSearch: "manage_search",
 };
 
 let out = `/**

@@ -14,3 +14,7 @@ export const itemById = (id: string): Item | undefined => byId.get(id);
 
 /** Newest first, as the Photos tab shows it. */
 export const newestFirst: Item[] = [...library.items].reverse();
+
+/** The engine's prepared view of each item, by id (hints and More details count over these). */
+const preparedById = new Map(pl.items.map((p) => [p.item.id, p]));
+export const prepared = (items: Item[]) => items.map((it) => preparedById.get(it.id)!);

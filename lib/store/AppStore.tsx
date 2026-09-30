@@ -7,6 +7,7 @@
  * is always a safe recovery move (edgecase §11).
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, type ReactNode } from "react";
+import { EMPTY_COMPOSE, type ComposeState } from "@/lib/parse/compose";
 
 export type Version = "today" | "pinpoint";
 
@@ -21,26 +22,51 @@ type State = {
   askConsented: boolean;
   viewer: ViewerState;
   recent: string[];
+  /**
+   * What the person typed and did to the chips (edgecase D13). Both versions
+   * read `rawText`; only Pinpoint uses overrides, added chips and escalations.
+   */
+  compose: ComposeState;
+  /** The state before the last chip removal, for "Detail removed · Undo" (spec §9.1). */
+  undo: { prev: ComposeState; key: number } | null;
+  /** Under the hood drawer (explore mode, ?hood=1). */
+  hood: boolean;
 };
 
 type Action =
-  | { type: "hydrate"; version: Version; explore: boolean; ask: boolean }
+  | { type: "hydrate"; version: Version; explore: boolean; ask: boolean; hood: boolean }
   | { type: "setVersion"; version: Version }
   | { type: "setAsk"; ask: boolean }
   | { type: "consentAsk" }
   | { type: "openViewer"; ids: string[]; index: number }
   | { type: "moveViewer"; index: number }
   | { type: "closeViewer" }
-  | { type: "addRecent"; query: string };
+  | { type: "addRecent"; query: string }
+  | { type: "setCompose"; compose: ComposeState; undoFrom?: ComposeState }
+  | { type: "undo" }
+  | { type: "clearUndo" }
+  | { type: "setHood"; hood: boolean };
 
-const initial: State = { version: "today", explore: false, ask: false, askConsented: false, viewer: null, recent: ["Diwali", "screenshots"] };
+const initial: State = {
+  version: "today",
+  explore: false,
+  ask: false,
+  askConsented: false,
+  viewer: null,
+  recent: ["Diwali", "screenshots"],
+  compose: EMPTY_COMPOSE,
+  undo: null,
+  hood: false,
+};
 
 function reducer(state: State, action: Action): State {
   switch (action.type) {
     case "hydrate":
-      return { ...state, version: action.version, explore: action.explore, ask: action.ask, askConsented: action.ask };
+      return { ...state, version: action.version, explore: action.explore, ask: action.ask, askConsented: action.ask, hood: action.hood && action.explore };
     case "setVersion":
-      return { ...state, version: action.version };
+      // The typed words carry across; Pinpoint-only edits don't, since Today's
+      // search has no chips (edgecase §8). Switching back re-parses the words.
+      return { ...state, version: action.version, compose: { ...EMPTY_COMPOSE, rawText: state.compose.rawText }, undo: null };
     case "setAsk":
       return { ...state, ask: action.ask };
     case "consentAsk":
@@ -56,6 +82,18 @@ function reducer(state: State, action: Action): State {
       if (!q) return state;
       return { ...state, recent: [q, ...state.recent.filter((r) => r.toLowerCase() !== q.toLowerCase())].slice(0, 2) };
     }
+    case "setCompose":
+      return {
+        ...state,
+        compose: action.compose,
+        undo: action.undoFrom ? { prev: action.undoFrom, key: (state.undo?.key ?? 0) + 1 } : state.undo,
+      };
+    case "undo":
+      return state.undo ? { ...state, compose: state.undo.prev, undo: null } : state;
+    case "clearUndo":
+      return { ...state, undo: null };
+    case "setHood":
+      return { ...state, hood: action.hood };
   }
 }
 
@@ -67,6 +105,11 @@ type Store = State & {
   moveViewer: (index: number) => void;
   closeViewer: () => void;
   addRecent: (q: string) => void;
+  /** Replace the compose state; pass `undoFrom` when the change removed a chip. */
+  setCompose: (compose: ComposeState, undoFrom?: ComposeState) => void;
+  undoRemove: () => void;
+  clearUndo: () => void;
+  setHood: (hood: boolean) => void;
 };
 
 const Ctx = createContext<Store | null>(null);
@@ -84,7 +127,13 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
-    dispatch({ type: "hydrate", version: p.get("v") === "pinpoint" ? "pinpoint" : "today", explore: p.get("explore") === "1", ask: p.get("ask") === "1" });
+    dispatch({
+      type: "hydrate",
+      version: p.get("v") === "pinpoint" ? "pinpoint" : "today",
+      explore: p.get("explore") === "1",
+      ask: p.get("ask") === "1",
+      hood: p.get("hood") === "1",
+    });
   }, []);
 
   // An open viewer owns one history entry, so the back swipe closes it (edgecase §9).
@@ -120,6 +169,10 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
       moveViewer: (index) => dispatch({ type: "moveViewer", index }),
       closeViewer,
       addRecent: (query) => dispatch({ type: "addRecent", query }),
+      setCompose: (compose, undoFrom) => dispatch({ type: "setCompose", compose, undoFrom }),
+      undoRemove: () => dispatch({ type: "undo" }),
+      clearUndo: () => dispatch({ type: "clearUndo" }),
+      setHood: (hood) => dispatch({ type: "setHood", hood }),
     }),
     [state, closeViewer],
   );

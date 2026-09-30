@@ -1,0 +1,198 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ClearIcon, SearchIcon } from "@/components/icons";
+import { CHIP_PAUSE_MS, AI_MAX_CHARS } from "@/lib/engine/constants";
+import type { Term } from "@/lib/engine/types";
+import { pl } from "@/lib/library";
+import { derive } from "@/lib/parse/compose";
+import { Chip, ChipPopover } from "./Chip";
+import type { PP } from "./usePinpoint";
+
+
+/**
+ * The token input (spec §9.1, edgecase D13): a one-line field showing what
+ * was typed as chips, then the caret.
+ *
+ * Chips are a RENDERING of a re-parse of everything typed (`rawText`), never a
+ * one-way conversion. The text is split at `committed`: everything before it
+ * is drawn as chips (and words that found nothing, as plain text), everything
+ * after it is still in the text box. Text is committed on a space, or after a
+ * 700 ms pause on a recognised word. So "rohan " shows a person chip, and when
+ * "wedding " follows, the re-parse turns it into "Rohan's wedding".
+ *
+ * The count and the panel always use the whole text, so the numbers are true
+ * of everything typed so far, including the word in progress.
+ */
+export function TokenInput({
+  pp,
+  onSubmit,
+  autoFocus = false,
+  fewer = false,
+  className = "",
+}: {
+  pp: PP;
+  onSubmit: () => void;
+  autoFocus?: boolean;
+  /** Rescue found no single culprit: every chip gets a visible ✕ (spec §9.7.7). */
+  fewer?: boolean;
+  className?: string;
+}) {
+  const { compose, derived, actions } = pp;
+  const raw = compose.rawText;
+  const [committed, setCommitted] = useState(raw.length);
+  // The text this input last wrote. Any other change (an example, a face, Undo,
+  // Clear, a version switch) arrives whole, so it's all shown as chips.
+  const [mine, setMine] = useState(raw);
+  if (raw !== mine) {
+    setMine(raw);
+    setCommitted(raw.length);
+  }
+  const [selected, setSelected] = useState<string | null>(null);
+  const [popover, setPopover] = useState<{ term: Term; anchor: HTMLElement } | null>(null);
+  const composing = useRef(false);
+  const input = useRef<HTMLInputElement>(null);
+  const strip = useRef<HTMLDivElement>(null);
+
+  const at = Math.min(committed, raw.length);
+  const tail = raw.slice(at);
+
+  const write = (next: string, commitAll: boolean) => {
+    setMine(next);
+    actions.setText(next);
+    if (commitAll) setCommitted(next.length);
+    setSelected(null);
+    setPopover(null);
+  };
+
+  // A pause on a recognised word turns it into a chip (spec §9.1).
+  useEffect(() => {
+    if (!tail.trim() || !derived.typed.some((t) => t.end > at)) return;
+    const timer = setTimeout(() => write(raw.endsWith(" ") ? raw : `${raw} `, true), CHIP_PAUSE_MS);
+    return () => clearTimeout(timer);
+  });
+
+  // Keep the caret in view as chips accumulate.
+  useEffect(() => {
+    if (strip.current) strip.current.scrollLeft = strip.current.scrollWidth;
+  }, [raw, compose.added.length]);
+
+  // What's drawn before the caret: the committed text, parsed on its own, so a
+  // chip doesn't change under the word still being typed.
+  const shown = useMemo(() => derive({ ...compose, rawText: raw.slice(0, at) }, pl), [compose, raw, at]);
+  const items = useMemo(() => {
+    const ignored = new Set(shown.ignored);
+    const list: ({ kind: "chip"; term: Term; start: number } | { kind: "word"; text: string; start: number })[] = [
+      ...shown.typed.map((t) => ({ kind: "chip" as const, term: t.term, start: t.start })),
+      ...shown.unmatchedSpans.filter((u) => ignored.has(u.word)).map((u) => ({ kind: "word" as const, text: raw.slice(u.start, u.end), start: u.start })),
+    ].sort((a, b) => a.start - b.start);
+    const typedIds = new Set(shown.typed.map((t) => t.term.id));
+    for (const term of shown.terms) if (!typedIds.has(term.id)) list.push({ kind: "chip", term, start: Infinity });
+    return list;
+  }, [shown, raw]);
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== "Backspace" || tail.length > 0) {
+      if (e.key !== "Enter") setSelected(null);
+      return;
+    }
+    e.preventDefault();
+    const chip = selected ? items.find((i) => i.kind === "chip" && i.term.id === selected) : null;
+    if (chip && chip.kind === "chip") {
+      // Second Backspace: remove the selected chip (Undo is offered).
+      actions.remove(chip.term);
+      setSelected(null);
+      return;
+    }
+    const last = items[items.length - 1];
+    if (!last) {
+      setCommitted(0); // only hedges or stopwords before the caret: give the text back
+    } else if (last.kind === "chip") {
+      setSelected(last.term.id); // first Backspace selects the last chip
+    } else {
+      setCommitted(last.start); // a word that found nothing goes back into the box to be edited
+    }
+  };
+
+  const pick = (term: Term, choice: "sure" | "maybe" | "remove") => {
+    setPopover(null);
+    if (choice === "remove") actions.remove(term);
+    else if (choice !== term.certainty) actions.setCertainty(term, choice);
+  };
+
+  const empty = items.length === 0 && !tail;
+  return (
+    <form
+      role="search"
+      className={`glass flex h-[48px] min-w-0 items-center gap-[8px] rounded-full pl-[14px] pr-[8px] ${className}`}
+      onSubmit={(e) => {
+        e.preventDefault();
+        write(raw, true);
+        input.current?.blur();
+        onSubmit();
+      }}
+      data-testid="token-input"
+    >
+      <SearchIcon size={24} className="shrink-0 text-text-primary" />
+      <div
+        ref={strip}
+        className="no-scrollbar flex min-w-0 flex-1 items-center gap-[6px] overflow-x-auto data-[scrolled=true]:[mask-image:linear-gradient(to_right,transparent,black_18px)]"
+        onClick={() => input.current?.focus()}
+        onScroll={(e) => (e.currentTarget.dataset.scrolled = String(e.currentTarget.scrollLeft > 0))}
+      >
+        {items.map((it) =>
+          it.kind === "chip" ? (
+            <Chip
+              key={`${it.term.id}@${it.start}`}
+              term={it.term}
+              selected={selected === it.term.id}
+              onTap={(anchor) => setPopover({ term: it.term, anchor })}
+              onRemove={fewer ? () => actions.remove(it.term) : undefined}
+            />
+          ) : (
+            <span key={`w${it.start}`} className="shrink-0 whitespace-nowrap text-[17px] text-text-secondary" data-ignored>
+              {it.text}
+            </span>
+          ),
+        )}
+        <input
+          ref={input}
+          value={tail}
+          onChange={(e) => {
+            const v = e.target.value;
+            write(raw.slice(0, at) + v, /\s$/.test(v) && !composing.current);
+          }}
+          onCompositionStart={() => (composing.current = true)}
+          onCompositionEnd={() => (composing.current = false)}
+          onKeyDown={onKeyDown}
+          placeholder={empty ? "Search your photos" : ""}
+          aria-label="Search your photos"
+          maxLength={Math.max(0, AI_MAX_CHARS - at)}
+          autoFocus={autoFocus}
+          autoComplete="off"
+          autoCorrect="off"
+          autoCapitalize="off"
+          spellCheck={false}
+          enterKeyHint="search"
+          className={`h-[40px] flex-1 bg-transparent ${empty ? "min-w-[120px]" : "min-w-[28px] focus:min-w-[96px]"} text-[17px] text-text-primary outline-none placeholder:text-text-placeholder`}
+          data-testid="search-input"
+        />
+      </div>
+      {!empty && (
+        <button
+          type="button"
+          aria-label="Clear"
+          onClick={() => {
+            actions.clear();
+            setCommitted(0);
+            input.current?.focus();
+          }}
+          className="shrink-0 text-text-primary"
+        >
+          <ClearIcon size={22} />
+        </button>
+      )}
+      {popover && <ChipPopover term={popover.term} anchor={popover.anchor} onPick={(c) => pick(popover.term, c)} onClose={() => setPopover(null)} />}
+    </form>
+  );
+}

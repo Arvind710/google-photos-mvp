@@ -16,7 +16,7 @@ import { Component, type ReactNode } from "react";
  * exactly this.
  */
 export class FeatureBoundary extends Component<
-  { children: ReactNode },
+  { children: ReactNode; fallback?: ReactNode },
   { failed: boolean }
 > {
   state = { failed: false };
@@ -30,7 +30,7 @@ export class FeatureBoundary extends Component<
   }
 
   render() {
-    if (this.state.failed) return null;
+    if (this.state.failed) return this.props.fallback ?? null;
     return this.props.children;
   }
 }

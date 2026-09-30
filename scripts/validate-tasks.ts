@@ -4,14 +4,17 @@
  *
  * For every task in data/tasks.json, headlessly, through the same engine and
  * compose model the app uses:
- *   1. each failingQuery, in Today's search → target rank null or > 24
- *   2. each successQuery (P0, C1)         → target rank ≤ 24
+ *   1. each failingQuery, in Today's search → the target is NOT on the first screen
+ *   2. each successQuery (P0, C1)         → the target IS on the first screen
  *   3. the pinpointPath, tap by tap       → every hint / sibling / More row /
- *      rescue action it names EXISTS at that step, and the end rank is ≤ 24
+ *      rescue action it names EXISTS at that step, and the target ends up on
+ *      the first screen
+ * "On the first screen" is D26's definition, modelled by lib/results.ts: the
+ * tiles at least half visible at 402×874 in that version's layout (D31).
  *   4. guardrail (A5): P0's and C1's success queries in Pinpoint show the
  *      count only — FITS, no check row, no hints ("no extra effort")
  *   5. reachability: from EVERY failing query, some sequence of ≤ 2 actions
- *      that Pinpoint actually offers reaches rank ≤ 24
+ *      that Pinpoint actually offers puts the target on the first screen
  * Prints a table; exits non-zero on any failure. On failure, apply spec §6.5:
  * add look-alikes dated after the target. Never edit a target or a task.
  */
@@ -20,8 +23,8 @@ import { prepareLibrary } from "../lib/engine/index";
 import { runSearch, targetRank, resolveQuery } from "../lib/engine/search";
 import { hintTerm, moreRows, MORE_TABS } from "../lib/engine/hints";
 import { EMPTY_COMPOSE, addTerm, derive, replaceTerm, rescueAction, setCertainty, setText, type ComposeState } from "../lib/parse/compose";
-import { ONE_SCREEN } from "../lib/engine/constants";
-import type { Library, Task } from "../lib/engine/types";
+import { LAYOUT, firstScreenIds, sectionsFor } from "../lib/results";
+import type { Item, Library, SearchState, Task } from "../lib/engine/types";
 
 const lib = JSON.parse(readFileSync("data/library.json", "utf8")) as Library;
 const tasks = JSON.parse(readFileSync("data/tasks.json", "utf8")) as Task[];
@@ -30,6 +33,14 @@ const pl = prepareLibrary(lib);
 type Row = { task: string; what: string; N: number; rank: number | null; ok: boolean; note?: string };
 const rows: Row[] = [];
 const show = (r: number | null) => (r === null ? "—" : String(r));
+
+/** Is the target on the first screen (D26)? Today's layout, or Pinpoint's (one grid when it fits, D31). */
+function seen(results: Item[], shotId: string, pinpoint: { state: SearchState } | null): boolean {
+  const target = results.find((it) => it.shotId === shotId);
+  if (!target) return false;
+  const sections = sectionsFor(results, pinpoint?.state === "FITS");
+  return firstScreenIds(sections, pinpoint ? LAYOUT.pinpoint : LAYOUT.today).has(target.id);
+}
 
 function evaluate(state: ComposeState) {
   const d = derive(state, pl);
@@ -40,7 +51,7 @@ function evaluate(state: ComposeState) {
 function todayRank(query: string, shotId: string) {
   const q = resolveQuery(query, pl);
   const r = runSearch(q.terms, pl, { hasText: true });
-  return { N: r.N, rank: targetRank(r.results, shotId) };
+  return { N: r.N, rank: targetRank(r.results, shotId), seen: seen(r.results, shotId, null) };
 }
 
 // ---- 3. A path, tap by tap ------------------------------------------------------------------
@@ -91,7 +102,7 @@ function replay(task: Task): Row {
   const { result } = evaluate(state);
   const rank = targetRank(result.results, task.targetShotId);
   const path = task.pinpointPath.map((s) => (s.type === "type" ? `"${s.text}"` : s.type === "submit" ? "" : `${s.type}${"label" in s ? ` ${s.label}` : "action" in s ? ` ${s.action}` : ""}`)).filter(Boolean).join(" → ");
-  return { task: task.id, what: `Pinpoint: ${path}`, N: result.N, rank, ok: rank !== null && rank <= ONE_SCREEN };
+  return { task: task.id, what: `Pinpoint: ${path}`, N: result.N, rank, ok: seen(result.results, task.targetShotId, result) };
 }
 
 // ---- 5. Reachability: every offered action, up to 2 deep ------------------------------------------
@@ -122,8 +133,7 @@ function reachable(query: string, shotId: string, depth = 2): number | null {
     for (const state of frontier) {
       for (const move of offeredMoves(state)) {
         const { result } = evaluate(move);
-        const rank = targetRank(result.results, shotId);
-        if (rank !== null && rank <= ONE_SCREEN) return level;
+        if (seen(result.results, shotId, result)) return level;
         next.push(move);
       }
     }
@@ -137,12 +147,12 @@ function reachable(query: string, shotId: string, depth = 2): number | null {
 const started = performance.now();
 for (const task of tasks) {
   for (const q of task.failingQueries) {
-    const { N, rank } = todayRank(q, task.targetShotId);
-    rows.push({ task: task.id, what: `Today: "${q}" must fail`, N, rank, ok: rank === null || rank > ONE_SCREEN });
+    const { N, rank, seen: onScreen } = todayRank(q, task.targetShotId);
+    rows.push({ task: task.id, what: `Today: "${q}" must fail`, N, rank, ok: !onScreen });
   }
   for (const q of task.successQueries ?? []) {
-    const { N, rank } = todayRank(q, task.targetShotId);
-    rows.push({ task: task.id, what: `Today: "${q}" must succeed`, N, rank, ok: rank !== null && rank <= ONE_SCREEN });
+    const { N, rank, seen: onScreen } = todayRank(q, task.targetShotId);
+    rows.push({ task: task.id, what: `Today: "${q}" must succeed`, N, rank, ok: onScreen });
     // Guardrail: in Pinpoint the same easy search adds nothing but the count.
     const { result } = evaluate(setText(EMPTY_COMPOSE, q));
     const quiet = result.state === "FITS" && !result.check && !result.hints;
@@ -156,7 +166,7 @@ for (const task of tasks) {
 }
 
 const w = Math.max(...rows.map((r) => r.what.length));
-console.log(`${"task".padEnd(5)}${"check".padEnd(w + 2)}${"N".padStart(4)}  ${"rank".padStart(5)}  result`);
+console.log(`${"task".padEnd(5)}${"check (target on the first screen at 402×874, D26)".padEnd(w + 2)}${"N".padStart(4)}  ${"rank".padStart(5)}  result`);
 for (const r of rows) {
   const n = r.what.startsWith("Reachable") ? "" : String(r.N);
   const rank = r.what.startsWith("Reachable") ? "" : show(r.rank);

@@ -374,10 +374,10 @@ The last line is the point: everything that protects the room and the evidence s
 | Item | Source | Forced by |
 |---|---|---|
 | ~~The repo and Vercel project names~~. Settled 30 Sep: `google-photos-mvp` | §3, item 1 | Settled |
-| Typeface, tokens, the exact placement of the Ask bar and typing suggestions, the info-sheet fields | `architectureplan.md` §23 | **P3** (capture) |
-| Whether the real app autocorrects in search. Currently off in both versions. | `edgecase.md` §18 | **P3** (capture) |
-| Whether the viewer rotates to landscape | `edgecase.md` §18 | **P3** (capture) |
-| The Memories carousel: live or cut | `architectureplan.md` §23 | **P3** |
+| ~~Typeface, tokens, the exact placement of the Ask bar and typing suggestions, the info-sheet fields~~. Settled at P3: Google Sans, the captured palette, both search modes as captured, info sheet per capture §7 | `architectureplan.md` §23 | Settled |
+| ~~Whether the real app autocorrects in search~~. Settled: off in both versions | `edgecase.md` §18 | Settled |
+| ~~Whether the viewer rotates to landscape~~. Settled: no; a phone held sideways gets the rotate prompt | `edgecase.md` §18 | Settled |
+| ~~The Memories carousel: live or cut~~. Settled: live | `architectureplan.md` §23 | Settled |
 | `PARSE_MODEL` / `VISION_MODEL`, and whether the client sends the vocabulary or the server holds it | `architectureplan.md` §23 | **P5b** |
 | Pexels gaps (haldi, sangeet, children with cakes) | `architectureplan.md` §11.3 | **P5a** contact sheet |
 | R4's ≥ 80% bar and the golden set's ≥ 90% bar | `evals.md` §14 | **P5b** |

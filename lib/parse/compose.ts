@@ -31,24 +31,27 @@ export const EMPTY_COMPOSE: ComposeState = { rawText: "", overrides: {}, added: 
 export type Derived = Query & {
   /** the final chips, in typed order, then added ones */
   terms: Term[];
+  /** each typed chip as shown (overrides applied) and where its words sit in rawText */
+  typed: { term: Term; start: number; end: number }[];
   escalated: Set<string>;
   hasText: boolean;
 };
 
 export function derive(state: ComposeState, pl: PreparedLibrary): Derived {
   const q = resolveQuery(state.rawText, pl);
-  const typed: Term[] = [];
-  for (const t of q.terms) {
+  const typed: Derived["typed"] = [];
+  q.terms.forEach((t, i) => {
     const o = state.overrides[t.id];
-    if (o?.removed) continue;
-    typed.push(o?.term ?? t);
-  }
-  const terms = [...typed];
+    if (o?.removed) return;
+    typed.push({ term: o?.term ?? t, start: q.spans[i].start, end: q.spans[i].end });
+  });
+  const terms = typed.map((t) => t.term);
   for (const t of state.added) if (!terms.some((x) => x.id === t.id)) terms.push(t);
   const live = new Set(terms.map((t) => t.id));
   return {
     ...q,
     terms,
+    typed,
     escalated: new Set(state.escalated.filter((id) => live.has(id))),
     hasText: state.rawText.trim().length > 0,
   };

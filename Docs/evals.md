@@ -21,7 +21,7 @@ The artefact makes two claims, and they need different kinds of proof:
 
 ---
 
-> **Amended 30 Sep (after the iOS capture, D25–D26, D29):** "first-search success" is **target visible on the first results screen** (Best match tiles shown, or Recent tiles that fit without scrolling), measured in the tester's browser; the build-time validator models that layout at **402×874**. Wherever this document says "rank ≤ 24" or "390×844", read the first-screen rule and 402×874.
+> **Amended 30 Sep (after the iOS capture, D25–D26, D29):** "first-search success" is **target visible on the first results screen** (Best match tiles shown, or Recent tiles that fit without scrolling), measured in the tester's browser; the build-time validator models that layout at **402×874**. Wherever this document says "rank ≤ 24" or "390×844", read the first-screen rule and 402×874. **Amended 1 Oct (P4, D31):** Pinpoint's results show one grid when the search fits; the model and its measured offsets live in `lib/results.ts`.
 
 ## 2. Layers
 

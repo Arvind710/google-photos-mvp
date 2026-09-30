@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   AnimationIcon,
@@ -13,61 +13,154 @@ import {
   ScreenshotIcon,
   SearchIcon,
   SelfieIcon,
+  SendIcon,
   TextScanIcon,
   ThumbDownIcon,
   ThumbUpIcon,
 } from "@/components/icons";
+import { FeatureBoundary } from "@/components/feature/FeatureBoundary";
+import { ExploreBar } from "@/components/pinpoint/ExploreBar";
+import { MoreSheet } from "@/components/pinpoint/MoreSheet";
+import { CheckRow, HintRow, PinpointPanel, RescueCard, StatusLine, WhyLine } from "@/components/pinpoint/PinpointPanel";
+import { TokenInput } from "@/components/pinpoint/TokenInput";
+import { UnderTheHood } from "@/components/pinpoint/UnderTheHood";
+import { UndoSnackbar } from "@/components/pinpoint/UndoSnackbar";
+import { usePinpoint, type PP } from "@/components/pinpoint/usePinpoint";
 import { AskGlyph } from "@/components/shell/AskGlyph";
 import { RoundButton } from "@/components/shell/RoundButton";
 import { Viewer } from "@/components/viewer/Viewer";
 import { library, pl } from "@/lib/library";
 import { resolveQuery, runSearch } from "@/lib/engine/search";
+import { summarise } from "@/lib/engine/summary";
+import { EMPTY_COMPOSE } from "@/lib/parse/compose";
 import { useApp } from "@/lib/store/AppStore";
 import { BottomPill, GeminiToggle, Shimmer, useShimmer } from "./AskParts";
 import { NoResults } from "./NoResults";
-import { summarise } from "@/lib/engine/summary";
-import { SendIcon } from "@/components/icons";
 import { Results } from "./Results";
 import { completions } from "./suggest";
 
 /**
- * Classic search, "Today's search" (capture §4, spec §10): the search sheet,
- * typing suggestions, results with the query chip, and the real no-results
- * screen. Results live at /search?q=… so the back swipe and a refresh behave.
- * The engine is the same one Pinpoint uses (architecture P4).
+ * The Search tab (capture §4–§5, spec §10–§11). One screen, two versions
+ * (architecture P4): Today's search (the app as it is) and Pinpoint, which
+ * adds chips, the live count and the panel on top of the SAME parse and
+ * engine. The sheet is /search; results live at /search?q=… so the back
+ * swipe and a refresh behave. What was typed lives in the store, so the same
+ * words carry across a version switch (the demo's reveal, edgecase §8).
+ *
+ * Pinpoint sits in a FeatureBoundary whose fallback is Today's search: a
+ * defect degrades to the plain app, never to a broken card (edgecase E6).
  */
 const FACES = ["Kabir", "Ananya", "Mom", "Meera", "Rohan"];
 const ASK_SUGGESTIONS = ["Which café do I go to most?", "What did I do last December?"];
-
-export function SearchScreen() {
-  const router = useRouter();
-  const params = useSearchParams();
-  const q = params.get("q");
-  return q === null ? <SearchSheet onSubmit={(text) => router.push(`/search?q=${encodeURIComponent(text)}`)} /> : <ResultsPage query={q} />;
-}
-
-// ---- The sheet: opened, focused, typing ------------------------------------------------------
-
-function SearchSheet({ onSubmit }: { onSubmit: (text: string) => void }) {
-  const { ask } = useApp();
-  return ask ? <AskSheet onSubmit={onSubmit} /> : <ClassicSheet onSubmit={onSubmit} />;
-}
-
 const ASK_PROMPTS = ["Do I take more photos of nature or cities?", "Show me September over the years", "What usually makes me smile in my photos?", "What did I do in December?"];
 
-/** Ask mode (capture §5): back button, faces, suggestions, and the input at the BOTTOM. */
-function AskSheet({ onSubmit }: { onSubmit: (text: string) => void }) {
+const resultsUrl = (text: string) => `/search?q=${encodeURIComponent(text.trim())}`;
+
+export function SearchScreen() {
+  const params = useSearchParams();
+  const q = params.get("q");
+  const { version, compose, setCompose, hood, setHood, ask } = useApp();
+  const pinpoint = usePinpoint();
+
+  // Arriving at results by URL (a submit, a refresh, a shared link): the words
+  // are the URL's. Edits made on the results page don't change the URL, so
+  // this runs only when the query itself changes.
+  useEffect(() => {
+    if (q !== null && compose.rawText.trim() !== q.trim()) setCompose({ ...EMPTY_COMPOSE, rawText: q });
+  }, [q]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const today = q === null ? <TodaySheet /> : <TodayResults query={q} />;
+  if (version !== "pinpoint" || !pinpoint.result) return today;
+  const pp = pinpoint as PP;
+  return (
+    <FeatureBoundary fallback={today}>
+      {q === null ? <PinpointSheet pp={pp} /> : <PinpointResults pp={pp} />}
+      <UndoSnackbar raised={ask} />
+      {hood && <UnderTheHood pp={pp} onClose={() => setHood(false)} />}
+    </FeatureBoundary>
+  );
+}
+
+
+// ---- Shared pieces ------------------------------------------------------------------------------
+
+/** The sheet's landing (capture §4.1): faces, recents, Ask suggestions, the owner, categories. */
+function Landing({ onPick, ask = false }: { onPick: (q: string) => void; ask?: boolean }) {
+  const { recent } = useApp();
+  return (
+    <>
+      <div className="flex items-center gap-[10px] px-[27px] pb-[10px] pt-[14px]">
+        {FACES.map((name) => {
+          const p = library.people.find((x) => x.name === name)!;
+          return (
+            <button key={name} type="button" aria-label={name} onClick={() => onPick(name)} className="h-[48px] w-[48px] overflow-hidden rounded-full">
+              {/* eslint-disable-next-line @next/next/no-img-element -- static avatar */}
+              <img src={p.avatar} alt="" className="h-full w-full object-cover" />
+            </button>
+          );
+        })}
+        <span data-inert className="grid h-[48px] w-[48px] place-items-center rounded-[14px] bg-tile-neutral text-text-primary">
+          <MoreIcon size={22} />
+        </span>
+      </div>
+      <ul className="px-[16px]">
+        {recent.map((r) => (
+          <Row key={r} icon={<HistoryIcon size={24} />} label={r} onClick={() => onPick(r)} />
+        ))}
+        {ask ? (
+          ASK_PROMPTS.map((s, i) => <Row key={s} icon={<AskGlyph size={24} />} label={s} inert last={i === ASK_PROMPTS.length - 1} />)
+        ) : (
+          <>
+            {ASK_SUGGESTIONS.map((s) => (
+              <Row key={s} icon={<AskGlyph size={24} />} label={s} inert />
+            ))}
+            <Row
+              icon={
+                // eslint-disable-next-line @next/next/no-img-element -- static avatar
+                <img src="/people/riya.webp" alt="" className="h-[30px] w-[30px] rounded-full object-cover" />
+              }
+              label="Riya Sharma"
+              onClick={() => onPick("Riya")}
+            />
+            <Row icon={<ScreenshotIcon size={24} />} label="Screenshots" onClick={() => onPick("screenshots")} />
+            <Row icon={<AnimationIcon size={24} />} label="Animations" inert />
+            <Row icon={<DocumentIcon size={24} />} label="Document" onClick={() => onPick("documents")} />
+            <Row icon={<SelfieIcon size={24} />} label="Selfies" onClick={() => onPick("selfies")} last />
+          </>
+        )}
+      </ul>
+    </>
+  );
+}
+
+/** Submitting a search: remember it, then open its results. */
+function useSubmit() {
   const router = useRouter();
-  const { recent, addRecent } = useApp();
-  const [text, setText] = useState("");
-  const typed = text.trim().length > 0;
-  const suggestions = useMemo(() => completions(text), [text]);
-  const submit = (value: string) => {
-    const v = value.trim();
+  const { addRecent } = useApp();
+  return (text: string) => {
+    const v = text.trim();
     if (!v) return;
     addRecent(v);
-    onSubmit(v);
+    router.push(resultsUrl(v));
   };
+}
+
+// ---- Today's search: the sheet ------------------------------------------------------------------
+
+function TodaySheet() {
+  const { ask } = useApp();
+  return ask ? <AskSheet /> : <ClassicSheet />;
+}
+
+/** Ask mode (capture §5): back button, faces, suggestions, and the input at the BOTTOM. */
+function AskSheet() {
+  const router = useRouter();
+  const submit = useSubmit();
+  const { compose, setCompose } = useApp();
+  const text = compose.rawText;
+  const setText = (rawText: string) => setCompose({ ...EMPTY_COMPOSE, rawText });
+  const typed = text.trim().length > 0;
+  const suggestions = useMemo(() => completions(text), [text]);
   return (
     <main className="min-h-full bg-surface" data-testid="search-sheet" data-mode="ask">
       <div className="px-[16px] pb-[8px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
@@ -75,31 +168,9 @@ function AskSheet({ onSubmit }: { onSubmit: (text: string) => void }) {
           <BackIcon size={22} />
         </RoundButton>
       </div>
+      <ExploreBar onTry={setText} />
       {!typed ? (
-        <>
-          <div className="flex items-center gap-[10px] px-[27px] pb-[10px] pt-[14px]">
-            {FACES.map((name) => {
-              const p = library.people.find((x) => x.name === name)!;
-              return (
-                <button key={name} type="button" aria-label={name} onClick={() => submit(name)} className="h-[48px] w-[48px] overflow-hidden rounded-full">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- static avatar */}
-                  <img src={p.avatar} alt="" className="h-full w-full object-cover" />
-                </button>
-              );
-            })}
-            <span data-inert className="grid h-[48px] w-[48px] place-items-center rounded-[14px] bg-tile-neutral text-text-primary">
-              <MoreIcon size={22} />
-            </span>
-          </div>
-          <ul className="px-[16px]">
-            {recent.map((r) => (
-              <Row key={r} icon={<HistoryIcon size={24} />} label={r} onClick={() => submit(r)} />
-            ))}
-            {ASK_PROMPTS.map((s, i) => (
-              <Row key={s} icon={<AskGlyph size={24} />} label={s} inert last={i === ASK_PROMPTS.length - 1} />
-            ))}
-          </ul>
-        </>
+        <Landing onPick={submit} ask />
       ) : (
         <div className="px-[16px]">
           <p className="pb-[4px] pt-[40px] text-center text-[15px] text-text-secondary">Jump to</p>
@@ -144,20 +215,15 @@ function AskSheet({ onSubmit }: { onSubmit: (text: string) => void }) {
 }
 
 /** Classic (Gemini off) sheet (capture §4.1–4.2). */
-function ClassicSheet({ onSubmit }: { onSubmit: (text: string) => void }) {
+function ClassicSheet() {
   const router = useRouter();
-  const { recent, addRecent } = useApp();
-  const [text, setText] = useState("");
+  const submit = useSubmit();
+  const { compose, setCompose } = useApp();
+  const text = compose.rawText;
+  const setText = (rawText: string) => setCompose({ ...EMPTY_COMPOSE, rawText });
   const inputRef = useRef<HTMLInputElement>(null);
   const typed = text.trim().length > 0;
   const suggestions = useMemo(() => completions(text), [text]);
-
-  const submit = (value: string) => {
-    const v = value.trim();
-    if (!v) return;
-    addRecent(v);
-    onSubmit(v);
-  };
 
   return (
     <main className="min-h-full bg-surface" data-testid="search-sheet">
@@ -187,7 +253,15 @@ function ClassicSheet({ onSubmit }: { onSubmit: (text: string) => void }) {
             data-testid="search-input"
           />
           {typed && (
-            <button type="button" aria-label="Clear" onClick={() => { setText(""); inputRef.current?.focus(); }} className="text-text-primary">
+            <button
+              type="button"
+              aria-label="Clear"
+              onClick={() => {
+                setText("");
+                inputRef.current?.focus();
+              }}
+              className="text-text-primary"
+            >
               <ClearIcon size={22} />
             </button>
           )}
@@ -196,44 +270,10 @@ function ClassicSheet({ onSubmit }: { onSubmit: (text: string) => void }) {
           <CloseIcon size={26} />
         </RoundButton>
       </div>
+      <ExploreBar onTry={setText} />
 
       {!typed ? (
-        <>
-          <div className="flex items-center gap-[10px] px-[27px] pb-[10px] pt-[14px]">
-            {FACES.map((name) => {
-              const p = library.people.find((x) => x.name === name)!;
-              return (
-                <button key={name} type="button" aria-label={name} onClick={() => submit(name)} className="h-[48px] w-[48px] overflow-hidden rounded-full">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- static avatar */}
-                  <img src={p.avatar} alt="" className="h-full w-full object-cover" />
-                </button>
-              );
-            })}
-            <span data-inert className="grid h-[48px] w-[48px] place-items-center rounded-[14px] bg-tile-neutral text-text-primary">
-              <MoreIcon size={22} />
-            </span>
-          </div>
-          <ul className="px-[16px]">
-            {recent.map((r) => (
-              <Row key={r} icon={<HistoryIcon size={24} />} label={r} onClick={() => submit(r)} />
-            ))}
-            {ASK_SUGGESTIONS.map((s) => (
-              <Row key={s} icon={<AskGlyph size={24} />} label={s} inert />
-            ))}
-            <Row
-              icon={
-                // eslint-disable-next-line @next/next/no-img-element -- static avatar
-                <img src="/people/riya.webp" alt="" className="h-[30px] w-[30px] rounded-full object-cover" />
-              }
-              label="Riya Sharma"
-              onClick={() => submit("Riya")}
-            />
-            <Row icon={<ScreenshotIcon size={24} />} label="Screenshots" onClick={() => submit("screenshots")} />
-            <Row icon={<AnimationIcon size={24} />} label="Animations" inert />
-            <Row icon={<DocumentIcon size={24} />} label="Document" onClick={() => submit("documents")} />
-            <Row icon={<SelfieIcon size={24} />} label="Selfies" onClick={() => submit("selfies")} last />
-          </ul>
-        </>
+        <Landing onPick={submit} />
       ) : (
         <div className="px-[16px]">
           <p className="pb-[4px] pt-[12px] text-[15px] text-text-secondary">Suggestions</p>
@@ -242,7 +282,16 @@ function ClassicSheet({ onSubmit }: { onSubmit: (text: string) => void }) {
               <Row key={s} label={<Bolded full={s} typed={text} />} onClick={() => submit(s)} plain />
             ))}
             <Row icon={<SearchIcon size={24} />} label={text.trim()} onClick={() => submit(text)} />
-            <Row icon={<TextScanIcon size={24} />} label={<span>“{text.trim()}”<span className="block text-[15px] text-text-placeholder">Text matches</span></span>} onClick={() => submit(text)} last />
+            <Row
+              icon={<TextScanIcon size={24} />}
+              label={
+                <span>
+                  “{text.trim()}”<span className="block text-[15px] text-text-placeholder">Text matches</span>
+                </span>
+              }
+              onClick={() => submit(text)}
+              last
+            />
           </ul>
         </div>
       )}
@@ -281,9 +330,25 @@ function Bolded({ full, typed }: { full: string; typed: string }) {
   );
 }
 
-// ---- Results ---------------------------------------------------------------------------------
+// ---- Today's search: results ----------------------------------------------------------------------
 
-function ResultsPage({ query }: { query: string }) {
+function ResultsHeaderRow() {
+  return (
+    <div className="flex items-center justify-between px-[16px] pb-[4px]">
+      <GeminiToggle />
+      <span className="flex gap-[18px] text-text-secondary">
+        <span data-inert>
+          <ThumbUpIcon size={24} />
+        </span>
+        <span data-inert>
+          <ThumbDownIcon size={24} />
+        </span>
+      </span>
+    </div>
+  );
+}
+
+function TodayResults({ query }: { query: string }) {
   const router = useRouter();
   const { ask } = useApp();
   const { result, summary } = useMemo(() => {
@@ -324,27 +389,15 @@ function ResultsPage({ query }: { query: string }) {
           <MoreIcon size={24} />
         </RoundButton>
       </header>
-      <div className="flex items-center justify-between px-[16px] pb-[4px]">
-        <GeminiToggle />
-        <span className="flex gap-[18px] text-text-secondary">
-          <span data-inert><ThumbUpIcon size={24} /></span>
-          <span data-inert><ThumbDownIcon size={24} /></span>
-        </span>
-      </div>
+      <ResultsHeaderRow />
+      <ExploreBar />
       {ask ? (
         loading ? (
           <Shimmer />
         ) : (
           <>
-            <p className={`px-[16px] pt-[14px] text-[17px] leading-[25px] text-text-primary ${expanded ? "" : "line-clamp-3"}`} data-testid="ask-summary">
-              {summary.text}
-            </p>
-            {summary.text.length > 150 && (
-              <button type="button" onClick={() => setExpanded((e) => !e)} className="px-[16px] pt-[8px] text-[17px] text-primary">
-                {expanded ? "Show less" : "Show more"}
-              </button>
-            )}
-            {result.N > 0 && <Results ranked={result.results} variant="ask" related={summary.related} onRelated={(q) => router.push(`/search?q=${encodeURIComponent(q)}`)} />}
+            <AskSummary text={summary.text} expanded={expanded} onToggle={() => setExpanded((e) => !e)} />
+            {result.N > 0 && <Results ranked={result.results} variant="ask" related={summary.related} onRelated={(q) => router.push(resultsUrl(q))} />}
           </>
         )
       ) : result.N === 0 ? (
@@ -353,6 +406,163 @@ function ResultsPage({ query }: { query: string }) {
         <Results ranked={result.results} />
       )}
       {ask && <BottomPill placeholder="Search or follow up" onClick={() => router.push("/search")} />}
+      <Viewer />
+    </main>
+  );
+}
+
+function AskSummary({ text, expanded, onToggle }: { text: string; expanded: boolean; onToggle: () => void }) {
+  return (
+    <>
+      <p className={`px-[16px] pt-[14px] text-[17px] leading-[25px] text-text-primary ${expanded ? "" : "line-clamp-3"}`} data-testid="ask-summary">
+        {text}
+      </p>
+      {text.length > 150 && (
+        <button type="button" onClick={onToggle} className="px-[16px] pt-[8px] text-[17px] text-primary">
+          {expanded ? "Show less" : "Show more"}
+        </button>
+      )}
+    </>
+  );
+}
+
+// ---- Pinpoint: the sheet ------------------------------------------------------------------------------
+
+/**
+ * Pinpoint while composing (spec §9.1–§9.8, §11.3): the token input, then the
+ * panel (status, hints / check / rescue, Show). Nothing typed: the status cue
+ * sits above the usual landing. In Ask mode the input is the bottom pill and
+ * the panel floats above it as a glass card (D24).
+ */
+function PinpointSheet({ pp }: { pp: PP }) {
+  const router = useRouter();
+  const { ask, addRecent, setCompose } = useApp();
+  const [more, setMore] = useState(false);
+  const raw = pp.compose.rawText;
+  const typed = pp.derived.hasText || pp.derived.terms.length > 0;
+
+  const show = () => {
+    if (pp.result.N === 0 || !raw.trim()) return;
+    addRecent(raw.trim());
+    router.push(resultsUrl(raw));
+  };
+  const start = (text: string) => setCompose({ ...EMPTY_COMPOSE, rawText: text });
+  const pickAndShow = (text: string) => {
+    start(text);
+    addRecent(text);
+    router.push(resultsUrl(text));
+  };
+  const input = <TokenInput pp={pp} onSubmit={show} autoFocus fewer={pp.result.rescue?.kind === "fewer"} className={ask ? "h-[56px] flex-1" : "flex-1"} />;
+  const panel = <PinpointPanel pp={pp} onShow={show} onMore={() => setMore(true)} />;
+
+  return (
+    <main className="min-h-full bg-surface" data-testid="search-sheet" data-mode={ask ? "ask" : undefined} data-version="pinpoint">
+      {ask ? (
+        <div className="px-[16px] pb-[8px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
+          <RoundButton label="Back" onClick={() => router.push("/")}>
+            <BackIcon size={22} />
+          </RoundButton>
+        </div>
+      ) : (
+        <div className="sticky top-0 z-20 flex items-center gap-[10px] bg-surface px-[16px] pb-[6px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
+          {input}
+          <RoundButton label="Close search" onClick={() => router.push("/")}>
+            <CloseIcon size={26} />
+          </RoundButton>
+        </div>
+      )}
+      <ExploreBar onTry={start} />
+      {ask ? (
+        <>
+          {!typed && <Landing onPick={pickAndShow} ask />}
+          <div className="fixed inset-x-[12px] z-40 flex flex-col gap-[10px]" style={{ bottom: "calc(var(--safe-bottom) + 12px)" }}>
+            {typed && <div className="glass max-h-[52vh] overflow-y-auto rounded-[24px]">{panel}</div>}
+            {input}
+          </div>
+        </>
+      ) : (
+        <>
+          {panel}
+          {!typed && <Landing onPick={pickAndShow} />}
+        </>
+      )}
+      {more && <MoreSheet pp={pp} onClose={() => setMore(false)} />}
+    </main>
+  );
+}
+
+// ---- Pinpoint: results ---------------------------------------------------------------------------------
+
+/**
+ * Pinpoint's results (spec §9.9, D25, D31): the token input stays live and
+ * every edit recomputes at once; the status line, the "Matching …" line, and
+ * one refinement row (hints when too broad, the check row when it fits), then
+ * the grid. Rescue replaces the grid when nothing matches.
+ */
+function PinpointResults({ pp }: { pp: PP }) {
+  const router = useRouter();
+  const { ask } = useApp();
+  const [more, setMore] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const { result, derived } = pp;
+  const raw = pp.compose.rawText;
+  const loading = useShimmer(`${ask}:${raw}`);
+  const summary = useMemo(() => summarise(derived.terms, result.results, library.vocab.cities), [derived.terms, result.results]);
+  const title = raw.trim().charAt(0).toUpperCase() + raw.trim().slice(1);
+  const fewer = result.rescue?.kind === "fewer";
+
+  const refine = (
+    <div className="px-[16px] pt-[4px]" data-testid="pinpoint-refine" data-state={result.state}>
+      <StatusLine pp={pp} />
+      <WhyLine pp={pp} />
+      {result.state === "TOO_BROAD" && <HintRow pp={pp} compact onMore={() => setMore(true)} />}
+      {result.state === "FITS" && <CheckRow pp={pp} compact />}
+      {result.state === "ZERO" && <RescueCard pp={pp} />}
+    </div>
+  );
+  const grid = result.N > 0 && <Results ranked={result.results} fits={result.state === "FITS"} variant={ask ? "ask" : "classic"} related={ask ? summary.related : []} onRelated={(q) => router.push(resultsUrl(q))} />;
+
+  return (
+    <main className="min-h-full bg-surface" style={{ paddingBottom: ask ? "calc(var(--safe-bottom) + 90px)" : 40 }} data-testid="results-page" data-version="pinpoint">
+      <header className="sticky top-0 z-20 flex items-center gap-[10px] bg-surface px-[16px] pb-[8px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
+        <RoundButton label="Back" onClick={() => router.push("/search")}>
+          <BackIcon size={22} />
+        </RoundButton>
+        {ask ? (
+          <h1 className="min-w-0 flex-1 truncate text-center text-[20px] text-text-primary" data-testid="ask-title">
+            {title}
+          </h1>
+        ) : (
+          <TokenInput pp={pp} onSubmit={() => undefined} fewer={fewer} className="flex-1" />
+        )}
+        <RoundButton label="More options" inert>
+          <MoreIcon size={24} />
+        </RoundButton>
+      </header>
+      <ResultsHeaderRow />
+      <ExploreBar />
+      {ask ? (
+        loading ? (
+          <Shimmer />
+        ) : (
+          <>
+            {result.N > 0 && <AskSummary text={summary.text} expanded={expanded} onToggle={() => setExpanded((e) => !e)} />}
+            {refine}
+            {grid}
+          </>
+        )
+      ) : (
+        <>
+          {refine}
+          {grid}
+        </>
+      )}
+      {ask && (
+        <div className="fixed inset-x-[12px] z-40" style={{ bottom: "calc(var(--safe-bottom) + 12px)" }}>
+          <TokenInput pp={pp} onSubmit={() => undefined} fewer={fewer} className="h-[56px]" />
+        </div>
+      )}
+      {more && <MoreSheet pp={pp} onClose={() => setMore(false)} />}
       <Viewer />
     </main>
   );

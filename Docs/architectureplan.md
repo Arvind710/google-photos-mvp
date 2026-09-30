@@ -627,6 +627,7 @@ pinpoint/
 | D28 | Labs row in the account sheet | **"Pinpoint · Labs"** switch on the real **Gemini features in Photos** page, directly under "Ask Photos". Built path: avatar → account sheet → Google Photos settings → Preferences → Gemini features in Photos. Other rows are visual. | PM decision (30 Sep): the most believable home. |
 | D29 | 390×844 device | **402×874** (iPhone 17): the frame, fidelity checks and the one-screen layout model. 390×844 stays in the device matrix. | PM decision (30 Sep): matches the captures 1:1 and the demo phone. |
 | D30 | 4-column grid everywhere; month section headers | **Photos tab: 3 columns** with feature tiles and a floating date pill (no month headers); **search results: 4 columns**. | Capture §3–§4. |
+| D31 | Pinpoint results: month sections or a flat "Best matches first" grid (§9.9) | When the search **fits** (N ≤ 24), Pinpoint's results are **one "Best match" grid of every result** (no "+N", no Recent); when too broad, the app's Best match + Recent (D25). | Pinpoint promises "fits on one screen"; with the split layout T1's target fell below the fold (found at P4, `DECISIONS.md`). |
 
 ---
 
