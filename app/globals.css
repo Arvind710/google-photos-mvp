@@ -94,5 +94,5 @@ body {
 .tutorial-try [data-testid="hint-row"] {
   border-radius: 16px;
   outline: 2px solid var(--primary);
-  outline-offset: 6px;
+  outline-offset: 2px;
 }

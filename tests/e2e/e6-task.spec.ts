@@ -105,7 +105,9 @@ test.describe("E6 · task mode", () => {
     await pickTarget(page, "P0");
 
     await toSearch(page);
-    await pinpointType(page, "rohan wedding sangeet dance");
+    // Typed letter by letter: hints flash up at "rohan " on the way; a flash isn't "shown" (DECISIONS P6).
+    await input(page).pressSequentially("rohan wedding sangeet dance ");
+    await page.clock.fastForward(600);
     await page.locator('[data-sibling="Haldi"]').click();
     await show(page);
     await pickTarget(page, "T5");
@@ -175,6 +177,8 @@ test.describe("E6 · task mode", () => {
     }
     // Every Pinpoint path puts the target on the first screen, measured in the browser (D26).
     for (const a of all.filter((x) => x.condition === "B")) expect(a.firstScreenSuccess, a.taskId).toBe(true);
+    // T5, typed letter by letter: only what stayed on screen counts as shown.
+    expect(all.find((a) => a.taskId === "T5")).toMatchObject({ tooBroadSeen: false, checkShown: 1, checkUsed: 1 });
     // T6 in Today's search: the first search was the designed failure; the wrong pick counted.
     expect(all.find((a) => a.taskId === "T6")).toMatchObject({ firstScreenSuccess: false, firstTargetRank: null, wrongPicks: 1, resultScreens: 2, firstQuery: "manali snow december 2022" });
     // results_shown isFirst exactly once per attempt.
