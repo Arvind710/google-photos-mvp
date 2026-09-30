@@ -26,7 +26,7 @@ The model this follows is the Myntra MVP at `~/Downloads/Myntra Project MVP` (re
 | P3 Google Photos shell | **done**, tagged `p3-shell`. Photos tab + viewer, classic search, Ask mode (D24), account sheet → Settings → Preferences → Gemini features with the **Pinpoint · Labs** switch (D28), Collections + album page. 60 e2e green; Chrome checks in `evals/chrome/p3a.md`, `p3.md` |
 | P4 Pinpoint ★ | **done**, tagged `p4-demoable`. Chips (D13), live count, hints, More details, check, Rescue, results (D31), Ask mode, explore bar, Under the hood; D26 first-screen model in `lib/results.ts`, proved by validate-tasks and e2e. 100 e2e green; Chrome check + 5 GIFs in `evals/chrome/p4.md` |
 | P5 Real photos and AI parser | **done**, tagged `p5-real`. Contact sheet approved; 368 real photos + 94 rendered documents (`scripts/render-docs.ts`); `/api/parse` on gpt-4.1-mini (golden set 95–100%, `npm run eval:ai`), union merge + grounding rules (DECISIONS P5b); `/about`, `/credits`; flags kept in URLs. 114 e2e green; `evals/chrome/p5.md` |
-| P6 Test flow, logs, dashboard | |
+| P6 Test flow, logs, dashboard | **done**, tagged `p6-harness`. `/test?p=n` (runs the same SearchView in an isolated store; no version names), every §13.2 event + first-screen visibility measured in the browser, localStorage + Resume, `/api/log` → webhook, `/dashboard` (outside the phone frame, `app/(phone)` route group), `evals/targets.json`. Five hand-checked bot sessions (`e6-bots`). First-search success: first screen headline, rank ≤ 24 beside it (DECISIONS P6). 133 e2e + 143 unit green; `evals/chrome/p6.md`. Webhook URL and a neutral tester host still with the PM |
 | P7 Hardening and release | |
 
 ## Stack and commands
@@ -74,5 +74,7 @@ The PM approved (30 Sep) exporting claude-in-chrome GIFs of the demo-critical pa
 
 - ~~iOS screenshots~~: received 30 Sep (iPhone 17, `Docs/ss/`, transcribed in `Docs/reference-capture.md`).
 - ~~Contact-sheet review~~: approved 1 Oct; the library is real (P5b).
-- Google Apps Script deploy for `LOG_WEBHOOK_URL` (P6): I supply `Code.gs` and steps.
+- Google Apps Script deploy for `LOG_WEBHOOK_URL`: `scripts/webhook/Code.gs` (steps in its header). Until then the thank-you download is the only channel.
+- A neutral tester host: `google-photos-pinpoint.vercel.app` shows "pinpoint" in the address bar (criterion 12). Proposed: a Vercel alias for testers only.
+- A pilot session on an iPhone before the first tester (evals §8.5).
 - Recruiting at least 3 Assisted Typers for 4–6 Oct.
