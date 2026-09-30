@@ -13,7 +13,7 @@
  * First screen (D26): a tile counts as seen when at least half of it is inside
  * a 402×874 viewport (iPhone 17, D29) before any scrolling. The "+N" tile shows
  * its photo, so it counts too. The pixel offsets below are measured from the
- * built pages and pinned by tests/e2e/e4d-results.spec.ts.
+ * built pages and pinned by the "E4 · first screen" tests in tests/e2e/e4-pinpoint.spec.ts.
  */
 import { ONE_SCREEN } from "./engine/constants";
 import type { Item } from "./engine/types";

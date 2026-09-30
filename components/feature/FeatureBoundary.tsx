@@ -10,10 +10,12 @@ import { Component, type ReactNode } from "react";
  * search, not a broken card or an error message. A defect in the room degrades
  * to today's search rather than to a bug in front of the people being pitched.
  *
- * `console.warn`, not `console.error`: the route crawl fails a page on console
- * errors (`evals.md` §7.3), and a handled failure that renders correctly is not
- * what that check exists to catch. `evals.md` §7.4 injects a throw and asserts
- * exactly this.
+ * This boundary logs a `console.warn`. In production, Next's App Router ALSO
+ * logs a `console.error` for any error an explicit boundary catches, and that
+ * can't be turned off, so a genuine render defect here still shows one
+ * console error while degrading correctly. That's why the injected faults of
+ * `evals.md` §7.4 are caught earlier, in `usePinpoint` (one warning, no error),
+ * and this boundary is only the backstop for real defects.
  */
 export class FeatureBoundary extends Component<
   { children: ReactNode; fallback?: ReactNode },

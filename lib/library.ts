@@ -1,6 +1,6 @@
 /**
  * The library, loaded once and prepared for the engine (architecture §6–7).
- * Imported by client components; library.json is ~27 KB gzipped.
+ * Imported by client components; library.json is ~38 KB gzipped (validate-library caps it at 400 KB).
  */
 import libraryJson from "@/data/library.json";
 import { prepareLibrary } from "./engine/index";

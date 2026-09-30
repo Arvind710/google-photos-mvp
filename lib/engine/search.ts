@@ -6,7 +6,6 @@
  * Pinpoint only adds hints, check and rescue on top. If anything in those
  * extras throws, the plain results still come back (edgecase.md E6).
  */
-import { ONE_SCREEN } from "./constants";
 import { candidates, type MatchOptions } from "./match";
 import { rank, searchState } from "./rank";
 import { hints, type HintSet } from "./hints";
@@ -84,10 +83,11 @@ export function runSearch(
   return out;
 }
 
-/** 1-based rank of a shot in a result list, or null (spec §8.10). */
+/**
+ * 1-based rank of a shot in a result list, or null (spec §8.10). Whether the
+ * target was SEEN is D26's first-screen rule (lib/results.ts), not this rank.
+ */
 export function targetRank(results: Item[], shotId: string): number | null {
   const i = results.findIndex((it) => it.shotId === shotId);
   return i === -1 ? null : i + 1;
 }
-
-export const onFirstScreen = (rankOrNull: number | null) => rankOrNull !== null && rankOrNull <= ONE_SCREEN;

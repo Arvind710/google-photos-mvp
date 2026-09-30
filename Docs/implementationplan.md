@@ -378,9 +378,11 @@ The last line is the point: everything that protects the room and the evidence s
 | ~~Whether the real app autocorrects in search~~. Settled: off in both versions | `edgecase.md` §18 | Settled |
 | ~~Whether the viewer rotates to landscape~~. Settled: no; a phone held sideways gets the rotate prompt | `edgecase.md` §18 | Settled |
 | ~~The Memories carousel: live or cut~~. Settled: live | `architectureplan.md` §23 | Settled |
-| `PARSE_MODEL` / `VISION_MODEL`, and whether the client sends the vocabulary or the server holds it | `architectureplan.md` §23 | **P5b** |
-| Pexels gaps (haldi, sangeet, children with cakes) | `architectureplan.md` §11.3 | **P5a** contact sheet |
-| R4's ≥ 80% bar and the golden set's ≥ 90% bar | `evals.md` §14 | **P5b** |
+| ~~`PARSE_MODEL` / `VISION_MODEL`, and whether the client sends the vocabulary or the server holds it~~. Settled at P5: gpt-4.1-mini for both; the server holds the vocabulary (`DECISIONS.md`, P5a/P5b) | `architectureplan.md` §23 | Settled |
+| ~~Pexels gaps (haldi, sangeet, children with cakes)~~. Settled: Pixabay plus PM-approved AI images (D21); contact sheet approved 1 Oct | `architectureplan.md` §11.3 | Settled |
+| ~~The golden set's ≥ 90% bar~~. Settled at P5b: met (95% and 100% exact, 40/40 valid) | `evals.md` §14 | Settled |
+| R4's ≥ 80% bar (sweep helpfulness), not yet formally reviewed on the real library | `evals.md` §14 | **P7** |
+| ~~How first-search success is reported~~. Settled 1 Oct: the D26 first-screen rule is the headline; rank ≤ 24 (the spec's definition) is a secondary column (`DECISIONS.md`, P6) | spec §14.1, D26 | Settled |
 | Vercel Deployment Protection on or off | `architectureplan.md` §16 | **P7** |
 | Whether the sweep ships as a deck appendix | `evals.md` §14 | The deck |
 
