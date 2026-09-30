@@ -23,7 +23,7 @@ Verbatim from the survey. Each row shows what Pinpoint would have said to that p
 | `notes` | what:notes | 37 results | 37 photos match · too many for one screen<br>Remember any of these? “GOALS” · 9, “RETRO” · 8, College campus · 6, document · 10 |  |
 | `ac repair bill march` | what:ac repair · what:bill · when:March | 1 result | 1 photo matches · fits on one screen<br>Not sure about “March”? Also: Feb · 1 |  |
 | `view from our old flat balcony when it was raining` | text:view · text:flat · what:balcony · what:rain | No results | No photos match all of these<br>Not found in any photo: old<br>Try fewer details — tap ✕ on a detail to remove it. |  |
-| `beach` | what:beach | 51 results | 51 photos match · too many for one screen<br>Remember any of these? Gokarna trip · 18, Goa trip · 21, Riya · 12, Neha · 10 |  |
+| `beach` | what:beach | 51 results | 51 photos match · too many for one screen<br>Remember any of these? Gokarna trip · 18, Goa trip · 21, Riya · 9, Baga Beach · 11 |  |
 
 ## Fluent Describers' anchors
 
@@ -101,13 +101,13 @@ Target rank is Today's search, which is also Pinpoint's before any tap. Variants
 
 | Query | Read as | Today's search | Pinpoint says | Target |
 |---|---|---|---|---|
-| `goa 2022 maybe` | where:Goa · when:2022 (maybe) | 30 results | 30 photos match · too many for one screen<br>Remember any of these? Ananya · 8, Riya · 7, Baga Beach · 11, Anjuna Beach · 13 |  |
-| `2023 shayad` | when:2023 (maybe) | 289 results | 289 photos match · too many for one screen<br>Remember any of these? Riya · 62, Bengaluru · 116, Jaipur · 94, Rohan · 22 |  |
-| `maybe 2021 or 2022` | when:2021 or 2022 (maybe) | 290 results | 290 photos match · too many for one screen<br>Remember any of these? Riya · 68, Jaipur · 105, Bengaluru · 79, Aarav's birthday · 24 |  |
+| `goa 2022 maybe` | where:Goa · when:2022 (maybe) | 30 results | 30 photos match · too many for one screen<br>Remember any of these? Baga Beach · 11, Anjuna Beach · 13, Ananya · 6, Kabir · 6 |  |
+| `2023 shayad` | when:2023 (maybe) | 289 results | 289 photos match · too many for one screen<br>Remember any of these? Bengaluru · 116, Jaipur · 94, Riya · 59, Rohan · 22 |  |
+| `maybe 2021 or 2022` | when:2021 or 2022 (maybe) | 290 results | 290 photos match · too many for one screen<br>Remember any of these? Riya · 64, Jaipur · 105, Bengaluru · 79, Aarav's birthday · 24 |  |
 | `2021 2022` | when:2021 · when:2022 | No results | No photos match all of these<br>Without “2022”, there are 64 photos.<br>[maybe / remove] |  |
 | `maybe 2018 goa` | when:2018 (maybe) · where:Goa | No results | No photos match all of these<br>Without “2018”, there are 30 photos — all from Dec 2021.<br>[closest / remove] |  |
 | `2018` | when:2018 | No results | No photos match all of these<br>No photos match “2018”.<br>Try: 2019 · 30 |  |
-| `2014 goa` | where:Goa | 30 results | 30 photos match · too many for one screen<br>Not found in any photo: 2014<br>Remember any of these? Ananya · 8, Riya · 7, Baga Beach · 11, Anjuna Beach · 13 |  |
+| `2014 goa` | where:Goa | 30 results | 30 photos match · too many for one screen<br>Not found in any photo: 2014<br>Remember any of these? Baga Beach · 11, Anjuna Beach · 13, Ananya · 6, Kabir · 6 |  |
 | `last year goa` | when:2024 · where:Goa | No results | No photos match all of these<br>Without “2024”, there are 30 photos — all from Dec 2021.<br>[maybe / remove] |  |
 | `koramangala flat` | where:Koramangala flat | 28 results | 28 photos match · too many for one screen<br>Remember any of these? Moving to Bengaluru · 6, Riya's birthday · 4, Ananya · 3, Riya · 3 |  |
 | `hsr bill` | where:HSR flat · what:bill | 27 results | 27 photos match · too many for one screen<br>Remember any of these? “City Power Distribution” · 12, “FreshMart” · 6, receipt · 15, restaurant · 4 |  |
@@ -120,7 +120,7 @@ Target rank is Today's search, which is also Pinpoint's before any tap. Variants
 | `maybe` | — | No results | Type anything you remember — who, where, what, or roughly when. |  |
 | `cake cake` | what:cake | 43 results | 43 photos match · too many for one screen<br>Remember any of these? Aarav's birthday · 15, Riya's birthday · 12, Jaipur · 17, Café, Indiranagar · 12 |  |
 | `shaadi wali dance shayad 2023` | event:Wedding · what:dance · when:2023 (maybe) | 15 results | 15 photos match · fits on one screen |  |
-| `goa or gokarna beach` | where:Goa or Gokarna · what:beach | 39 results | 39 photos match · too many for one screen<br>Remember any of these? Riya · 12, Gokarna trip · 18, Neha · 9, Goa trip · 21 |  |
+| `goa or gokarna beach` | where:Goa or Gokarna · what:beach | 39 results | 39 photos match · too many for one screen<br>Remember any of these? Gokarna trip · 18, Riya · 9, Goa trip · 21, Baga Beach · 11 |  |
 
 ## Executive curiosity
 
@@ -137,5 +137,5 @@ Things someone might type when handed the phone.
 | `holi 2025` | event:Holi · when:2025 | 8 results | 8 photos match · fits on one screen |  |
 | `2450` | text:2450 | 1 result | 1 photo matches · fits on one screen |  |
 | `birthday` | event:Birthday | 66 results | 66 photos match · too many for one screen<br>Remember any of these? Riya's birthday · 24, Riya · 21, Aarav · 12, Café, Indiranagar · 14 |  |
-| `my trip` | event:Trip | 84 results | 84 photos match · too many for one screen<br>Remember any of these? Manali trip · 20, Kabir · 19, Gokarna trip · 18, Riya · 16 |  |
+| `my trip` | event:Trip | 84 results | 84 photos match · too many for one screen<br>Remember any of these? Manali trip · 20, Gokarna trip · 18, Kabir · 17, Riya · 13 |  |
 

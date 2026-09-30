@@ -32,7 +32,7 @@ const withPhotos = process.argv.includes("--with-photos");
 
 // Real photos (P5): a stock shot uses its approved Pixabay photo when the pipeline
 // has selected AND downloaded it (scripts/photos.ts); otherwise it keeps a placeholder.
-type Selection = { pixabayId: number; user: string; pageURL: string; visible?: string[]; source?: "pixabay" | "ai"; file?: string; model?: string };
+type Selection = { unit?: string; pixabayId: number; user: string; pageURL: string; visible?: string[]; source?: "pixabay" | "ai"; file?: string; model?: string };
 const selections: Record<string, Selection> = existsSync("scripts/plan/selections.json")
   ? JSON.parse(readFileSync("scripts/plan/selections.json", "utf8"))
   : {};
@@ -41,6 +41,10 @@ const renderedOf = (shotId: string) => {
   const path = `scripts/cache/render/${shotId.replace(/\//g, "__")}.png`;
   return withPhotos && existsSync(path) ? path : null;
 };
+/** The vision check's verdicts (P5a): used to keep people tags true of the chosen photo. */
+const vision: Record<string, { peopleVisible?: "none" | "silhouettes" | "some" }> = existsSync("scripts/plan/vision.json")
+  ? JSON.parse(readFileSync("scripts/plan/vision.json", "utf8"))
+  : {};
 const WHERE_VISIBLE_TAGS = new Set(["candles"]); // mirrors scripts/photos.ts WHERE_VISIBLE
 const originalOf = (key: string) => {
   if (!withPhotos) return null;
@@ -102,6 +106,10 @@ for (const group of GROUPS) {
       people = shuffled(rand, group.people).slice(0, randInt(rand, min, max));
     }
     people = PEOPLE.filter((p) => people.includes(p)); // canonical order, stable output
+    // Tagging rule (spec §6.2) on the real photo: nobody is tagged in a stock photo the vision
+    // check saw no people in. AI images were generated from their people list, so they keep it.
+    const photo = group.source.type === "pixabay" ? originalOf(shotIdOf(group, i)) : null;
+    if (photo && photo.source !== "ai" && vision[`${photo.unit}::${photo.pixabayId}`]?.peopleVisible === "none") people = [];
 
     // "Candles where visible" (spec App. A): with a real photo, keep such a tag only if the photo shows it.
     const chosen = group.source.type === "pixabay" ? originalOf(shotIdOf(group, i)) : null;

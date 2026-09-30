@@ -3503,10 +3503,7 @@
     "name": "Anjuna Beach",
     "city": "Goa"
    },
-   "people": [
-    "Riya",
-    "Ananya"
-   ],
+   "people": [],
    "event": {
     "id": "goa-2021",
     "base": "Goa trip",
@@ -4242,9 +4239,7 @@
     "name": "Anjuna Beach",
     "city": "Goa"
    },
-   "people": [
-    "Ananya"
-   ],
+   "people": [],
    "event": {
     "id": "goa-2021",
     "base": "Goa trip",
@@ -5195,9 +5190,7 @@
     "name": "FC Road",
     "city": "Pune"
    },
-   "people": [
-    "Riya"
-   ],
+   "people": [],
    "event": {
     "id": "pune-visit-2022",
     "base": "Pune visit",
@@ -9331,9 +9324,7 @@
     "name": "Kudle Beach",
     "city": "Gokarna"
    },
-   "people": [
-    "Riya"
-   ],
+   "people": [],
    "event": {
     "id": "gokarna-2023",
     "base": "Gokarna trip",
@@ -9436,9 +9427,7 @@
     "name": "Om Beach",
     "city": "Gokarna"
    },
-   "people": [
-    "Sana"
-   ],
+   "people": [],
    "event": {
     "id": "gokarna-2023",
     "base": "Gokarna trip",
@@ -9504,9 +9493,7 @@
     "name": "Kudle Beach",
     "city": "Gokarna"
    },
-   "people": [
-    "Neha"
-   ],
+   "people": [],
    "event": {
     "id": "gokarna-2023",
     "base": "Gokarna trip",
@@ -9884,10 +9871,7 @@
     "name": "Kudle Beach",
     "city": "Gokarna"
    },
-   "people": [
-    "Riya",
-    "Neha"
-   ],
+   "people": [],
    "event": {
     "id": "gokarna-2023",
     "base": "Gokarna trip",
@@ -13302,9 +13286,7 @@
     "name": "Parents' home",
     "city": "Jaipur"
    },
-   "people": [
-    "Kavya"
-   ],
+   "people": [],
    "event": {
     "id": "kavya-wedding-2024",
     "base": "Kavya's wedding",
@@ -13597,9 +13579,7 @@
     "name": "Promenade Beach",
     "city": "Pondicherry"
    },
-   "people": [
-    "Kabir"
-   ],
+   "people": [],
    "event": {
     "id": "pondy-2024",
     "base": "Pondicherry trip",
@@ -13728,9 +13708,7 @@
     "name": "Promenade Beach",
     "city": "Pondicherry"
    },
-   "people": [
-    "Kabir"
-   ],
+   "people": [],
    "event": {
     "id": "pondy-2024",
     "base": "Pondicherry trip",
