@@ -143,9 +143,12 @@ for (const bot of BOTS) {
     test.skip(info.project.name !== "desktop", "one browser is enough for the synthetic sessions");
     test.setTimeout(180_000);
     await page.clock.install({ time: new Date("2026-10-05T04:30:00Z") });
-    await page.clock.pauseAt(new Date("2026-10-05T04:30:01Z"));
     await page.route("**/api/log", (route) => route.fulfill({ json: { ok: true } }));
     await page.goto(`/test?p=${bot.p}`);
+    // Pause only once the page is up: a paused clock during load can stall hydration over a real network.
+    await expect(page.getByTestId("task-consent")).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    await page.clock.pauseAt(new Date("2026-10-05T04:31:00Z"));
     await page.getByTestId("consent-check").check();
     await cont(page);
     await cont(page);

@@ -20,7 +20,10 @@ const cont = (page: Page) => page.getByRole("button", { name: "Continue", exact:
 async function noLeak(page: Page) {
   const seen = await page.evaluate(() => `${document.body.innerText} ${[...document.querySelectorAll("[aria-label]")].map((e) => e.getAttribute("aria-label")).join(" ")} ${document.title}`);
   expect(seen).not.toMatch(/pinpoint|today'?s search|baseline/i);
-  expect(page.url()).not.toMatch(/pinpoint|v=|explore/i);
+  // The app never adds a version to the path or query. (The production host name is a separate
+  // matter: testers get a link on a host without the word, DECISIONS P6.)
+  const url = new URL(page.url());
+  expect(url.pathname + url.search).not.toMatch(/pinpoint|v=|explore/i);
 }
 
 async function start(page: Page, p: number) {
