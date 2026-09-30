@@ -24,7 +24,7 @@ The model this follows is the Myntra MVP at `~/Downloads/Myntra Project MVP` (re
 | P1 Library (placeholder) | **done**, tagged `p1-library`. Eval E1 green: validate-library (all §6.5 clusters and dated rules, targets, content, tagging, lock) in the Vercel build; 16/16 e2e against production |
 | P2 Engine | **done**, tagged `p2-engine`. 103 unit tests in two time zones; validate-tasks 52/52 incl. reachability (every failing query → target in 1 tap); sweep of 103 queries committed |
 | P3 Google Photos shell | **done**, tagged `p3-shell`. Photos tab + viewer, classic search, Ask mode (D24), account sheet → Settings → Preferences → Gemini features with the **Pinpoint · Labs** switch (D28), Collections + album page. 60 e2e green; Chrome checks in `evals/chrome/p3a.md`, `p3.md` |
-| P4 Pinpoint ★ | |
+| P4 Pinpoint ★ | **done**, tagged `p4-demoable`. Chips (D13), live count, hints, More details, check, Rescue, results (D31), Ask mode, explore bar, Under the hood; D26 first-screen model in `lib/results.ts`, proved by validate-tasks and e2e. 100 e2e green; Chrome check + 5 GIFs in `evals/chrome/p4.md` |
 | P5 Real photos and AI parser | |
 | P6 Test flow, logs, dashboard | |
 | P7 Hardening and release | |

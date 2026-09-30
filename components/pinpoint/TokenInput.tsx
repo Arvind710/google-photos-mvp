@@ -184,7 +184,7 @@ export function TokenInput({
           autoCapitalize="off"
           spellCheck={false}
           enterKeyHint="search"
-          className={`h-[40px] flex-1 bg-transparent ${empty ? "min-w-[120px]" : wrap ? "min-w-[48px]" : "min-w-[12px] focus:min-w-[96px]"} text-[17px] text-text-primary outline-none placeholder:text-text-placeholder`}
+          className={`h-[40px] flex-1 bg-transparent ${empty ? "min-w-[120px]" : wrap ? "min-w-[8px] focus:min-w-[80px]" : "min-w-[12px] focus:min-w-[96px]"} text-[17px] text-text-primary outline-none placeholder:text-text-placeholder`}
           data-testid="search-input"
         />
       </div>
