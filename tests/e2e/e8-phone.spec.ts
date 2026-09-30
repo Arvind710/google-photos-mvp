@@ -216,7 +216,7 @@ test.describe("E7 · phone: Ask mode's words and title", () => {
     await expect(page.getByRole("textbox", { name: "Search or follow up" })).toBeAttached();
     await expect(page.getByTestId("token-input").locator('[data-glyph="ask"]')).toBeVisible();
 
-    await page.goto("/search?q=cake&ask=1");
+    await page.goto(classic("/search?q=cake&ask=1"));
     await expect(page.getByTestId("ask-pill")).toContainText("Search or follow up");
     await expect(page.getByTestId("ask-pill").locator('[data-glyph="ask"]')).toBeVisible();
   });
@@ -235,7 +235,7 @@ test.describe("E7 · phone: Ask mode's words and title", () => {
     await expect(page.getByTestId("ask-title")).toHaveText("Sunset beach");
 
     // Today's search: a new search after a follow-up takes the new name.
-    await page.goto("/search?q=cake&ask=1");
+    await page.goto(classic("/search?q=cake&ask=1"));
     await expect(page.getByTestId("ask-title")).toHaveText("Cake");
     await page.getByTestId("ask-pill").click();
     const input = page.getByPlaceholder("Search or ask");
@@ -276,6 +276,36 @@ test.describe("E7 · phone: Ask mode's words and title", () => {
     await bar.getByRole("button", { name: "Clear" }).click();
     await expect(bar.locator("[data-chip]")).toHaveCount(0);
     await expect(input).toHaveValue("");
+  });
+
+  test("defaults: the app opens in Pinpoint and Ask; ?v=today&ask=0 is the app as it is", async ({ page }) => {
+    await page.goto("/search");
+    await expect(page.getByTestId("search-sheet")).toHaveAttribute("data-version", "pinpoint");
+    await expect(page.getByTestId("search-sheet")).toHaveAttribute("data-mode", "ask");
+    await page.goto("/search?v=today&ask=0");
+    await expect(page.getByTestId("search-sheet")).not.toHaveAttribute("data-version", "pinpoint");
+    await expect(page.getByPlaceholder("Search your photos")).toBeVisible();
+  });
+
+  test("an Ask summary cut at three lines always offers Show more (and Show less)", async ({ page }) => {
+    let cuts = 0;
+    for (const width of [402, 320]) {
+      await page.setViewportSize({ width, height: 874 });
+      for (const q of ["cake", "riya", "goa", "diwali", "snow", "mom", "holi 2025", "whiteboard", "kabir", "aarav"]) {
+        await page.goto(classic(`/search?q=${encodeURIComponent(q)}&ask=1`));
+        const summary = page.getByTestId("ask-summary");
+        await expect(summary).toBeVisible();
+        const cut = await summary.evaluate((el) => el.scrollHeight > el.clientHeight + 1);
+        await expect(page.getByTestId("ask-more"), `${q} at ${width}`).toHaveCount(cut ? 1 : 0);
+        if (cut) {
+          cuts++;
+          await page.getByTestId("ask-more").click();
+          await expect(page.getByTestId("ask-more")).toHaveText("Show less");
+          expect(await summary.evaluate((el) => el.scrollHeight <= el.clientHeight + 1)).toBe(true);
+        }
+      }
+    }
+    expect(cuts).toBeGreaterThan(0); // the rule was exercised, not passed vacuously
   });
 
   test("the viewport readout shows only with ?debug=viewport", async ({ page }) => {
@@ -375,7 +405,7 @@ test.describe("The results ⋯ menu: Pinpoint on and off where the results are",
     await expect(menu.getByText("Include")).toBeVisible();
     await menu.getByTestId("menu-switch-pinpoint").click();
     await expect(menu).toHaveCount(0);
-    await expect(page).toHaveURL(/v=pinpoint/);
+    await expect(page).not.toHaveURL(/v=today/);
     await expect(page.getByTestId("rescue-lead")).toHaveText("Without “2022”, there are 6 photos — all from Dec 2021.");
   });
 
@@ -388,12 +418,12 @@ test.describe("The results ⋯ menu: Pinpoint on and off where the results are",
     await expect(page.getByTestId("menu-switch-pinpoint")).toHaveAttribute("aria-checked", "true");
     await page.getByTestId("menu-switch-pinpoint").click();
     await expect(page.getByTestId("query-chip")).toHaveText("cake aarav");
-    await expect(page).not.toHaveURL(/v=pinpoint/);
+    await expect(page).toHaveURL(/v=today/);
     await expect(page).toHaveURL(/q=cake%20aarav/);
   });
 
   test("Ask: the Gemini-on rows (4-11 n); New search opens an empty sheet", async ({ page }) => {
-    await page.goto("/search?q=cake&ask=1");
+    await page.goto(classic("/search?q=cake&ask=1"));
     await page.getByRole("button", { name: "More options" }).click();
     const menu = page.getByTestId("results-menu");
     await expect(menu.getByRole("menuitem")).toHaveText(["Select", "Layout", "Can't find photo or video", "Send feedback", "Help", "Retry", "New search", "Which one is you?", "Names and relationships", "Remember List"]);

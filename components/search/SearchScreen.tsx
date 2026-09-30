@@ -570,13 +570,24 @@ function ResultsMore() {
 }
 
 function AskSummary({ text, expanded, onToggle }: { text: string; expanded: boolean; onToggle: () => void }) {
+  // "Show more" whenever three lines can't hold it, measured on the real width (a 150-character
+  // rule left a shorter summary cut off with no way to read it on a phone).
+  const ref = useRef<HTMLParagraphElement>(null);
+  const [cut, setCut] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setCut(el.scrollHeight > el.clientHeight + 1));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [text, expanded]);
   return (
     <>
-      <p className={`px-[16px] pt-[14px] text-[17px] leading-[25px] text-text-primary ${expanded ? "" : "line-clamp-3"}`} data-testid="ask-summary">
+      <p ref={ref} className={`px-[16px] pt-[14px] text-[17px] leading-[25px] text-text-primary ${expanded ? "" : "line-clamp-3"}`} data-testid="ask-summary">
         {text}
       </p>
-      {text.length > 150 && (
-        <button type="button" onClick={onToggle} className="px-[16px] pt-[8px] text-[17px] text-primary">
+      {(expanded || cut) && (
+        <button type="button" onClick={onToggle} className="px-[16px] pt-[8px] text-[17px] text-primary" data-testid="ask-more">
           {expanded ? "Show less" : "Show more"}
         </button>
       )}

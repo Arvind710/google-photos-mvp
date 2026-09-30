@@ -42,7 +42,8 @@ for (const timezoneId of ["Asia/Kolkata", "America/Los_Angeles"]) {
     test.use({ timezoneId });
 
     test("beats 1–2: today's search fails; the same words in Pinpoint are rescued in one tap", async ({ page }) => {
-      await open(page, "/search?explore=1");
+      // Pinpoint is on by default (PM, P7): the demo opens Today's search on purpose for beat 1.
+      await open(page, "/search?explore=1&v=today");
       await type(page, "goa sunset 2022");
       await input(page).press("Enter");
       // The app opens in Ask Photos (PM, P7): Ask's honest no-results sentence.
@@ -58,9 +59,9 @@ for (const timezoneId of ["Asia/Kolkata", "America/Los_Angeles"]) {
     });
 
     test("beat 2 by the settings path: the Labs switch, and the words carry across", async ({ page }) => {
-      await open(page, "/search");
+      await open(page, "/search?v=today");
       await type(page, "goa sunset 2022");
-      await page.goto("/?account=1");
+      await page.goto("/?account=1&v=today");
       await page.getByTestId("row-settings").click();
       await expect(page).toHaveURL(/\/settings(\?|$)/);
       await page.getByTestId("row-preferences").click();

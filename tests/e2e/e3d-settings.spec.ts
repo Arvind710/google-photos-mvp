@@ -37,13 +37,13 @@ test.describe("E3 · Account sheet and settings", () => {
   });
 
   test("the Pinpoint switch flips the version and survives navigation", async ({ page }) => {
-    await page.goto("/settings/gemini");
+    await page.goto(classic("/settings/gemini"));
     await page.waitForLoadState("networkidle");
     const sw = page.getByTestId("switch-pinpoint");
     await expect(sw).toHaveAttribute("aria-checked", "false");
     await sw.click();
     await expect(sw).toHaveAttribute("aria-checked", "true");
-    await expect(page).toHaveURL(/v=pinpoint/);
+    await expect(page).not.toHaveURL(/v=today/);
     await page.getByRole("button", { name: "Back" }).click();
     await page.getByTestId("row-gemini").click();
     await expect(page.getByTestId("switch-pinpoint")).toHaveAttribute("aria-checked", "true");

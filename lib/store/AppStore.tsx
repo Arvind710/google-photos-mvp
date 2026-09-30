@@ -105,14 +105,15 @@ function reducer(state: State, action: Action): State {
 }
 
 /**
- * An internal link that keeps the demo flags (?v=pinpoint, ?explore=1, ?ask=0),
+ * An internal link that keeps the demo flags (?v=today, ?explore=1, ?ask=0),
  * so a full reload anywhere (a refresh, or Next reloading after a deploy)
  * lands in the same version (edgecase §11).
  */
 export function flagged(path: string, s: Pick<State, "version" | "explore" | "ask">): string {
   const [base, query = ""] = path.split("?");
   const params = new URLSearchParams(query);
-  if (s.version === "pinpoint") params.set("v", "pinpoint");
+  // Pinpoint is on by default in the app (PM, P7), so the URL records only Today's search.
+  if (s.version === "today") params.set("v", "today");
   if (s.explore) params.set("explore", "1");
   // Ask is on by default in the app (PM, P7), so the URL records only Classic.
   if (!s.ask) params.set("ask", "0");
@@ -154,16 +155,18 @@ function writeParam(name: string, value: string | null) {
  * (criterion 12), and each task attempt starts from a clean search.
  */
 export function AppStoreProvider({ children, isolated = false, start }: { children: ReactNode; isolated?: boolean; start?: Partial<State> }) {
-  // The app starts in Ask (its default, so a cold load doesn't flash Classic); task mode's
-  // isolated stores start in Classic (D24) unless `start` says otherwise.
-  const [state, dispatch] = useReducer(reducer, { ...initial, ask: !isolated, askConsented: !isolated, ...start });
+  // The app starts in Pinpoint and Ask (its defaults, so a cold load doesn't flash the other);
+  // task mode's isolated stores start in Today's search and Classic (D24) unless `start` says
+  // otherwise (each attempt sets its version).
+  const [state, dispatch] = useReducer(reducer, { ...initial, version: isolated ? "today" : "pinpoint", ask: !isolated, askConsented: !isolated, ...start });
 
   useEffect(() => {
     if (isolated) return;
     const p = new URLSearchParams(window.location.search);
     dispatch({
       type: "hydrate",
-      version: p.get("v") === "pinpoint" ? "pinpoint" : "today",
+      // Pinpoint unless the URL asks for Today's search (PM, P7). Task mode never reads this.
+      version: p.get("v") === "today" ? "today" : "pinpoint",
       explore: p.get("explore") === "1",
       // Ask Photos is on unless the URL says Classic (PM, P7). Riya has Gemini on, so no consent
       // sheet; a page opened in Classic (?ask=0) shows it on the first switch-on, as the app does.
@@ -192,7 +195,7 @@ export function AppStoreProvider({ children, isolated = false, start }: { childr
       ...state,
       href: (path) => (isolated ? path : flagged(path, state)),
       setVersion: (version) => {
-        param("v", version === "pinpoint" ? "pinpoint" : null);
+        param("v", version === "today" ? "today" : null);
         dispatch({ type: "setVersion", version });
       },
       setAsk: (ask) => {

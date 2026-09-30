@@ -134,10 +134,16 @@ test.describe("E4 · Pinpoint", () => {
     await open(page, "/search?v=pinpoint&explore=1");
     await input(page).fill("cake");
     await input(page).press("Enter");
-    await expect(page).toHaveURL(/q=cake.*v=pinpoint.*explore=1/);
+    // Pinpoint is the default, so the URL carries only the other flags; Today's search carries v=today.
+    await expect(page).toHaveURL(/q=cake.*explore=1/);
+    await expect(page).not.toHaveURL(/v=today/);
     await page.reload();
     await expect(page.getByTestId("results-page")).toHaveAttribute("data-version", "pinpoint");
     await expect(page.getByTestId("explore-bar")).toBeVisible();
+    await page.getByRole("radio", { name: "Today's search" }).click();
+    await expect(page).toHaveURL(/v=today/);
+    await page.reload();
+    await expect(page.getByTestId("query-chip")).toHaveText("cake");
   });
 
   test("D13: 'rohan ' is a person until 'wedding' arrives, then one event chip", async ({ page }) => {

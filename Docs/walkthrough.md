@@ -4,7 +4,8 @@ The script for showing Pinpoint to Google Photos executives, in the Myntra MVP's
 
 **URLs**
 - Demo (phone or laptop): https://google-photos-pinpoint.vercel.app
-- Straight into Pinpoint: https://google-photos-pinpoint.vercel.app/?v=pinpoint
+- The app opens in **Pinpoint** and **Ask Photos** (PM, P7).
+- **The app as it is (start here for beat 1): https://google-photos-pinpoint.vercel.app/?v=today** (add `&ask=0` for Classic search)
 - Presenter mode (version switch, "Try:" examples, Under the hood): https://google-photos-pinpoint.vercel.app/search?explore=1
 - Under the hood open: add `&hood=1` (with `explore=1`)
 - Testers only: https://photo-search-study.vercel.app/test?p=<n> · results: https://google-photos-pinpoint.vercel.app/dashboard
@@ -24,7 +25,7 @@ The script for showing Pinpoint to Google Photos executives, in the Myntra MVP's
 ## The beats (about 6 minutes)
 
 ### 1. The app as it is (30 s)
-Photos tab: Riya's library (462 photos, documents and screenshots, 2019–2025). Tap 🔍, type **`goa sunset 2022`**, search.
+Open the **`?v=today`** link (Today's search). Photos tab: Riya's library (462 photos, documents and screenshots, 2019–2025). Tap 🔍, type **`goa sunset 2022`**, search.
 - On screen (the app opens in Ask Photos): **"I couldn't find any photos with sunsets in Goa from 2022. Try describing it differently."** In Classic (`?ask=0`, or the Gemini toggle off) it's the real no-results page, **"Try searching for a similar word"**.
 - Say: *"She's sure it was Goa, a sunset, and 2022. One detail is wrong, and search can't tell her which."*
 

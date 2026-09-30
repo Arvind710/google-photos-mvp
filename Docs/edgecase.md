@@ -222,7 +222,7 @@ The engine resolves every change to exactly one of these. There are no others.
 | Back from the viewer | Returns to the same grid scroll position, via the history entry (architecture §5). | DEMO-CRITICAL |
 | Switching tabs and returning to Search | The search state is kept for the session, as the real app does. | CORRECTNESS |
 | Cold load of `/search?view=results` | No state → the landing view; never an empty results screen. | DEMO-CRITICAL |
-| Unknown `?v=` value | Treated as `today`. | CORRECTNESS |
+| Unknown `?v=` value | Treated as the default: Pinpoint since P7 (`?v=today` is the only other value). | CORRECTNESS |
 | A non-built control (share, edit, Create, settings rows) | Rendered non-tappable: no pointer, no ripple, no focus stop (architecture §5). | **DEMO-CRITICAL** |
 | A missing or corrupt image | A grey tile (`ImageFallback`); the grid geometry is unchanged. | DEMO-CRITICAL |
 | System dark mode | Forced light (architecture D10). | CORRECTNESS |

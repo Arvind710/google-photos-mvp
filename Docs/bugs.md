@@ -9,6 +9,8 @@
 10. (request) Keep Ask Photos on by default.
 11. In Ask, "goa in december with mom": remove Mom, type "mom" again: it doesn't become a chip.
 12. (found by the tests) Clear in Ask's bottom bar did nothing on the first tap.
+13. (request) Pinpoint on by default in the app, not in the test.
+14. An Ask summary can end "…Jul 2020 to …" at three lines with no Show more.
 7. (request) The results page's three dots should open the app's menu, with a switch to turn Pinpoint off (and on). Screenshots: `c.png` (Classic), `ss/4-11(when gemini search is on)/n.png` (Ask).
 
 ## Status (1 Oct 2026, P7)
@@ -27,3 +29,6 @@
 | 10 | — | Ask on by default (`?ask=0` for Classic); `/test` stays Classic | the suite, with Classic suites opening `?ask=0`; walkthrough in Ask |
 | 11 | The parser merged the new "mom" into the removed one | Removal blanks the removed chip's words before re-reading | unit tests (parse), `e8-phone` |
 | 12 | The bar shrank on blur, mid-tap | Presses in the bar keep the text box focused | `e8-phone` (Clear and chips in Ask's bar) |
+| 8 (update) | — | **Fixed on the PM's iPhone in Chrome** (1 Oct) | PM |
+| 13 | — | Pinpoint the app's default (`?v=today` for Today's search); `/test` unchanged | the suite; `e8-phone` defaults test; e6 task tests |
+| 14 | "Show more" appeared only past 150 characters | Shown whenever the text overflows three lines, measured | `e8-phone` summary test (10 queries × 2 widths) |

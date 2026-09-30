@@ -33,10 +33,10 @@ test.describe("E3 · Ask mode", () => {
   });
 
   test("in Ask mode the sheet's input is at the bottom, and zero results say so honestly", async ({ page }) => {
-    await page.goto("/search?ask=1");
+    await page.goto(classic("/search?ask=1"));
     await expect(page.getByTestId("search-sheet")).toHaveAttribute("data-mode", "ask");
     await expect(page.getByPlaceholder("Search or ask")).toBeVisible();
-    await page.goto("/search?q=goa%20sunset%202022&ask=1");
+    await page.goto(classic("/search?q=goa%20sunset%202022&ask=1"));
     await expect(page.getByTestId("ask-summary")).toHaveText("I couldn't find any photos with sunsets in Goa from 2022. Try describing it differently.");
   });
 });
