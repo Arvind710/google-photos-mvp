@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import {
   CantFindIcon, CheckIcon, ChevronRightIcon, FeedbackIcon, GridViewIcon, HelpIcon, LabsIcon, MoreIcon, NewSearchIcon, PersonEditIcon, RefreshIcon, RememberListIcon, SelectCircleIcon, WhichYouIcon,
 } from "@/components/icons";
@@ -49,7 +50,10 @@ export function ResultsMenu({ pinpoint, ask, onPinpoint, onNewSearch }: { pinpoi
       >
         <MoreIcon size={24} />
       </RoundButton>
-      {open && (
+      {open &&
+        // Out of the sticky header's layer, so nothing on the page (Ask's bottom pill) draws over it;
+        // into the phone's viewport, so inside the desktop frame it stays in the phone.
+        createPortal(
         <>
           <div className="fixed inset-0 z-[55]" onClick={() => setOpen(false)} aria-hidden="true" />
           <div
@@ -97,7 +101,8 @@ export function ResultsMenu({ pinpoint, ask, onPinpoint, onNewSearch }: { pinpoi
               </>
             )}
           </div>
-        </>
+        </>,
+        document.querySelector(".device-viewport") ?? document.body,
       )}
     </>
   );

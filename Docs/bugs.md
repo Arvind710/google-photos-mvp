@@ -11,6 +11,7 @@
 12. (found by the tests) Clear in Ask's bottom bar did nothing on the first tap.
 13. (request) Pinpoint on by default in the app, not in the test.
 14. An Ask summary can end "…Jul 2020 to …" at three lines with no Show more.
+15. (final Chrome check) In Ask mode, the ⋯ menu's lower rows were drawn under the bottom pill.
 7. (request) The results page's three dots should open the app's menu, with a switch to turn Pinpoint off (and on). Screenshots: `c.png` (Classic), `ss/4-11(when gemini search is on)/n.png` (Ask).
 
 ## Status (1 Oct 2026, P7)
@@ -32,3 +33,4 @@
 | 8 (update) | — | **Fixed on the PM's iPhone in Chrome** (1 Oct) | PM |
 | 13 | — | Pinpoint the app's default (`?v=today` for Today's search); `/test` unchanged | the suite; `e8-phone` defaults test; e6 task tests |
 | 14 | "Show more" appeared only past 150 characters | Shown whenever the text overflows three lines, measured | `e8-phone` summary test (10 queries × 2 widths) |
+| 15 | The menu lived inside the sticky header's layer | Rendered above the page (portal) | `e8-phone` Ask menu test (fails without the fix) |

@@ -423,11 +423,17 @@ test.describe("The results ⋯ menu: Pinpoint on and off where the results are",
   });
 
   test("Ask: the Gemini-on rows (4-11 n); New search opens an empty sheet", async ({ page }) => {
+    await page.setViewportSize({ width: 402, height: 520 }); // short enough that the menu reaches the bottom pill
     await page.goto(classic("/search?q=cake&ask=1"));
     await page.getByRole("button", { name: "More options" }).click();
     const menu = page.getByTestId("results-menu");
     await expect(menu.getByRole("menuitem")).toHaveText(["Select", "Layout", "Can't find photo or video", "Send feedback", "Help", "Retry", "New search", "Which one is you?", "Names and relationships", "Remember List"]);
     await expect(menu.getByRole("menuitem", { name: "Select" })).toHaveCSS("pointer-events", "none");
+    // Nothing on the page (Ask's bottom pill) draws over the menu: its last row is on top.
+    const last = menu.getByRole("menuitem", { name: "Remember List" });
+    await last.scrollIntoViewIfNeeded();
+    const b = (await last.boundingBox())!;
+    expect(await page.evaluate(([x, y]) => !!document.elementFromPoint(x, y)?.closest('[data-testid="results-menu"]'), [b.x + b.width / 2, b.y + b.height / 2])).toBe(true);
     await menu.getByRole("menuitem", { name: "New search" }).click();
     await expect(page.getByTestId("search-sheet")).toBeVisible();
     await expect(page.getByPlaceholder("Search or ask")).toHaveValue("");
