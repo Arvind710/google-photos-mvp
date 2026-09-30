@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AddIcon, CloseIcon } from "@/components/icons";
 import { COPY } from "@/lib/copy";
 import { MORE_TABS, moreRows, type MoreRow, type MoreTab } from "@/lib/engine/hints";
 import { pl, prepared } from "@/lib/library";
 import { useBackToClose } from "@/lib/useBackToClose";
+import { useTaskLog } from "@/lib/task/TaskLog";
 import { FacetIcon } from "./Chip";
 import type { PP } from "./usePinpoint";
 
@@ -28,6 +29,10 @@ export function MoreSheet({ pp, onClose }: { pp: PP; onClose: () => void }) {
   // If the candidates change underneath and the tab empties, fall back to the first (edgecase §5).
   const active = tabs.includes(tab) ? tab : tabs[0];
   const rows = active ? moreRows(C, pp.derived.terms, pl, filter)[active] : [];
+  const log = useTaskLog();
+  useEffect(() => {
+    log?.("more_opened", { tab: active ?? null });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const add = (row: MoreRow, certainty: "sure" | "maybe") => {
     pp.actions.add(row, "more", certainty);

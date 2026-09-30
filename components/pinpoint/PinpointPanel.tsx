@@ -18,7 +18,10 @@ export function PinpointPanel({ pp, onShow, onMore }: { pp: PP; onShow: () => vo
   const { result } = pp;
   const s = result.state;
   return (
-    <section aria-label="Pinpoint" className="px-[16px] pb-[14px] pt-[6px]" data-testid="pinpoint-panel" data-state={s}>
+    // A press here doesn't take focus from the search bar. If it did, the wrapping
+    // bar would drop its caret line on blur and everything below would jump up
+    // between press and release, so the tap would land off its button (DECISIONS P6).
+    <section aria-label="Search details" className="px-[16px] pb-[14px] pt-[6px]" data-testid="pinpoint-panel" data-state={s} onMouseDown={(e) => e.preventDefault()}>
       <StatusLine pp={pp} />
       {s === "TOO_BROAD" && <HintRow pp={pp} onMore={onMore} />}
       {(s === "FITS" || s === "TOO_BROAD") && <CheckRow pp={pp} />}
@@ -119,7 +122,7 @@ export function CheckRow({ pp, compact = false }: { pp: PP; compact?: boolean })
           <button
             key={s.label}
             type="button"
-            onClick={() => pp.actions.replace(check.term, s.term)}
+            onClick={() => pp.actions.checkReplace(check.term, s.term)}
             aria-label={`Change ${check.term.label} to ${s.label}, ${s.count} ${s.count === 1 ? "photo" : "photos"}`}
             data-sibling={s.label}
             className="flex h-[36px] shrink-0 items-center whitespace-nowrap rounded-[10px] border border-[var(--chip-sure-border)] bg-tonal px-[12px] text-[15px] text-on-tonal"
@@ -127,7 +130,7 @@ export function CheckRow({ pp, compact = false }: { pp: PP; compact?: boolean })
             {s.label} · {s.count}
           </button>
         ))}
-        <button type="button" onClick={() => pp.actions.setCertainty(check.term, "maybe")} className="h-[36px] shrink-0 whitespace-nowrap px-[4px] text-[15px] text-primary" data-testid="check-maybe">
+        <button type="button" onClick={() => pp.actions.checkMaybe(check.term)} className="h-[36px] shrink-0 whitespace-nowrap px-[4px] text-[15px] text-primary" data-testid="check-maybe">
           {COPY["check.maybe"]}
         </button>
       </div>
@@ -151,7 +154,7 @@ export function RescueCard({ pp }: { pp: PP }) {
         (r.suggestions.length ? (
           <div className="mt-[10px] flex flex-wrap gap-[8px]">
             {r.suggestions.map((s) => (
-              <button key={s.label} type="button" onClick={() => actions.replace(r.term, s.term)} className="flex h-[36px] items-center rounded-[10px] border border-[var(--chip-sure-border)] bg-tonal px-[12px] text-[15px] text-on-tonal">
+              <button key={s.label} type="button" onClick={() => actions.suggest(r.term, s.term)} className="flex h-[36px] items-center rounded-[10px] border border-[var(--chip-sure-border)] bg-tonal px-[12px] text-[15px] text-on-tonal">
                 {s.label} · {s.count}
               </button>
             ))}

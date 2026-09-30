@@ -59,6 +59,19 @@ test.describe("E4 · Pinpoint", () => {
     await expect(chips(page)).toHaveText(["Rohan's wedding", "Haldi", "dance"]);
   });
 
+  test("a tap right after typing lands, even when the chips wrap onto more lines (P6 fix)", async ({ page }) => {
+    await open(page);
+    await input(page).fill("rohan wedding sangeet dance "); // committed: three chips, the caret on its own line
+    await page.locator('[data-sibling="Haldi"]').click();
+    await expect(status(page)).toHaveText("4 photos match · fits on one screen");
+    await page.getByRole("button", { name: "Clear" }).click();
+    await input(page).fill("goa sunset 2022 ");
+    await page.locator('[data-rescue="maybe"]').click();
+    await expect(chips(page).last()).toHaveAttribute("data-certainty", "maybe");
+    await page.getByTestId("show-button").click();
+    await expect(page.getByTestId("results")).toBeVisible();
+  });
+
   test("criterion 6: Maybe from the chip's popover — dashed, '~', aria-label ends ', maybe'", async ({ page }) => {
     await open(page);
     await input(page).fill("goa ");
@@ -96,6 +109,7 @@ test.describe("E4 · Pinpoint", () => {
     const ids = async () => page.locator("[data-section] [data-item]").evaluateAll((els) => els.map((e) => e.getAttribute("data-item")));
     for (const q of ["cake", "goa beach", "rohan wedding dance", "maybe 2021 goa"]) {
       await open(page, `/search?q=${encodeURIComponent(q)}`);
+      await expect(page.locator("[data-section] [data-item]").first()).toBeVisible();
       const today = await ids();
       await open(page, `/search?v=pinpoint&q=${encodeURIComponent(q)}`);
       await expect(page.getByTestId("pinpoint-refine")).toBeVisible();

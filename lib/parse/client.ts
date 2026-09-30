@@ -84,4 +84,15 @@ export async function settleAI(raw: string, onAnswer: (a: AIResult & { model: st
   generation++;
 }
 
+/**
+ * A new, separate search (a task attempt): texts closed by an earlier search
+ * may be read again, and any answer still in flight for that search is
+ * dropped. Answers already cached are reused, so the same words get the same
+ * reading in every attempt and in both versions (P4).
+ */
+export function reopenAI() {
+  closed.clear();
+  generation++;
+}
+
 export const AI_DEBOUNCE = AI_DEBOUNCE_MS;

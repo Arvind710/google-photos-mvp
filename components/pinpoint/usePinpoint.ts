@@ -13,7 +13,8 @@ import type { Candidate } from "@/lib/engine/hints";
 import { hintTerm } from "@/lib/engine/hints";
 import type { RescueAction } from "@/lib/engine/rescue";
 import type { Term } from "@/lib/engine/types";
-import { EMPTY_COMPOSE, addTerm, derive, removeTerm, replaceTerm, rescueAction, setCertainty, setText } from "@/lib/parse/compose";
+import { EMPTY_COMPOSE, addTerm, derive, removeTerm, replaceTerm, rescueAction, setCertainty, setText, type ComposeState } from "@/lib/parse/compose";
+import { useTaskLog } from "@/lib/task/TaskLog";
 import { useApp } from "@/lib/store/AppStore";
 
 declare global {
@@ -58,21 +59,60 @@ export function usePinpoint() {
     }
   }, [derived]);
 
-  const actions = useMemo(
-    () => ({
-      setText: (raw: string) => setCompose(setText(compose, raw)),
-      setCertainty: (term: Term, certainty: Term["certainty"]) => setCompose(setCertainty(compose, pl, term, certainty)),
+  // In task mode each tap is logged with what it did to the count (spec §13.2);
+  // outside it `log` is null and nothing extra is computed.
+  const log = useTaskLog();
+  const actions = useMemo(() => {
+    const N = result?.N ?? 0;
+    const countOf = (next: ComposeState) => {
+      const d = derive(next, pl);
+      return runSearch(d.terms, pl, { hasText: d.hasText, escalated: d.escalated }).N;
+    };
+    const apply = (next: ComposeState, undoFrom?: ComposeState) => {
+      setCompose(next, undoFrom);
+      return next;
+    };
+    return {
+      setText: (raw: string) => apply(setText(compose, raw)),
+      /** The chip popover: Sure / Maybe (around). */
+      setCertainty: (term: Term, certainty: Term["certainty"]) => {
+        apply(setCertainty(compose, pl, term, certainty));
+        log?.("chip_changed", { label: term.label, from: term.certainty, to: certainty });
+      },
       /** Removing a detail offers Undo for 5 s (spec §9.1). */
-      remove: (term: Term) => setCompose(removeTerm(compose, pl, term), compose),
-      add: (c: Pick<Candidate, "facet" | "value" | "label">, origin: Term["origin"] = "hint", certainty: Term["certainty"] = "sure") =>
-        setCompose(addTerm(compose, pl, hintTerm(c, origin, certainty))),
-      replace: (from: Term, to: Term) => setCompose(replaceTerm(compose, pl, from, to)),
-      rescue: (culprit: Term, action: RescueAction) =>
-        setCompose(rescueAction(compose, pl, culprit, action), action === "remove" ? compose : undefined),
-      clear: () => setCompose(EMPTY_COMPOSE),
-    }),
-    [compose, setCompose],
-  );
+      remove: (term: Term) => {
+        apply(removeTerm(compose, pl, term), compose);
+        log?.("chip_changed", { label: term.label, from: term.certainty, to: "removed" });
+      },
+      /** A hint chip (origin "hint") or a More details row (origin "more"). */
+      add: (c: Pick<Candidate, "facet" | "value" | "label">, origin: Term["origin"] = "hint", certainty: Term["certainty"] = "sure") => {
+        const next = apply(addTerm(compose, pl, hintTerm(c, origin, certainty)));
+        if (!log) return;
+        if (origin === "more") log("more_added", { facet: c.facet, label: c.label, certainty, countAfter: countOf(next) });
+        else log("hint_tapped", { facet: c.facet, label: c.label, countBefore: N, countAfter: countOf(next) });
+      },
+      /** Check your guess: a sibling replaces the chip's value. */
+      checkReplace: (from: Term, to: Term) => {
+        const next = apply(replaceTerm(compose, pl, from, to));
+        log?.("check_used", { action: "replace", label: to.label, countAfter: countOf(next) });
+      },
+      /** Check your guess: "Make it a maybe". */
+      checkMaybe: (term: Term) => {
+        const next = apply(setCertainty(compose, pl, term, "maybe"));
+        log?.("check_used", { action: "maybe", label: term.label, countAfter: countOf(next) });
+      },
+      rescue: (culprit: Term, action: RescueAction) => {
+        apply(rescueAction(compose, pl, culprit, action), action === "remove" ? compose : undefined);
+        log?.("rescue_action", { action, label: culprit.label });
+      },
+      /** Rescue with one detail: a suggested value replaces it. */
+      suggest: (from: Term, to: Term) => {
+        apply(replaceTerm(compose, pl, from, to));
+        log?.("rescue_action", { action: "suggestion", label: to.label });
+      },
+      clear: () => apply(EMPTY_COMPOSE),
+    };
+  }, [compose, setCompose, result, log]);
 
   return { compose, derived, result, actions };
 }

@@ -13,7 +13,7 @@ export type Version = "today" | "pinpoint";
 
 export type ViewerState = { ids: string[]; index: number } | null;
 
-type State = {
+export type State = {
   version: Version;
   explore: boolean;
   /** Ask Photos (Gemini) mode, switched by the results toggle (D24). */
@@ -147,10 +147,16 @@ function writeParam(name: string, value: string | null) {
   window.history.replaceState(window.history.state, "", url);
 }
 
-export function AppStoreProvider({ children }: { children: ReactNode }) {
-  const [state, dispatch] = useReducer(reducer, initial);
+/**
+ * `isolated` (task mode): a store of its own, started from `start`, that never
+ * reads or writes the URL. A tester's address bar never shows a version flag
+ * (criterion 12), and each task attempt starts from a clean search.
+ */
+export function AppStoreProvider({ children, isolated = false, start }: { children: ReactNode; isolated?: boolean; start?: Partial<State> }) {
+  const [state, dispatch] = useReducer(reducer, { ...initial, ...start });
 
   useEffect(() => {
+    if (isolated) return;
     const p = new URLSearchParams(window.location.search);
     dispatch({
       type: "hydrate",
@@ -159,7 +165,7 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
       ask: p.get("ask") === "1",
       hood: p.get("hood") === "1",
     });
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // An open viewer owns one history entry, so the back swipe closes it (edgecase §9).
   useEffect(() => {
@@ -175,20 +181,21 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
     else dispatch({ type: "closeViewer" });
   }, []);
 
-  const store = useMemo<Store>(
-    () => ({
+  const store = useMemo<Store>(() => {
+    const param = (name: string, value: string | null) => !isolated && writeParam(name, value);
+    return {
       ...state,
-      href: (path) => flagged(path, state),
+      href: (path) => (isolated ? path : flagged(path, state)),
       setVersion: (version) => {
-        writeParam("v", version === "pinpoint" ? "pinpoint" : null);
+        param("v", version === "pinpoint" ? "pinpoint" : null);
         dispatch({ type: "setVersion", version });
       },
       setAsk: (ask) => {
-        writeParam("ask", ask ? "1" : null);
+        param("ask", ask ? "1" : null);
         dispatch({ type: "setAsk", ask });
       },
       consentAsk: () => {
-        writeParam("ask", "1");
+        param("ask", "1");
         dispatch({ type: "consentAsk" });
       },
       openViewer: (ids, index) => dispatch({ type: "openViewer", ids, index }),
@@ -200,9 +207,8 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
       clearUndo: () => dispatch({ type: "clearUndo" }),
       setHood: (hood) => dispatch({ type: "setHood", hood }),
       mergeAI: (ai) => dispatch({ type: "mergeAI", ai }),
-    }),
-    [state, closeViewer],
-  );
+    };
+  }, [state, closeViewer, isolated]);
 
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
 }

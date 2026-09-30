@@ -104,6 +104,20 @@ export const COPY = {
   "more.noMatch": "No matching details",
   "rescue.closestAction": "Show closest in time",
   "final.iosHint": "Tap Download results, then Save to Files or share it.",
+
+  // Task mode (P6): short labels the spec names but App. E doesn't word (DECISIONS.md, P6).
+  "task.continue": "Continue",
+  "task.participant": "Participant number",
+  "task.participantHint": "Enter the number the researcher gave you (1–99).",
+  "tutorial.tryPrompt": "Type “beach”.",
+  "distract.question": "{a} + {b} =",
+  "task.back": "Back",
+  "task.close": "Close",
+  "task.timeLeft": "Time left",
+  "resume.title": "Pick up where you left off?",
+  "resume.body": "The photo you were looking for will start again from the beginning.",
+  "resume.resume": "Resume",
+  "resume.restart": "Start over",
 } as const;
 
 export type CopyKey = keyof typeof COPY;

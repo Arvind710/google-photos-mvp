@@ -89,3 +89,10 @@ body {
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
+
+/* Task mode's guided try (spec §12.4): once "beach" is typed, the hints light up. */
+.tutorial-try [data-testid="hint-row"] {
+  border-radius: 16px;
+  outline: 2px solid var(--primary);
+  outline-offset: 6px;
+}

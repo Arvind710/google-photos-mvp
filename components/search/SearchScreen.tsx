@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   AnimationIcon,
@@ -21,6 +21,7 @@ import {
 import { FeatureBoundary } from "@/components/feature/FeatureBoundary";
 import { ExploreBar } from "@/components/pinpoint/ExploreBar";
 import { MoreSheet } from "@/components/pinpoint/MoreSheet";
+import { PinpointLog } from "@/components/pinpoint/PinpointLog";
 import { CheckRow, HintRow, PinpointPanel, RescueCard, StatusLine, WhyLine } from "@/components/pinpoint/PinpointPanel";
 import { TokenInput } from "@/components/pinpoint/TokenInput";
 import { UnderTheHood } from "@/components/pinpoint/UnderTheHood";
@@ -33,6 +34,7 @@ import { library, pl } from "@/lib/library";
 import { resolveQuery, runSearch } from "@/lib/engine/search";
 import { summarise } from "@/lib/engine/summary";
 import { EMPTY_COMPOSE, derive } from "@/lib/parse/compose";
+import type { Item, Term } from "@/lib/engine/types";
 import { AI_DEBOUNCE, askAI, needsAI, settleAI } from "@/lib/parse/client";
 import { useApp } from "@/lib/store/AppStore";
 import { BottomPill, GeminiToggle, Shimmer, useShimmer } from "./AskParts";
@@ -57,16 +59,47 @@ const ASK_PROMPTS = ["Do I take more photos of nature or cities?", "Show me Sept
 
 const resultsUrl = (text: string) => `/search?q=${encodeURIComponent(text.trim())}`;
 
-/** Navigate within the app, keeping the version and demo flags in the URL. */
-function useGo() {
-  const router = useRouter();
-  const { href } = useApp();
-  return (path: string) => router.push(href(path));
-}
+/** A results page as it rendered: what the test harness logs as results_shown (spec §13.2). */
+export type ResultsInfo = { query: string; terms: Term[]; N: number; results: Item[]; parser: "local" | "ai" };
 
+/**
+ * Where the search screen goes, and what surrounds it. In the app, views are
+ * routes (/search, /search?q=…) and ✕ returns to Photos. Task mode (/test)
+ * keeps the view in local state, puts its timer where ✕ / ⋯ sit and its
+ * controls where the Gemini row sits (the same height, so the first-screen
+ * layout of D26 is unchanged), and adds "This is it" to the viewer. The
+ * search itself is the same code in both.
+ */
+export type SearchNav = {
+  query: string | null;
+  showResults: (text: string) => void;
+  toSheet: () => void;
+  close: (() => void) | null;
+  corner?: ReactNode;
+  toolbar?: ReactNode;
+  viewerActions?: (itemId: string) => ReactNode;
+  onResults?: (r: ResultsInfo) => void;
+};
+
+const NavCtx = createContext<SearchNav | null>(null);
+const useNav = () => useContext(NavCtx)!;
+
+/** The Search tab route: views are URLs, and every link keeps the version and demo flags. */
 export function SearchScreen() {
   const params = useSearchParams();
-  const q = params.get("q");
+  const router = useRouter();
+  const { href } = useApp();
+  const nav: SearchNav = {
+    query: params.get("q"),
+    showResults: (text) => router.push(href(resultsUrl(text))),
+    toSheet: () => router.push(href("/search")),
+    close: () => router.push(href("/")),
+  };
+  return <SearchView nav={nav} />;
+}
+
+export function SearchView({ nav }: { nav: SearchNav }) {
+  const q = nav.query;
   const { version, compose, setCompose, hood, setHood, ask } = useApp();
   const pinpoint = usePinpoint();
   useAIParse();
@@ -79,14 +112,17 @@ export function SearchScreen() {
   }, [q]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const today = q === null ? <TodaySheet /> : <TodayResults query={q} />;
-  if (version !== "pinpoint" || !pinpoint.result) return today;
+  if (version !== "pinpoint" || !pinpoint.result) return <NavCtx.Provider value={nav}>{today}</NavCtx.Provider>;
   const pp = pinpoint as PP;
   return (
-    <FeatureBoundary fallback={today}>
-      {q === null ? <PinpointSheet pp={pp} /> : <PinpointResults pp={pp} />}
-      <UndoSnackbar raised={ask} />
-      {hood && <UnderTheHood pp={pp} onClose={() => setHood(false)} />}
-    </FeatureBoundary>
+    <NavCtx.Provider value={nav}>
+      <FeatureBoundary fallback={today}>
+        {q === null ? <PinpointSheet pp={pp} /> : <PinpointResults pp={pp} />}
+        {nav.onResults && <PinpointLog pp={pp} results={q !== null} />}
+        <UndoSnackbar raised={ask} />
+        {hood && <UnderTheHood pp={pp} onClose={() => setHood(false)} />}
+      </FeatureBoundary>
+    </NavCtx.Provider>
   );
 }
 
@@ -116,7 +152,7 @@ function useAIParse() {
 
 /** Wait for the AI (≤ 1.5 s, both versions), then open results. */
 function useShowResults() {
-  const go = useGo();
+  const nav = useNav();
   const { compose, mergeAI, addRecent } = useApp();
   /** `fresh`: the text was just set as a whole new search (no chip edits yet). */
   return async (text: string, fresh = false) => {
@@ -125,8 +161,27 @@ function useShowResults() {
     const edits = fresh ? 0 : compose.edits ?? 0;
     await settleAI(text, (a) => mergeAI({ ...a, text, edits }));
     addRecent(v);
-    go(resultsUrl(text));
+    nav.showResults(text);
   };
+}
+
+/**
+ * Tell the harness what a results page shows, once per distinct result (the
+ * first search, and each settled refinement after it; spec §9.8–§9.9). A no-op
+ * in the app, where nothing listens.
+ */
+function useReportResults(query: string, terms: Term[], results: Item[], parser: ResultsInfo["parser"]) {
+  const { onResults } = useNav();
+  const key = `${query}|${terms.map((t) => `${t.id}~${t.certainty}`).join(",")}|${results.map((it) => it.id).join(",")}`;
+  const latest = useRef({ query, terms, results, parser });
+  useEffect(() => {
+    latest.current = { query, terms, results, parser };
+  });
+  useEffect(() => {
+    if (!onResults) return;
+    const r = latest.current;
+    onResults({ query: r.query, terms: r.terms, N: r.results.length, results: r.results, parser: r.parser });
+  }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 // ---- Shared pieces ------------------------------------------------------------------------------
@@ -199,7 +254,7 @@ function TodaySheet() {
 
 /** Ask mode (capture §5): back button, faces, suggestions, and the input at the BOTTOM. */
 function AskSheet() {
-  const go = useGo();
+  const nav = useNav();
   const submit = useSubmit();
   const { compose, setCompose } = useApp();
   const text = compose.rawText;
@@ -209,9 +264,11 @@ function AskSheet() {
   return (
     <main className="min-h-full bg-surface" data-testid="search-sheet" data-mode="ask">
       <div className="px-[16px] pb-[8px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
-        <RoundButton label="Back" onClick={() => go("/")}>
-          <BackIcon size={22} />
-        </RoundButton>
+        {nav.close && (
+          <RoundButton label="Back" onClick={nav.close}>
+            <BackIcon size={22} />
+          </RoundButton>
+        )}
       </div>
       <ExploreBar onTry={setText} />
       {!typed ? (
@@ -261,7 +318,7 @@ function AskSheet() {
 
 /** Classic (Gemini off) sheet (capture §4.1–4.2). */
 function ClassicSheet() {
-  const go = useGo();
+  const nav = useNav();
   const submit = useSubmit();
   const { compose, setCompose } = useApp();
   const text = compose.rawText;
@@ -311,10 +368,9 @@ function ClassicSheet() {
             </button>
           )}
         </form>
-        <RoundButton label="Close search" onClick={() => go("/")}>
-          <CloseIcon size={26} />
-        </RoundButton>
+        <Corner nav={nav} />
       </div>
+      {nav.toolbar}
       <ExploreBar onTry={setText} />
 
       {!typed ? (
@@ -341,6 +397,17 @@ function ClassicSheet() {
         </div>
       )}
     </main>
+  );
+}
+
+/** Top right of the sheet: ✕ back to Photos in the app; the timer in task mode. */
+function Corner({ nav }: { nav: SearchNav }) {
+  if (nav.corner) return <>{nav.corner}</>;
+  if (!nav.close) return null;
+  return (
+    <RoundButton label="Close search" onClick={nav.close}>
+      <CloseIcon size={26} />
+    </RoundButton>
   );
 }
 
@@ -394,23 +461,24 @@ function ResultsHeaderRow() {
 }
 
 function TodayResults({ query }: { query: string }) {
-  const go = useGo();
+  const nav = useNav();
   const { ask, compose } = useApp();
   // The same reading Pinpoint would use: the local parse, plus the AI's if it read exactly this text (P4).
   const ai = compose.ai?.text.trim() === query.trim() ? compose.ai : undefined;
   const { result, summary } = useMemo(() => {
     const parsed = ai ? derive({ ...EMPTY_COMPOSE, rawText: query, ai }, pl) : resolveQuery(query, pl);
     const r = runSearch(parsed.terms, pl, { hasText: query.trim().length > 0 });
-    return { result: r, summary: summarise(parsed.terms, r.results, library.vocab.cities) };
+    return { result: r, summary: { ...summarise(parsed.terms, r.results, library.vocab.cities), terms: parsed.terms } };
   }, [query, ai]);
   const loading = useShimmer(`${ask}:${query}`);
   const [expanded, setExpanded] = useState(false);
   const title = query.charAt(0).toUpperCase() + query.slice(1);
+  useReportResults(query, summary.terms, result.results, ai ? "ai" : "local");
 
   return (
     <main className="min-h-full bg-surface" style={{ paddingBottom: ask ? "calc(var(--safe-bottom) + 90px)" : 40 }} data-testid="results-page">
       <header className="sticky top-0 z-20 flex items-center gap-[12px] bg-gradient-to-b from-surface via-surface/95 to-surface/0 px-[16px] pb-[14px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
-        <RoundButton label="Back" onClick={() => go("/search")}>
+        <RoundButton label="Back" onClick={nav.toSheet}>
           <BackIcon size={22} />
         </RoundButton>
         {ask ? (
@@ -421,7 +489,7 @@ function TodayResults({ query }: { query: string }) {
           <>
             <button
               type="button"
-              onClick={() => go("/search")}
+              onClick={nav.toSheet}
               className="flex h-[var(--chip-height)] min-w-0 max-w-[260px] items-center gap-[8px] rounded-[10px] bg-tonal pl-[14px] pr-[10px] text-[17px] text-on-tonal"
               aria-label={`Remove search ${query}`}
               data-testid="query-chip"
@@ -432,11 +500,13 @@ function TodayResults({ query }: { query: string }) {
             <span className="flex-1" />
           </>
         )}
-        <RoundButton label="More options" inert>
-          <MoreIcon size={24} />
-        </RoundButton>
+        {nav.corner ?? (
+          <RoundButton label="More options" inert>
+            <MoreIcon size={24} />
+          </RoundButton>
+        )}
       </header>
-      <ResultsHeaderRow />
+      {nav.toolbar ?? <ResultsHeaderRow />}
       <ExploreBar />
       {ask ? (
         loading ? (
@@ -444,7 +514,7 @@ function TodayResults({ query }: { query: string }) {
         ) : (
           <>
             <AskSummary text={summary.text} expanded={expanded} onToggle={() => setExpanded((e) => !e)} />
-            {result.N > 0 && <Results ranked={result.results} variant="ask" related={summary.related} onRelated={(q) => go(resultsUrl(q))} />}
+            {result.N > 0 && <Results ranked={result.results} variant="ask" related={summary.related} onRelated={nav.showResults} />}
           </>
         )
       ) : result.N === 0 ? (
@@ -452,8 +522,8 @@ function TodayResults({ query }: { query: string }) {
       ) : (
         <Results ranked={result.results} />
       )}
-      {ask && <BottomPill placeholder="Search or follow up" onClick={() => go("/search")} />}
-      <Viewer />
+      {ask && <BottomPill placeholder="Search or follow up" onClick={nav.toSheet} />}
+      <Viewer actions={nav.viewerActions} />
     </main>
   );
 }
@@ -482,7 +552,7 @@ function AskSummary({ text, expanded, onToggle }: { text: string; expanded: bool
  * the panel floats above it as a glass card (D24).
  */
 function PinpointSheet({ pp }: { pp: PP }) {
-  const go = useGo();
+  const nav = useNav();
   const showResults = useShowResults();
   const { ask, setCompose } = useApp();
   const [more, setMore] = useState(false);
@@ -505,18 +575,19 @@ function PinpointSheet({ pp }: { pp: PP }) {
     <main className="min-h-full bg-surface" data-testid="search-sheet" data-mode={ask ? "ask" : undefined} data-version="pinpoint">
       {ask ? (
         <div className="px-[16px] pb-[8px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
-          <RoundButton label="Back" onClick={() => go("/")}>
-            <BackIcon size={22} />
-          </RoundButton>
+          {nav.close && (
+            <RoundButton label="Back" onClick={nav.close}>
+              <BackIcon size={22} />
+            </RoundButton>
+          )}
         </div>
       ) : (
         <div className="sticky top-0 z-20 flex items-start gap-[10px] bg-surface px-[16px] pb-[6px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
           {input}
-          <RoundButton label="Close search" onClick={() => go("/")}>
-            <CloseIcon size={26} />
-          </RoundButton>
+          <Corner nav={nav} />
         </div>
       )}
+      {!ask && nav.toolbar}
       <ExploreBar onTry={start} />
       {ask ? (
         <>
@@ -546,7 +617,7 @@ function PinpointSheet({ pp }: { pp: PP }) {
  * the grid. Rescue replaces the grid when nothing matches.
  */
 function PinpointResults({ pp }: { pp: PP }) {
-  const go = useGo();
+  const nav = useNav();
   const { ask } = useApp();
   const [more, setMore] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -556,6 +627,7 @@ function PinpointResults({ pp }: { pp: PP }) {
   const summary = useMemo(() => summarise(derived.terms, result.results, library.vocab.cities), [derived.terms, result.results]);
   const title = raw.trim().charAt(0).toUpperCase() + raw.trim().slice(1);
   const fewer = result.rescue?.kind === "fewer";
+  useReportResults(raw.trim(), derived.terms, result.results, pp.compose.ai?.text.trim() === raw.trim() ? "ai" : "local");
 
   const refine = (
     <div className="px-[16px] pt-[4px]" data-testid="pinpoint-refine" data-state={result.state}>
@@ -566,12 +638,12 @@ function PinpointResults({ pp }: { pp: PP }) {
       {result.state === "ZERO" && <RescueCard pp={pp} />}
     </div>
   );
-  const grid = result.N > 0 && <Results ranked={result.results} fits={result.state === "FITS"} variant={ask ? "ask" : "classic"} related={ask ? summary.related : []} onRelated={(q) => go(resultsUrl(q))} />;
+  const grid = result.N > 0 && <Results ranked={result.results} fits={result.state === "FITS"} variant={ask ? "ask" : "classic"} related={ask ? summary.related : []} onRelated={nav.showResults} />;
 
   return (
     <main className="min-h-full bg-surface" style={{ paddingBottom: ask ? "calc(var(--safe-bottom) + 90px)" : 40 }} data-testid="results-page" data-version="pinpoint">
       <header className="sticky top-0 z-20 flex items-center gap-[10px] bg-surface px-[16px] pb-[8px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
-        <RoundButton label="Back" onClick={() => go("/search")}>
+        <RoundButton label="Back" onClick={nav.toSheet}>
           <BackIcon size={22} />
         </RoundButton>
         {ask ? (
@@ -581,11 +653,13 @@ function PinpointResults({ pp }: { pp: PP }) {
         ) : (
           <TokenInput pp={pp} onSubmit={() => undefined} fewer={fewer} className="flex-1" />
         )}
-        <RoundButton label="More options" inert>
-          <MoreIcon size={24} />
-        </RoundButton>
+        {nav.corner ?? (
+          <RoundButton label="More options" inert>
+            <MoreIcon size={24} />
+          </RoundButton>
+        )}
       </header>
-      <ResultsHeaderRow />
+      {nav.toolbar ?? <ResultsHeaderRow />}
       <ExploreBar />
       {ask ? (
         loading ? (
@@ -609,7 +683,7 @@ function PinpointResults({ pp }: { pp: PP }) {
         </div>
       )}
       {more && <MoreSheet pp={pp} onClose={() => setMore(false)} />}
-      <Viewer />
+      <Viewer actions={nav.viewerActions} />
     </main>
   );
 }
