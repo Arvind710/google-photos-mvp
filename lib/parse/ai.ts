@@ -199,8 +199,15 @@ export function validateAI(raw: unknown, pl: PreparedLibrary, text = "", why: st
         values.push(...hit);
       }
     }
-    const unique = values.filter((x, i) => values.findIndex((y) => valueKey(y) === valueKey(x)) === i);
-    const term = makeTerm(facet, unique, labelFor(facet, unique), t.certainty, "ai");
+    let unique = values.filter((x, i) => values.findIndex((y) => valueKey(y) === valueKey(x)) === i);
+    let label = labelFor(facet, unique);
+    // Every event of a type ("shaadi" → both weddings) reads as the keyword, as the local parser labels it.
+    const keyword = facet === "event" ? Object.entries(pl.lib.vocab.eventTypes).find(([, bases]) => bases.length === unique.length && bases.every((b) => unique.includes(b))) : undefined;
+    if (keyword) {
+      unique = [...keyword[1]];
+      label = keyword[0][0].toUpperCase() + keyword[0].slice(1);
+    }
+    const term = makeTerm(facet, unique, label, t.certainty, "ai");
     if (!out.some((x) => x.id === term.id)) out.push(term);
   }
   // "maybe" needs a hedge in the text (rule 1): the model reads "wala" as one otherwise.
@@ -300,7 +307,7 @@ export function mergeAI(q: Query, ai: AIResult, text: string): Query {
     if (!aiTerms.some((a) => covers(a, t)) && !weak(t)) rows.push({ term: t, start: q.spans[i].start, end: q.spans[i].end });
   });
   rows.sort((a, b) => a.start - b.start);
-  const unused = new Set(ai.unmatched.map(fold));
+  const unused = new Set(ai.unmatched.flatMap((u) => fold(u).split(" ")));
   const ignored = q.ignored.filter((w) => unused.has(fold(w)));
   return {
     ...q,

@@ -106,3 +106,16 @@ describe("handleParse (the route, with a fake model)", () => {
     expect(calls).toBe(61);
   });
 });
+
+describe("AI labels and leftovers read like the local parser's", () => {
+  it("all events of a type keep the keyword's label and id", () => {
+    const r = validateAI({ terms: [T("event", "Kavya's wedding", ["Rohan's wedding"])], unmatched: [] }, pl, "shaadi or wedding dance")!;
+    const local = resolveQuery("shaadi dance", pl).terms[0];
+    expect([r.terms[0].label, r.terms[0].id]).toEqual([local.label, local.id]);
+  });
+  it("words inside an unmatched phrase are still named as not found", () => {
+    const text = "dawai ka parcha from when i had bukhar";
+    const ai = validateAI({ terms: [T("what", "prescription")], unmatched: ["dawai ka parcha", "when i had bukhar"] }, pl, text)!;
+    expect(mergeAI(resolveQuery(text, pl), ai, text).ignored).toEqual(["parcha", "had", "bukhar"]);
+  });
+});
