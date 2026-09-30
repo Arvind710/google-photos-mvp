@@ -375,8 +375,10 @@ The P0–P6 suite never saw a keyboard, a browser toolbar or a finger, and the P
 | PH10 | Viewer: a vertical drag on the photo moves the sheet with the finger (its top follows the pointer mid-drag); released past a third it opens, a short drag springs back; a drag down on the open sheet at scroll 0 closes it; a drag down on a scrolled sheet scrolls it and leaves it open. | §10A.6 (bug 2) |
 | PH11 | Tap feedback and callouts: tiles and the viewer image carry `-webkit-touch-callout: none`; the tap highlight is transparent. | §10A.5 |
 | PH12 | iPhone SE, keyboard open, Pinpoint sheet after `cake `: the status line and the first hint are inside the visible (keyboard-less) area. | §10A.7 |
+| PH13 | With the visible area starting 120 pt below the layout's top (iOS Chrome's toolbars, a panned keyboard view), the Classic search bar is on screen, on the sheet and on results, in both versions. | §10A.2 (iOS Chrome) |
+| PH14 | Pinpoint's Ask bar: `goa in december ` shows [Goa] "in" [December]; `goa maybe 2022 ` shows [Goa] [~2022] (no "maybe" text); the results title is "Goa maybe 2022". Classic Pinpoint shows chips only. | §10A.4 |
 
-All twelve run in `npm test` (local production build) and with `EVAL_BASE_URL` against production.
+All fourteen run in `npm test` (local production build) and with `EVAL_BASE_URL` against production.
 
 #### 7.7.2 By hand, on real phones (the PM; before the demo and before the first tester)
 
@@ -393,6 +395,9 @@ Run on the **PM's iPhone in Safari**, the **same iPhone in Chrome** (`a.png` and
 9. Open any photo. Drag up slowly: **the sheet follows the finger**; let go halfway: it opens. Drag the sheet down: it follows and closes. Open it, scroll its content, drag down: it scrolls first, then closes. (bug 2)
 10. Long-press a thumbnail: no "Save image" menu. Rotate the phone: the rotate prompt; rotate back: everything aligned.
 11. Add to Home Screen (iPhone only), open from the icon, repeat steps 2–5.
+12. Ask on, Pinpoint on: type `goa in december`. The bar reads **[Goa] in [December]**; Show; the title reads the same words.
+
+**If anything is hidden or misplaced** (especially in Chrome), open the same page with `?debug=viewport` added to the URL (it stays on for the tab), reproduce the problem and take a screenshot: the grey readout shows the viewport numbers the browser reports, which is what the fix needs.
 
 **Pass:** every bold line holds on all three browsers. A failure is a DEMO-CRITICAL bug: fixed, re-tested by the automated row that should have caught it (add one if none did), and the step re-run on the phone.
 

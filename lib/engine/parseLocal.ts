@@ -32,7 +32,7 @@ export type ParseResult = {
   unmatchedSpans: { word: string; start: number; end: number }[];
 };
 
-const PRE_HEDGES = new Set(["maybe", "probably", "perhaps", "around", "approx", "approximately", "like", "shayad", "lagbhag"]);
+export const PRE_HEDGES = new Set(["maybe", "probably", "perhaps", "around", "approx", "approximately", "like", "shayad", "lagbhag"]);
 const MONTH_WORDS: Record<string, number> = {
   jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3, apr: 4, april: 4, may: 5, jun: 6, june: 6,
   jul: 7, july: 7, aug: 8, august: 8, sep: 9, sept: 9, september: 9, oct: 10, october: 10,

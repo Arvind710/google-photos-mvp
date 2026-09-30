@@ -345,7 +345,7 @@ function ClassicSheet() {
 
   return (
     <main className="min-h-full bg-surface" data-testid="search-sheet">
-      <div className="sticky top-0 z-20 flex items-center gap-[10px] bg-surface px-[16px] pb-[10px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
+      <div className="sticky top-[var(--vvtop,0px)] z-20 flex items-center gap-[10px] bg-surface px-[16px] pb-[10px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
         <form
           className="glass flex h-[var(--pill-height)] flex-1 items-center gap-[10px] rounded-full px-[14px]"
           onSubmit={(e) => {
@@ -493,7 +493,7 @@ function TodayResults({ query }: { query: string }) {
 
   return (
     <main className="min-h-full bg-surface" style={{ paddingBottom: ask ? "calc(var(--safe-bottom) + 90px)" : 40 }} data-testid="results-page">
-      <header className="sticky top-0 z-20 flex items-center gap-[12px] bg-gradient-to-b from-surface via-surface/95 to-surface/0 px-[16px] pb-[14px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
+      <header className="sticky top-[var(--vvtop,0px)] z-20 flex items-center gap-[12px] bg-gradient-to-b from-surface via-surface/95 to-surface/0 px-[16px] pb-[14px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
         <RoundButton label="Back" onClick={nav.toSheet}>
           <BackIcon size={22} />
         </RoundButton>
@@ -623,7 +623,7 @@ function PinpointSheet({ pp }: { pp: PP }) {
           )}
         </div>
       ) : (
-        <div className="sticky top-0 z-20 flex items-start gap-[10px] bg-surface px-[16px] pb-[6px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
+        <div className="sticky top-[var(--vvtop,0px)] z-20 flex items-start gap-[10px] bg-surface px-[16px] pb-[6px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
           {input}
           <Corner nav={nav} />
         </div>
@@ -691,7 +691,7 @@ function PinpointResults({ pp }: { pp: PP }) {
 
   return (
     <main className="min-h-full bg-surface" style={{ paddingBottom: ask ? "calc(var(--safe-bottom) + 90px)" : 40 }} data-testid="results-page" data-version="pinpoint">
-      <header className="sticky top-0 z-20 flex items-center gap-[10px] bg-surface px-[16px] pb-[8px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
+      <header className="sticky top-[var(--vvtop,0px)] z-20 flex items-center gap-[10px] bg-surface px-[16px] pb-[8px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
         <RoundButton label="Back" onClick={nav.toSheet}>
           <BackIcon size={22} />
         </RoundButton>

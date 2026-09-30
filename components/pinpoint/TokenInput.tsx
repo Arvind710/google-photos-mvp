@@ -7,6 +7,7 @@ import { CHIP_PAUSE_MS, AI_MAX_CHARS } from "@/lib/engine/constants";
 import type { Term } from "@/lib/engine/types";
 import { pl } from "@/lib/library";
 import { derive } from "@/lib/parse/compose";
+import { PRE_HEDGES } from "@/lib/engine/parseLocal";
 import { Chip, ChipPopover } from "./Chip";
 import type { PP } from "./usePinpoint";
 
@@ -97,14 +98,29 @@ export function TokenInput({
   const shown = useMemo(() => derive({ ...compose, rawText: raw.slice(0, at) }, pl), [compose, raw, at]);
   const items = useMemo(() => {
     const ignored = new Set(shown.ignored);
-    const list: ({ kind: "chip"; term: Term; start: number } | { kind: "word"; text: string; start: number })[] = [
+    const found = shown.unmatchedSpans.filter((u) => ignored.has(u.word));
+    const list: Item[] = [
       ...shown.typed.map((t) => ({ kind: "chip" as const, term: t.term, start: t.start })),
-      ...shown.unmatchedSpans.filter((u) => ignored.has(u.word)).map((u) => ({ kind: "word" as const, text: raw.slice(u.start, u.end), start: u.start })),
-    ].sort((a, b) => a.start - b.start);
+      ...found.map((u) => ({ kind: "word" as const, text: raw.slice(u.start, u.end), start: u.start })),
+    ];
+    // Ask mode keeps the sentence (edgecase §10A.4): the words between chips ("Goa in December")
+    // stay as text; hedge words don't, since the dashed "~" chip already says them.
+    if (ask) {
+      const covered = [...shown.typed.map((t) => [t.start, t.end]), ...found.map((u) => [u.start, u.end])].sort((a, b) => a[0] - b[0]);
+      let from = 0;
+      for (const [start, end] of [...covered, [at, at]]) {
+        if (start > from) {
+          const text = sentenceWords(raw.slice(from, start));
+          if (text) list.push({ kind: "text", text, start: from });
+        }
+        from = Math.max(from, end);
+      }
+    }
+    list.sort((a, b) => a.start - b.start);
     const typedIds = new Set(shown.typed.map((t) => t.term.id));
     for (const term of shown.terms) if (!typedIds.has(term.id)) list.push({ kind: "chip", term, start: Infinity });
     return list;
-  }, [shown, raw]);
+  }, [shown, raw, ask, at]);
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key !== "Backspace" || tail.length > 0) {
@@ -174,8 +190,12 @@ export function TokenInput({
               onTap={(anchor) => setPopover({ term: it.term, anchor })}
               onRemove={fewer ? () => actions.remove(it.term) : undefined}
             />
-          ) : (
+          ) : it.kind === "word" ? (
             <span key={`w${it.start}`} className="shrink-0 whitespace-nowrap text-[17px] text-text-secondary" data-ignored>
+              {it.text}
+            </span>
+          ) : (
+            <span key={`t${it.start}`} className="shrink-0 whitespace-nowrap text-[17px] text-text-primary" data-sentence>
               {it.text}
             </span>
           ),
@@ -220,6 +240,21 @@ export function TokenInput({
       {popover && <ChipPopover term={popover.term} anchor={popover.anchor} onPick={(c) => pick(popover.term, c)} onClose={() => setPopover(null)} />}
     </form>
   );
+}
+
+type Item = { kind: "chip"; term: Term; start: number } | { kind: "word" | "text"; text: string; start: number };
+
+/** The words between chips, as typed, without hedges ("maybe", "i think", "?", "~") or stray punctuation. */
+function sentenceWords(gap: string): string {
+  const words = gap.trim().split(/\s+/).filter(Boolean);
+  const kept = words.filter((w, i) => {
+    const t = w.toLowerCase().replace(/[^\p{L}\p{N}?~]/gu, "");
+    if (!t || t === "?" || t === "~" || PRE_HEDGES.has(t)) return false;
+    if (t === "i" && words[i + 1]?.toLowerCase() === "think") return false;
+    if (t === "think" && words[i - 1]?.toLowerCase() === "i") return false;
+    return true;
+  });
+  return kept.join(" ");
 }
 
 /** Fade the edge(s) of the one-line chip strip that have more chips beyond them. */

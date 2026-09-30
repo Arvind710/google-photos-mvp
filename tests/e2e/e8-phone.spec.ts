@@ -166,6 +166,21 @@ test.describe("E7 · phone: keyboard and viewport", () => {
     await expect(page.getByTestId("token-input").locator("[data-chip]")).toHaveText(["Rohan's wedding", "Haldi", "dance"]);
   });
 
+  test("PH13: when the view is panned (iOS Chrome's toolbars, the keyboard), the Classic search bar stays on screen", async ({ page }) => {
+    for (const url of ["/search", "/search?v=pinpoint", "/search?q=cake&v=pinpoint", "/search?q=cake"]) {
+      await page.goto(url);
+      await page.waitForLoadState("networkidle");
+      const input = page.getByTestId("search-input").first();
+      if (await input.count()) await input.focus();
+      // The visible area starts 120 pt below the layout's top.
+      await kb(page, url.includes("q=") && !url.includes("pinpoint") ? 0 : KEYBOARD, 120);
+      const bar = url === "/search?q=cake" ? page.getByTestId("query-chip") : page.getByRole("search").first();
+      await expect.poll(async () => (await bar.boundingBox())!.y).toBeGreaterThanOrEqual(120);
+      expect((await bar.boundingBox())!.y).toBeLessThan(120 + 80);
+      await kb(page, 0, 0);
+    }
+  });
+
   test.describe("PH12: iPhone SE", () => {
     test.use({ viewport: { width: 375, height: 667 } });
     test("with the keyboard open, the status line and first hint are above it", async ({ page }) => {
@@ -226,6 +241,33 @@ test.describe("E7 · phone: Ask mode's words and title", () => {
     await input.fill("goa");
     await input.press("Enter");
     await expect(page.getByTestId("ask-title")).toHaveText("Goa");
+  });
+
+  test("PH14: in Ask mode, Pinpoint's bar keeps the sentence and tiles the details; Classic stays chips only", async ({ page }) => {
+    await page.goto("/search?v=pinpoint&ask=1");
+    await page.waitForLoadState("networkidle");
+    const bar = page.getByTestId("token-input");
+    await page.getByTestId("search-input").pressSequentially("goa in december ");
+    await expect(bar.locator("[data-chip], [data-sentence]")).toHaveText(["Goa", "in", "December"]);
+    // A hedge word is said by the dashed chip, not repeated as text.
+    await bar.getByRole("button", { name: "Clear" }).click();
+    await page.getByTestId("search-input").pressSequentially("goa maybe 2022 ");
+    await expect(bar.locator("[data-chip], [data-sentence]")).toHaveText(["Goa", "~2022"]);
+    await page.getByTestId("show-button").click();
+    await expect(page.getByTestId("ask-title")).toHaveText("Goa maybe 2022");
+    await expect(page.getByTestId("token-input").locator("[data-chip], [data-sentence]")).toHaveText(["Goa", "~2022"]);
+
+    await page.goto("/search?v=pinpoint");
+    await page.getByTestId("search-input").pressSequentially("goa in december ");
+    await expect(page.getByTestId("token-input").locator("[data-sentence]")).toHaveCount(0);
+    await expect(page.getByTestId("token-input").locator("[data-chip]")).toHaveText(["Goa", "December"]);
+  });
+
+  test("the viewport readout shows only with ?debug=viewport", async ({ page }) => {
+    await page.goto("/search");
+    await expect(page.getByTestId("viewport-debug")).toHaveCount(0);
+    await page.goto("/search?debug=viewport");
+    await expect(page.getByTestId("viewport-debug")).toContainText("inner");
   });
 
   test("PH11: no tap flash and no long-press callout", async ({ page }) => {

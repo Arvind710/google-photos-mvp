@@ -4,6 +4,8 @@
 4. When I use this app using in my Phone, When I search for Riya, I get about 93 results. But when I add something like 'Riya Goa' the moment I am start typing, my keyboard says up but search bar goes down and it starts loading. I haven't even typed my word yet. Then I have to close the keyboard, click on the search bar again to type. This is a bug when we use it using phone. I think we need a set of detailed edgecases and evals specifically for phone usage.
 5. (`a.png`, `b.png`) After using the keyboard, the upper section of the app is gone and there's a space below.
 6. (found while fixing 3) A chip's Sure / Maybe / Remove menu, opened from Ask's bottom pill, appeared below the screen.
+8. (after the first fixes) In Chrome on the iPhone (not Safari), the Classic search bar is hidden under Chrome's address bar.
+9. (request) In Pinpoint's Ask bar, keep the whole sentence and tile up the important words ("Goa in December").
 7. (request) The results page's three dots should open the app's menu, with a switch to turn Pinpoint off (and on). Screenshots: `c.png` (Classic), `ss/4-11(when gemini search is on)/n.png` (Ask).
 
 ## Status (1 Oct 2026, P7)
@@ -17,4 +19,5 @@
 | 5 | iOS left the visual viewport shifted after the keyboard closed; nothing re-aligned it | Re-align when the keyboard closes and on every route change | `e8-phone` PH3, PH4 (simulated); **needs your iPhone** (evals §7.7.2) |
 | 6 | The menu always opened below its chip | Opens upwards when there's no room | `e8-phone` PH8 |
 | 7 | — | The ⋯ menu per mode, with Pinpoint · Labs at the top | `e8-phone` "results ⋯ menu" |
-
+| 8 | Chrome's toolbars leave the visible area starting below the layout's top; the headers were pinned at the layout's top | Headers pinned at the top of what's visible (`--vvtop`); `?debug=viewport` readout to diagnose on the phone | `e8-phone` PH13 (simulated); **needs your iPhone in Chrome** |
+| 9 | — | Ask bar: sentence with chips in place; hedges left to the ~ chip | `e8-phone` PH14 |
