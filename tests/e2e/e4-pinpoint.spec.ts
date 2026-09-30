@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import { classic } from "./classic";
 
 /**
  * Eval E4 (P4): Pinpoint in the Search tab, against spec §16.4 acceptance
@@ -10,7 +11,7 @@ const tasks = JSON.parse(readFileSync("data/tasks.json", "utf8")) as { id: strin
 const targetId = (task: string) => library.items.find((it) => it.shotId === tasks.find((t) => t.id === task)!.targetShotId)!.id;
 
 async function open(page: Page, url = "/search?v=pinpoint") {
-  await page.goto(url);
+  await page.goto(classic(url));
   await page.waitForLoadState("networkidle"); // type only once React owns the input
 }
 const input = (page: Page) => page.getByTestId("search-input");

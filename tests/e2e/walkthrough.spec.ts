@@ -45,7 +45,8 @@ for (const timezoneId of ["Asia/Kolkata", "America/Los_Angeles"]) {
       await open(page, "/search?explore=1");
       await type(page, "goa sunset 2022");
       await input(page).press("Enter");
-      await expect(page.getByText("Try searching for a similar word")).toBeVisible();
+      // The app opens in Ask Photos (PM, P7): Ask's honest no-results sentence.
+      await expect(page.getByTestId("ask-summary")).toHaveText("I couldn't find any photos with sunsets in Goa from 2022. Try describing it differently.");
       await page.getByRole("radio", { name: "Pinpoint" }).click();
       await expect(chips(page)).toHaveText(["Goa", "sunset", "2022"]);
       await expect(status(page)).toHaveText("No photos match all of these");

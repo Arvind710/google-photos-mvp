@@ -7,7 +7,7 @@ import library from "@/data/library.json";
 import { prepareLibrary } from "@/lib/engine/index";
 import { parseLocal } from "@/lib/engine/parseLocal";
 import { resolveQuery } from "@/lib/engine/search";
-import { EMPTY_COMPOSE, derive, setText } from "@/lib/parse/compose";
+import { EMPTY_COMPOSE, derive, enteredText, removeTerm, setText } from "@/lib/parse/compose";
 import type { Library, Term, Value } from "@/lib/engine/types";
 
 const pl = prepareLibrary(library as unknown as Library);
@@ -132,6 +132,32 @@ describe("re-parse model (D13): chips re-form as you type", () => {
   it("chips carry the span of what was typed", () => {
     const r = parseLocal("goa sunset 2022", pl);
     expect(r.spans.map((s) => "goa sunset 2022".slice(s.start, s.end))).toEqual(["goa", "sunset", "2022"]);
+  });
+});
+
+describe("removing a chip (edgecase §10A.4)", () => {
+  const labels = (st: typeof EMPTY_COMPOSE) => derive(st, pl).terms.map((t) => `${t.certainty === "maybe" ? "~" : ""}${t.label}`);
+  const remove = (st: typeof EMPTY_COMPOSE, label: string) => removeTerm(st, pl, derive(st, pl).terms.find((t) => t.label === label)!);
+
+  it("a removed word typed again becomes a chip again", () => {
+    let st = setText(EMPTY_COMPOSE, "goa in december with mom");
+    st = remove(st, "Mom");
+    expect(labels(st)).toEqual(["Goa", "December"]);
+    st = setText(st, "goa in december with mom mom");
+    expect(labels(st)).toEqual(["Goa", "December", "Mom"]);
+    expect(enteredText(st, derive(st, pl))).toBe("goa in december with mom");
+  });
+  it("a hedge that pointed at a removed chip doesn't move to the next word", () => {
+    expect(labels(remove(setText(EMPTY_COMPOSE, "maybe 2022 goa"), "2022"))).toEqual(["Goa"]);
+    expect(labels(remove(setText(EMPTY_COMPOSE, "goa 2022 maybe"), "2022"))).toEqual(["Goa"]);
+    expect(labels(remove(setText(EMPTY_COMPOSE, "goa 2022?"), "2022"))).toEqual(["Goa"]);
+  });
+  it("removing a sure chip leaves another chip's hedge alone", () => {
+    expect(labels(remove(setText(EMPTY_COMPOSE, "maybe goa 2022"), "2022"))).toEqual(["~Goa"]);
+  });
+  it("the Ask title drops a removed word and keeps the rest of the sentence", () => {
+    const st = remove(setText(EMPTY_COMPOSE, "goa in december with mom"), "Goa");
+    expect(enteredText(st, derive(st, pl))).toBe("in december with mom");
   });
 });
 

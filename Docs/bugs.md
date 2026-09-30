@@ -6,6 +6,9 @@
 6. (found while fixing 3) A chip's Sure / Maybe / Remove menu, opened from Ask's bottom pill, appeared below the screen.
 8. (after the first fixes) In Chrome on the iPhone (not Safari), the Classic search bar is hidden under Chrome's address bar.
 9. (request) In Pinpoint's Ask bar, keep the whole sentence and tile up the important words ("Goa in December").
+10. (request) Keep Ask Photos on by default.
+11. In Ask, "goa in december with mom": remove Mom, type "mom" again: it doesn't become a chip.
+12. (found by the tests) Clear in Ask's bottom bar did nothing on the first tap.
 7. (request) The results page's three dots should open the app's menu, with a switch to turn Pinpoint off (and on). Screenshots: `c.png` (Classic), `ss/4-11(when gemini search is on)/n.png` (Ask).
 
 ## Status (1 Oct 2026, P7)
@@ -21,3 +24,6 @@
 | 7 | — | The ⋯ menu per mode, with Pinpoint · Labs at the top | `e8-phone` "results ⋯ menu" |
 | 8 | Chrome's toolbars leave the visible area starting below the layout's top; the headers were pinned at the layout's top | Headers pinned at the top of what's visible (`--vvtop`); `?debug=viewport` readout to diagnose on the phone | `e8-phone` PH13 (simulated); **needs your iPhone in Chrome** |
 | 9 | — | Ask bar: sentence with chips in place; hedges left to the ~ chip | `e8-phone` PH14 |
+| 10 | — | Ask on by default (`?ask=0` for Classic); `/test` stays Classic | the suite, with Classic suites opening `?ask=0`; walkthrough in Ask |
+| 11 | The parser merged the new "mom" into the removed one | Removal blanks the removed chip's words before re-reading | unit tests (parse), `e8-phone` |
+| 12 | The bar shrank on blur, mid-tap | Presses in the bar keep the text box focused | `e8-phone` (Clear and chips in Ask's bar) |

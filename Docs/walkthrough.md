@@ -25,11 +25,11 @@ The script for showing Pinpoint to Google Photos executives, in the Myntra MVP's
 
 ### 1. The app as it is (30 s)
 Photos tab: Riya's library (462 photos, documents and screenshots, 2019–2025). Tap 🔍, type **`goa sunset 2022`**, search.
-- On screen: the real no-results page, **"Try searching for a similar word"**.
+- On screen (the app opens in Ask Photos): **"I couldn't find any photos with sunsets in Goa from 2022. Try describing it differently."** In Classic (`?ask=0`, or the Gemini toggle off) it's the real no-results page, **"Try searching for a similar word"**.
 - Say: *"She's sure it was Goa, a sunset, and 2022. One detail is wrong, and search can't tell her which."*
 
 ### 2. The reveal: same words, now helped (60 s)
-Turn Pinpoint on: avatar → Google Photos settings → Preferences → Gemini features in Photos → **Pinpoint · Labs**. (Or, in presenter mode, the **Pinpoint** radio.) Back to search; the words are still there.
+Turn Pinpoint on: tap **⋯** on the results → **Pinpoint · Labs** (one tap, where the results are). Or avatar → Google Photos settings → Preferences → Gemini features in Photos → **Pinpoint · Labs**, or in presenter mode the **Pinpoint** radio. Back to search; the words are still there.
 - On screen: chips **Goa · sunset · 2022**, **"No photos match all of these"**, and the Rescue card: **"Without “2022”, there are 6 photos — all from Dec 2021."**
 - Tap **Make “2022” a maybe** → the chip turns dashed, **~2022** → **Show 6 photos** → the sunset is on the first screen.
 - Say: *"It names the detail most likely wrong and fixes it in one tap. Every number is computed from her library, live."*

@@ -18,6 +18,7 @@ import { applyRescue, type RescueAction } from "../engine/rescue";
 import type { PreparedLibrary } from "../engine/index";
 import type { Term } from "../engine/types";
 import { mergeAI, type AIResult } from "./ai";
+import { PRE_HEDGES } from "../engine/parseLocal";
 
 /** An AI reading of one exact text, taken when `edits` manual edits had been made (D17). */
 export type AIParse = AIResult & { text: string; edits: number; model: string; ms: number };
@@ -50,13 +51,22 @@ export type Derived = Query & {
 export function derive(state: ComposeState, pl: PreparedLibrary): Derived {
   const local = resolveQuery(state.rawText, pl);
   // The AI's reading applies only to the exact text it read.
-  const q = state.ai && state.ai.text.trim() === state.rawText.trim() ? mergeAI(local, state.ai, state.rawText) : local;
+  const ai = !!state.ai && state.ai.text.trim() === state.rawText.trim();
+  const first = ai ? mergeAI(local, state.ai!, state.rawText) : local;
+  // A removed chip's words are blanked (offsets kept), with any hedge that pointed at it, and the
+  // text is read again: so the same word typed again later is a new chip, and no "maybe" can move
+  // onto the next word (edgecase §10A.4). With an AI reading the text is unchanged, so it applies as is.
+  const removed = first.terms.flatMap((t, i) => (state.overrides[t.id]?.removed ? [{ ...first.spans[i], maybe: t.certainty === "maybe" }] : []));
+  const q = !ai && removed.length ? resolveQuery(blank(state.rawText, removed), pl) : first;
   const typed: Derived["typed"] = [];
-  const edited: Derived["edited"] = [];
+  const edited: Derived["edited"] = removed.map(({ start, end }) => ({ start, end, text: null }));
   q.terms.forEach((t, i) => {
     const o = state.overrides[t.id];
     const { start, end } = q.spans[i];
-    if (o?.removed) return void edited.push({ start, end, text: null });
+    if (o?.removed) {
+      if (q === first) return; // hidden where it was (listed in `edited` above)
+      return void typed.push({ term: t, start, end }); // typed again after it was removed: a new chip
+    }
     if (o?.term && o.term.id !== t.id) edited.push({ start, end, text: o.term.label });
     typed.push({ term: o?.term ?? t, start, end });
   });
@@ -71,6 +81,25 @@ export function derive(state: ComposeState, pl: PreparedLibrary): Derived {
     hasText: state.rawText.trim().length > 0,
     edited,
   };
+}
+
+const HEDGE = `(?:${[...PRE_HEDGES, "i think"].join("|")})`;
+
+/** Replace each removed chip's words, and a hedge that pointed at a maybe chip, with spaces. */
+function blank(text: string, spans: { start: number; end: number; maybe: boolean }[]): string {
+  const chars = text.split("");
+  const clear = (from: number, to: number) => {
+    for (let i = from; i < to; i++) chars[i] = " ";
+  };
+  for (const { start, end, maybe } of spans) {
+    clear(start, end);
+    if (!maybe) continue;
+    const before = new RegExp(`(?:^|\\s)(${HEDGE}\\s+|~)$`, "i").exec(text.slice(0, start));
+    if (before) clear(start - before[1].length, start);
+    const after = new RegExp(`^(\\s*\\?|\\s+${HEDGE}\\s*$)`, "i").exec(text.slice(end));
+    if (after) clear(end, end + after[1].length);
+  }
+  return chars.join("");
 }
 
 /**

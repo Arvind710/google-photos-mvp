@@ -3,7 +3,7 @@
 /**
  * Session state (architecture §10): only what the user did. Everything else
  * (results, counts, hints) is derived by the engine. Resets on reload, except
- * the flags carried in the URL (?v= version, ?explore=1, ?ask=1), so a refresh
+ * the flags carried in the URL (?v= version, ?explore=1, ?ask=0), so a refresh
  * is always a safe recovery move (edgecase §11).
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, type ReactNode } from "react";
@@ -105,7 +105,7 @@ function reducer(state: State, action: Action): State {
 }
 
 /**
- * An internal link that keeps the demo flags (?v=pinpoint, ?explore=1, ?ask=1),
+ * An internal link that keeps the demo flags (?v=pinpoint, ?explore=1, ?ask=0),
  * so a full reload anywhere (a refresh, or Next reloading after a deploy)
  * lands in the same version (edgecase §11).
  */
@@ -114,7 +114,8 @@ export function flagged(path: string, s: Pick<State, "version" | "explore" | "as
   const params = new URLSearchParams(query);
   if (s.version === "pinpoint") params.set("v", "pinpoint");
   if (s.explore) params.set("explore", "1");
-  if (s.ask) params.set("ask", "1");
+  // Ask is on by default in the app (PM, P7), so the URL records only Classic.
+  if (!s.ask) params.set("ask", "0");
   const q = params.toString().replace(/\+/g, "%20");
   return q ? `${base}?${q}` : base;
 }
@@ -153,7 +154,9 @@ function writeParam(name: string, value: string | null) {
  * (criterion 12), and each task attempt starts from a clean search.
  */
 export function AppStoreProvider({ children, isolated = false, start }: { children: ReactNode; isolated?: boolean; start?: Partial<State> }) {
-  const [state, dispatch] = useReducer(reducer, { ...initial, ...start });
+  // The app starts in Ask (its default, so a cold load doesn't flash Classic); task mode's
+  // isolated stores start in Classic (D24) unless `start` says otherwise.
+  const [state, dispatch] = useReducer(reducer, { ...initial, ask: !isolated, askConsented: !isolated, ...start });
 
   useEffect(() => {
     if (isolated) return;
@@ -162,7 +165,9 @@ export function AppStoreProvider({ children, isolated = false, start }: { childr
       type: "hydrate",
       version: p.get("v") === "pinpoint" ? "pinpoint" : "today",
       explore: p.get("explore") === "1",
-      ask: p.get("ask") === "1",
+      // Ask Photos is on unless the URL says Classic (PM, P7). Riya has Gemini on, so no consent
+      // sheet; a page opened in Classic (?ask=0) shows it on the first switch-on, as the app does.
+      ask: p.get("ask") !== "0",
       hood: p.get("hood") === "1",
     });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -191,11 +196,11 @@ export function AppStoreProvider({ children, isolated = false, start }: { childr
         dispatch({ type: "setVersion", version });
       },
       setAsk: (ask) => {
-        param("ask", ask ? "1" : null);
+        param("ask", ask ? null : "0");
         dispatch({ type: "setAsk", ask });
       },
       consentAsk: () => {
-        param("ask", "1");
+        param("ask", null);
         dispatch({ type: "consentAsk" });
       },
       openViewer: (ids, index) => dispatch({ type: "openViewer", ids, index }),

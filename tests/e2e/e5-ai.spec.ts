@@ -1,4 +1,5 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
+import { classic } from "./classic";
 
 /**
  * Eval E5 (P5b): the AI parser in the browser, against a stubbed /api/parse
@@ -11,7 +12,7 @@ const answer = (terms: unknown[], unmatched: string[] = []) => ({ ok: true, mode
 const term = (facet: string, values: string[], label: string, certainty = "sure") => ({ id: `${facet}:${values.join("|")}`, facet, values, certainty, label, origin: "ai" });
 
 async function open(page: Page, url: string) {
-  await page.goto(url);
+  await page.goto(classic(url));
   await page.waitForLoadState("networkidle");
 }
 const chips = (page: Page) => page.getByTestId("token-input").locator("[data-chip]");

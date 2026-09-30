@@ -106,7 +106,9 @@ export function TokenInput({
     // Ask mode keeps the sentence (edgecase §10A.4): the words between chips ("Goa in December")
     // stay as text; hedge words don't, since the dashed "~" chip already says them.
     if (ask) {
-      const covered = [...shown.typed.map((t) => [t.start, t.end]), ...found.map((u) => [u.start, u.end])].sort((a, b) => a[0] - b[0]);
+      // Removed chips' words are gone from the sentence too.
+      const gone = shown.edited.filter((e) => e.text === null).map((e) => [e.start, e.end]);
+      const covered = [...shown.typed.map((t) => [t.start, t.end]), ...found.map((u) => [u.start, u.end]), ...gone].sort((a, b) => a[0] - b[0]);
       let from = 0;
       for (const [start, end] of [...covered, [at, at]]) {
         if (start > from) {
@@ -163,6 +165,10 @@ export function TokenInput({
         onSubmit();
       }}
       data-testid="token-input"
+      // A press on a chip or Clear keeps the text box focused. If it took focus, the wrapping bar
+      // would drop its caret line and shrink mid-tap (anchored at the bottom in Ask mode, so
+      // everything in it moves down) and the tap would miss (the P6 lost-tap bug, in the bar).
+      onMouseDown={(e) => e.target !== input.current && e.preventDefault()}
     >
       {ask ? (
         <span className="shrink-0 text-text-primary" data-glyph="ask">

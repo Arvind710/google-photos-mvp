@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { classic } from "./classic";
 
 /**
  * Eval E7 · phone (evals.md §7.7.1, edgecase.md §10A): the keyboard, the two
@@ -142,7 +143,7 @@ test.describe("E7 · phone: keyboard and viewport", () => {
   });
 
   test("PH6: typing on Pinpoint's classic results keeps the bar where it is while the grid shrinks", async ({ page }) => {
-    await page.goto("/search?q=riya&v=pinpoint");
+    await page.goto(classic("/search?q=riya&v=pinpoint"));
     await expect(page.getByTestId("results")).toBeVisible();
     const input = page.getByTestId("search-input");
     await input.focus();
@@ -156,7 +157,7 @@ test.describe("E7 · phone: keyboard and viewport", () => {
   });
 
   test("PH9: a touch tap right after typing lands (Haldi), with the keyboard open", async ({ page }) => {
-    await page.goto("/search?v=pinpoint");
+    await page.goto(classic("/search?v=pinpoint"));
     await page.waitForLoadState("networkidle");
     const input = page.getByTestId("search-input");
     await input.tap();
@@ -168,7 +169,7 @@ test.describe("E7 · phone: keyboard and viewport", () => {
 
   test("PH13: when the view is panned (iOS Chrome's toolbars, the keyboard), the Classic search bar stays on screen", async ({ page }) => {
     for (const url of ["/search", "/search?v=pinpoint", "/search?q=cake&v=pinpoint", "/search?q=cake"]) {
-      await page.goto(url);
+      await page.goto(classic(url));
       await page.waitForLoadState("networkidle");
       const input = page.getByTestId("search-input").first();
       if (await input.count()) await input.focus();
@@ -184,7 +185,7 @@ test.describe("E7 · phone: keyboard and viewport", () => {
   test.describe("PH12: iPhone SE", () => {
     test.use({ viewport: { width: 375, height: 667 } });
     test("with the keyboard open, the status line and first hint are above it", async ({ page }) => {
-      await page.goto("/search?v=pinpoint");
+      await page.goto(classic("/search?v=pinpoint"));
       await page.waitForLoadState("networkidle");
       const input = page.getByTestId("search-input");
       await input.focus();
@@ -203,7 +204,7 @@ test.describe("E7 · phone: Ask mode's words and title", () => {
   test.use({ viewport: { width: 402, height: 874 } });
 
   test("PH7: Ask bars say 'Search or ask' / 'Search or follow up' with the sparkle glyph; Classic keeps its own", async ({ page }) => {
-    await page.goto("/search?v=pinpoint");
+    await page.goto(classic("/search?v=pinpoint"));
     await expect(page.getByPlaceholder("Search your photos")).toBeVisible();
     await expect(page.getByTestId("token-input").locator('[data-glyph="search"]')).toBeVisible();
 
@@ -257,10 +258,24 @@ test.describe("E7 · phone: Ask mode's words and title", () => {
     await expect(page.getByTestId("ask-title")).toHaveText("Goa maybe 2022");
     await expect(page.getByTestId("token-input").locator("[data-chip], [data-sentence]")).toHaveText(["Goa", "~2022"]);
 
-    await page.goto("/search?v=pinpoint");
+    await page.goto(classic("/search?v=pinpoint"));
     await page.getByTestId("search-input").pressSequentially("goa in december ");
     await expect(page.getByTestId("token-input").locator("[data-sentence]")).toHaveCount(0);
     await expect(page.getByTestId("token-input").locator("[data-chip]")).toHaveText(["Goa", "December"]);
+  });
+
+  test("Clear and chips in Ask's bottom bar take one tap (the bar doesn't shrink mid-tap)", async ({ page }) => {
+    await page.goto("/search?v=pinpoint&ask=1");
+    await page.waitForLoadState("networkidle");
+    const bar = page.getByTestId("token-input");
+    const input = page.getByTestId("search-input");
+    await input.pressSequentially("goa sunset 2022 ");
+    await bar.locator("[data-chip]").first().click();
+    await expect(page.getByTestId("chip-popover")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await bar.getByRole("button", { name: "Clear" }).click();
+    await expect(bar.locator("[data-chip]")).toHaveCount(0);
+    await expect(input).toHaveValue("");
   });
 
   test("the viewport readout shows only with ?debug=viewport", async ({ page }) => {
@@ -283,7 +298,7 @@ test.describe("E7 · phone: the viewer's info sheet follows the finger (PH10)", 
   test.use({ viewport: { width: 402, height: 874 } });
 
   async function openViewer(page: Page) {
-    await page.goto("/search?q=goa%20sunset");
+    await page.goto(classic("/search?q=goa%20sunset"));
     await page.locator('[data-section="best"] [data-item]').first().click();
     await expect(page.getByTestId("viewer")).toBeVisible();
     const vb = (await page.getByTestId("viewer").boundingBox())!;
@@ -351,7 +366,7 @@ test.describe("The results ⋯ menu: Pinpoint on and off where the results are",
   test.use({ viewport: { width: 402, height: 874 } });
 
   test("Classic: the app's rows (Docs/c.png) plus Pinpoint; switching it on is the reveal", async ({ page }) => {
-    await page.goto("/search?q=goa%20sunset%202022");
+    await page.goto(classic("/search?q=goa%20sunset%202022"));
     await expect(page.getByText("Try searching for a similar word")).toBeVisible();
     await page.getByRole("button", { name: "More options" }).click();
     const menu = page.getByTestId("results-menu");
@@ -365,7 +380,7 @@ test.describe("The results ⋯ menu: Pinpoint on and off where the results are",
   });
 
   test("Pinpoint: switching off keeps the words, including ones refined on the results page", async ({ page }) => {
-    await page.goto("/search?q=cake&v=pinpoint");
+    await page.goto(classic("/search?q=cake&v=pinpoint"));
     await expect(page.getByTestId("pinpoint-refine")).toBeVisible();
     await page.getByTestId("search-input").focus();
     await page.keyboard.type(" aarav");

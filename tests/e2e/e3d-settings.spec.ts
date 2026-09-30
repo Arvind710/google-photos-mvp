@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { classic } from "./classic";
 
 /** Eval E3 (P3d): the path to the Pinpoint · Labs switch, against reference-capture.md §8 and D28. */
 test.describe("E3 · Account sheet and settings", () => {
@@ -51,7 +52,7 @@ test.describe("E3 · Account sheet and settings", () => {
   });
 
   test("the Ask Photos switch asks for consent once and turns Ask mode on", async ({ page }) => {
-    await page.goto("/settings/gemini");
+    await page.goto(classic("/settings/gemini"));
     await page.waitForLoadState("networkidle");
     await page.getByTestId("switch-ask").click();
     await expect(page.getByTestId("gemini-consent")).toBeVisible();
