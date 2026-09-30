@@ -24,6 +24,8 @@ async function noLeak(page: Page) {
   // matter: testers get a link on a host without the word, DECISIONS P6.)
   const url = new URL(page.url());
   expect(url.pathname + url.search).not.toMatch(/pinpoint|v=|explore/i);
+  // Testers get the neutral host (photo-search-study.vercel.app); run with it as EVAL_BASE_URL to check the whole URL.
+  if (process.env.EVAL_BASE_URL?.includes("photo-search-study")) expect(url.host).not.toMatch(/pinpoint/i);
 }
 
 async function start(page: Page, p: number) {

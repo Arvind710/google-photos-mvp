@@ -74,7 +74,7 @@ The PM approved (30 Sep) exporting claude-in-chrome GIFs of the demo-critical pa
 
 - ~~iOS screenshots~~: received 30 Sep (iPhone 17, `Docs/ss/`, transcribed in `Docs/reference-capture.md`).
 - ~~Contact-sheet review~~: approved 1 Oct; the library is real (P5b).
-- Google Apps Script deploy for `LOG_WEBHOOK_URL`: `scripts/webhook/Code.gs` (steps in its header). Until then the thank-you download is the only channel.
-- A neutral tester host: `google-photos-pinpoint.vercel.app` shows "pinpoint" in the address bar (criterion 12). Proposed: a Vercel alias for testers only.
+- ~~Webhook~~: live 1 Oct (Apps Script on the PM's Sheet "Pinpoint sessions"; `LOG_WEBHOOK_URL` in Vercel Production).
+- ~~Neutral tester host~~: **testers use https://photo-search-study.vercel.app/test?p=<n>** (same project; the demo URL is unchanged).
 - A pilot session on an iPhone before the first tester (evals §8.5).
 - Recruiting at least 3 Assisted Typers for 4–6 Oct.
