@@ -63,7 +63,7 @@ export function Viewer({ actions }: { actions?: (itemId: string) => React.ReactN
 
   const light = chrome && !info;
   return (
-    <div className={`fixed inset-0 z-50 flex flex-col ${light ? "bg-surface" : "bg-viewer"}`} role="dialog" aria-label="Photo viewer" data-testid="viewer">
+    <div className={`fixed inset-0 z-50 flex flex-col ${light ? "bg-surface" : "bg-viewer"}`} role="dialog" aria-label="Photo viewer" data-testid="viewer" data-status-ink={light ? undefined : "light"}>
       {/* Top bar */}
       <div className={`z-10 flex items-center justify-between px-[8px] transition-opacity ${chrome ? "opacity-100" : "pointer-events-none opacity-0"}`} style={{ paddingTop: "var(--safe-top)", height: "calc(var(--safe-top) + 56px)" }}>
         <button type="button" aria-label="Back" onClick={closeViewer} className="grid h-[44px] w-[44px] place-items-center text-text-primary">

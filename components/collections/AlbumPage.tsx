@@ -2,6 +2,7 @@
 
 import { Oswald } from "next/font/google";
 import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { AddToAlbumIcon, BackIcon, MoreIcon, PencilIcon, ShareIcon } from "@/components/icons";
 import { RoundButton } from "@/components/shell/RoundButton";
 import { Viewer } from "@/components/viewer/Viewer";
@@ -26,9 +27,21 @@ export function AlbumPage({ id }: { id: string }) {
   const oldest = items[items.length - 1];
   const newest = items[0];
   const cover = items.find((it) => it.thumb === album.cover) ?? newest;
+  // The status bar is white while it sits over the cover photo, dark once the grid is under it.
+  const coverRef = useRef<HTMLDivElement>(null);
+  const [overCover, setOverCover] = useState(true);
+  useEffect(() => {
+    const update = () => {
+      const el = coverRef.current;
+      const top = el?.closest(".device-viewport")?.getBoundingClientRect().top ?? 0;
+      if (el) setOverCover(el.getBoundingClientRect().bottom - top > 54);
+    };
+    document.addEventListener("scroll", update, { capture: true, passive: true });
+    return () => document.removeEventListener("scroll", update, { capture: true });
+  }, []);
   return (
-    <main className="min-h-full bg-surface" data-testid="album">
-      <div className="relative h-[574px] overflow-hidden bg-viewer">
+    <main className="min-h-full bg-surface" data-testid="album" data-status-ink={overCover ? "light" : undefined}>
+      <div ref={coverRef} className="relative h-[574px] overflow-hidden bg-viewer">
         {/* eslint-disable-next-line @next/next/no-img-element -- full-size static image */}
         <img src={cover.src} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[var(--photo-dim)]" />

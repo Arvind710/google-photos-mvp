@@ -7,14 +7,14 @@ test.describe("E3 · Account sheet and settings", () => {
   test("avatar → account sheet → settings → preferences → Gemini features", async ({ page }) => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
-    await page.getByRole("button", { name: "Account" }).click();
+    await page.getByRole("link", { name: "Account" }).click();
     const sheet = page.getByTestId("account-sheet");
     await expect(sheet).toBeVisible();
     await expect(sheet).toContainText("Riya Sharma");
     await sheet.getByRole("button", { name: "Done" }).click();
     await expect(sheet).toHaveCount(0);
 
-    await page.getByRole("button", { name: "Account" }).click();
+    await page.getByRole("link", { name: "Account" }).click();
     await page.getByTestId("row-settings").click();
     await expect(page.getByRole("heading", { name: "Settings" })).toBeVisible();
     await page.getByTestId("row-preferences").click();
@@ -22,6 +22,17 @@ test.describe("E3 · Account sheet and settings", () => {
     await page.getByTestId("row-gemini").click();
     await expect(page.getByRole("heading", { name: "Gemini features in Photos" })).toBeVisible();
     await expect(page.getByTestId("pinpoint-row")).toContainText("Help finding photos you only partly remember");
+  });
+
+  test("the sheet is URL-driven, so a tap before hydration isn't lost", async ({ page }) => {
+    // The avatar is a real link: a cold-load tap navigates to ?account=1 even before React is live.
+    await expect(page.goto("/?account=1")).resolves.toBeTruthy();
+    const sheet = page.getByTestId("account-sheet");
+    await expect(sheet).toBeVisible();
+    await sheet.getByRole("button", { name: "Done" }).click();
+    await expect(sheet).toHaveCount(0);
+    await expect(page).not.toHaveURL(/account=1/);
+    await expect(page.getByRole("link", { name: "Account" })).toHaveAttribute("href", "/?account=1");
   });
 
   test("the Pinpoint switch flips the version and survives navigation", async ({ page }) => {

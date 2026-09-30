@@ -5,7 +5,7 @@ import { QrHandoff } from "./QrHandoff";
  * Desktop framing (`architectureplan.md` §14.3), carried over from the Myntra MVP.
  *
  * Under 640px the app is full-bleed: it *is* the phone. At 640px and above it
- * becomes a 390×844 frame on a neutral ground, so a laptop on a projector shows
+ * becomes a 402×874 frame (iPhone 17, D29) on a neutral ground, so a laptop on a projector shows
  * a phone rather than a stretched web page.
  *
  * Rotation is refused rather than reflowed (`edgecase.md` §9). Google Photos'

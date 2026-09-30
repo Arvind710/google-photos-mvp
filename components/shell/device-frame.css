@@ -80,6 +80,12 @@
     --safe-bottom: 21px;
   }
 
+  /* Over a dark screen (the viewer on black) the drawn status bar turns white,
+     as iOS does. A page opts in with data-status-ink="light". */
+  .device-viewport:has([data-status-ink="light"]) .frame-status-bar {
+    color: var(--on-primary);
+  }
+
   .frame-status-bar {
     display: flex;
     position: absolute;

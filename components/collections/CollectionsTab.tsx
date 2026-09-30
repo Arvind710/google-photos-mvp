@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { Suspense, useState, type ReactNode } from "react";
 import {
   AddIcon, ArchiveIcon, ArrowForwardIcon, BinIcon, ChevronRightIcon, ExpandLessIcon, LockIcon, MomentsIcon, PlayIcon,
   ScheduleIcon, ScreenshotIcon, SparklesIcon, StarIcon, StickerIcon, SwapVertIcon,
 } from "@/components/icons";
-import { AccountSheet } from "@/components/settings/AccountSheet";
+import { AccountFromUrl } from "@/components/settings/AccountSheet";
 import { PhotosHeader } from "@/components/shell/PhotosHeader";
 import { TabBar } from "@/components/shell/TabBar";
 import { TopFade } from "@/components/shell/TopFade";
@@ -20,11 +20,10 @@ import { useApp } from "@/lib/store/AppStore";
  * viewer. Pinned, Wardrobe and the rest of Other collections are drawn, inert.
  */
 export function CollectionsTab() {
-  const [account, setAccount] = useState(false);
   const { openViewer } = useApp();
   return (
     <main className="min-h-full bg-surface" style={{ paddingBottom: "calc(var(--safe-bottom) + 90px)" }} data-testid="collections">
-      <PhotosHeader onAvatar={() => setAccount(true)} />
+      <PhotosHeader accountHref="/collections?account=1" />
 
       <div className="flex items-center justify-between px-[36px] pb-[14px] pt-[8px]">
         <h2 className="text-[17px] text-text-primary">Pinned</h2>
@@ -117,7 +116,9 @@ export function CollectionsTab() {
       <TopFade />
       <TabBar />
       <Viewer />
-      {account && <AccountSheet onClose={() => setAccount(false)} />}
+      <Suspense fallback={null}>
+        <AccountFromUrl />
+      </Suspense>
     </main>
   );
 }

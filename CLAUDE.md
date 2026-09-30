@@ -70,5 +70,6 @@ The PM approved (30 Sep) exporting claude-in-chrome GIFs of the demo-critical pa
 
 ## Waiting on the PM
 
-- iOS screenshots, batch 1 (Photos tab, Search tab: empty / typing / results / no results / Ask bar) by **noon Thu 1 Oct**; batch 2 (viewer, info sheet, account sheet, Collections, filter chips) that evening.
+- ~~iOS screenshots~~: received 30 Sep (iPhone 17, `Docs/ss/`, transcribed in `Docs/reference-capture.md`).
+- Contact-sheet review of the real photos (`scripts/cache/review.html`, local): gates the `--with-photos` rebuild (P5b).
 - Recruiting at least 3 Assisted Typers for 4–6 Oct.

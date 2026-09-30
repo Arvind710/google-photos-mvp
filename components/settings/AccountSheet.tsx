@@ -1,7 +1,22 @@
 "use client";
 
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { BackedUpIcon, CloudIcon, DataShieldIcon, ExpandMoreIcon, HelpIcon, MobileCheckIcon, PencilIcon, SettingsIcon, SyncIcon } from "@/components/icons";
 import { SettingsGroup, SettingsRow } from "./SettingsPage";
+
+/**
+ * Opens the account sheet when the URL says `?account=1`. The avatar is a plain
+ * link to it, so a tap that lands before hydration still opens the sheet once
+ * the page is live (a P3 finding), and the back gesture closes it.
+ * Render inside <Suspense> (useSearchParams).
+ */
+export function AccountFromUrl() {
+  const params = useSearchParams();
+  const router = useRouter();
+  const path = usePathname();
+  if (params.get("account") !== "1") return null;
+  return <AccountSheet onClose={() => router.replace(path, { scroll: false })} />;
+}
 
 /**
  * The account sheet (capture §8, screen 19), opened from the avatar. The
