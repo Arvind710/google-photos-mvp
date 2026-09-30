@@ -165,6 +165,7 @@ test.describe("E4 · Pinpoint", () => {
 
   for (const [fault, text] of [["engine", "hawa mahal"], ["hints", "cake"], ["rescue", "goa sunset 2022"]] as const) {
     test(`error injection (evals §7.4): a '${fault}' fault leaves plain search working, one warning, no error`, async ({ page }) => {
+      test.skip(!!process.env.EVAL_BASE_URL, "faults are never honoured on the production deployment");
       await page.addInitScript((f) => (window.__PINPOINT_FAULT__ = f), fault);
       const errors: string[] = [];
       const warnings: string[] = [];

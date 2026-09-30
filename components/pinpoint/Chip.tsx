@@ -30,11 +30,11 @@ export function Chip({ term, selected, onTap, onRemove }: { term: Term; selected
         aria-pressed={selected || undefined}
         data-chip={term.id}
         data-certainty={term.certainty}
-        className={`flex h-[32px] items-center gap-[4px] whitespace-nowrap rounded-[10px] px-[9px] text-[15px] text-on-tonal ${
+        className={`flex h-[32px] items-center gap-[3px] whitespace-nowrap rounded-[10px] px-[8px] text-[15px] text-on-tonal ${
           maybe ? "border-[1.5px] border-dashed border-[var(--chip-maybe-border)] bg-surface italic" : "border border-[var(--chip-sure-border)] bg-tonal"
         } ${selected ? "outline-2 outline-offset-1 outline-primary" : ""}`}
       >
-        <FacetIcon facet={term.facet} />
+        <FacetIcon facet={term.facet} size={16} />
         <span>
           {maybe && "~"}
           {term.label}

@@ -29,6 +29,7 @@ export function TokenInput({
   onSubmit,
   autoFocus = false,
   fewer = false,
+  wrap = false,
   className = "",
 }: {
   pp: PP;
@@ -36,6 +37,8 @@ export function TokenInput({
   autoFocus?: boolean;
   /** Rescue found no single culprit: every chip gets a visible ✕ (spec §9.7.7). */
   fewer?: boolean;
+  /** Compose: the bar grows onto more lines so every chip stays readable. Results: one line (D26's layout). */
+  wrap?: boolean;
   className?: string;
 }) {
   const { compose, derived, actions } = pp;
@@ -72,10 +75,17 @@ export function TokenInput({
     return () => clearTimeout(timer);
   });
 
-  // Keep the caret in view as chips accumulate.
+  // One-line mode: while typing, or when a chip is added, keep the end in view;
+  // otherwise show the first chips. A soft fade marks whichever edge has more.
+  const added = compose.added.length;
+  const lastAdded = useRef(added);
   useEffect(() => {
-    if (strip.current) strip.current.scrollLeft = strip.current.scrollWidth;
-  }, [raw, compose.added.length]);
+    const el = strip.current;
+    if (!el || wrap) return;
+    if (document.activeElement === input.current || added > lastAdded.current) el.scrollLeft = el.scrollWidth;
+    lastAdded.current = added;
+    fadeEdges(el);
+  }, [raw, added, wrap]);
 
   // What's drawn before the caret: the committed text, parsed on its own, so a
   // chip doesn't change under the word still being typed.
@@ -124,7 +134,7 @@ export function TokenInput({
   return (
     <form
       role="search"
-      className={`glass flex h-[48px] min-w-0 items-center gap-[8px] rounded-full pl-[14px] pr-[8px] ${className}`}
+      className={`glass flex min-w-0 items-center gap-[8px] pl-[14px] pr-[8px] ${wrap ? "min-h-[48px] rounded-[24px] py-[4px]" : "h-[48px] rounded-full"} ${className}`}
       onSubmit={(e) => {
         e.preventDefault();
         write(raw, true);
@@ -133,12 +143,12 @@ export function TokenInput({
       }}
       data-testid="token-input"
     >
-      <SearchIcon size={24} className="shrink-0 text-text-primary" />
+      {(wrap || items.length === 0) && <SearchIcon size={24} className="shrink-0 text-text-primary" />}
       <div
         ref={strip}
-        className="no-scrollbar flex min-w-0 flex-1 items-center gap-[6px] overflow-x-auto data-[scrolled=true]:[mask-image:linear-gradient(to_right,transparent,black_18px)]"
+        className={`no-scrollbar flex min-w-0 flex-1 items-center gap-[5px] ${wrap ? "flex-wrap" : "overflow-x-auto"}`}
         onClick={() => input.current?.focus()}
-        onScroll={(e) => (e.currentTarget.dataset.scrolled = String(e.currentTarget.scrollLeft > 0))}
+        onScroll={(e) => fadeEdges(e.currentTarget)}
       >
         {items.map((it) =>
           it.kind === "chip" ? (
@@ -174,7 +184,7 @@ export function TokenInput({
           autoCapitalize="off"
           spellCheck={false}
           enterKeyHint="search"
-          className={`h-[40px] flex-1 bg-transparent ${empty ? "min-w-[120px]" : "min-w-[28px] focus:min-w-[96px]"} text-[17px] text-text-primary outline-none placeholder:text-text-placeholder`}
+          className={`h-[40px] flex-1 bg-transparent ${empty ? "min-w-[120px]" : wrap ? "min-w-[48px]" : "min-w-[12px] focus:min-w-[96px]"} text-[17px] text-text-primary outline-none placeholder:text-text-placeholder`}
           data-testid="search-input"
         />
       </div>
@@ -195,4 +205,11 @@ export function TokenInput({
       {popover && <ChipPopover term={popover.term} anchor={popover.anchor} onPick={(c) => pick(popover.term, c)} onClose={() => setPopover(null)} />}
     </form>
   );
+}
+
+/** Fade the edge(s) of the one-line chip strip that have more chips beyond them. */
+function fadeEdges(el: HTMLElement) {
+  const left = el.scrollLeft > 0;
+  const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
+  el.style.maskImage = left || right ? `linear-gradient(to right, ${left ? "transparent, black 18px" : "black"}, ${right ? "black calc(100% - 18px), transparent" : "black"})` : "";
 }

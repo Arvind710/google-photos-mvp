@@ -452,7 +452,7 @@ function PinpointSheet({ pp }: { pp: PP }) {
     addRecent(text);
     router.push(resultsUrl(text));
   };
-  const input = <TokenInput pp={pp} onSubmit={show} autoFocus fewer={pp.result.rescue?.kind === "fewer"} className={ask ? "h-[56px] flex-1" : "flex-1"} />;
+  const input = <TokenInput pp={pp} onSubmit={show} autoFocus wrap fewer={pp.result.rescue?.kind === "fewer"} className={ask ? "min-h-[56px] flex-1" : "flex-1"} />;
   const panel = <PinpointPanel pp={pp} onShow={show} onMore={() => setMore(true)} />;
 
   return (
@@ -464,7 +464,7 @@ function PinpointSheet({ pp }: { pp: PP }) {
           </RoundButton>
         </div>
       ) : (
-        <div className="sticky top-0 z-20 flex items-center gap-[10px] bg-surface px-[16px] pb-[6px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
+        <div className="sticky top-0 z-20 flex items-start gap-[10px] bg-surface px-[16px] pb-[6px]" style={{ paddingTop: "calc(var(--safe-top) + 8px)" }}>
           {input}
           <RoundButton label="Close search" onClick={() => router.push("/")}>
             <CloseIcon size={26} />
