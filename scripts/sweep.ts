@@ -1,7 +1,7 @@
 /**
  * The query sweep (evals.md §5.5) → evals/sweep.md, committed on purpose.
  *
- * Every Assisted Typer query from the survey (analysis.md appendix), the
+ * Every Assisted Typer query from the survey (survey), the
  * Fluent-Describer anchors, every task query with natural variants — including
  * those where Today's search already succeeds (evals.md A6) — the explore
  * examples, the edge cases and a set of "executive curiosity" queries, each
@@ -27,7 +27,7 @@ type Section = { title: string; note?: string; queries: (string | [string, strin
 
 const SECTIONS: Section[] = [
   {
-    title: "Assisted Typers' real first searches (analysis.md appendix)",
+    title: "Assisted Typers' first searches (from the survey)",
     note: "Verbatim from the survey. Each row shows what Pinpoint would have said to that person.",
     queries: [
       "goa beach 2022", "cake", "the photo rohan sent me of us at the airport", "bill", "manali december 2022", "cafe goa",

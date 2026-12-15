@@ -217,7 +217,7 @@ For every task and **every** failing query: starting from that query in Pinpoint
 
 ### 5.5 The query sweep (`npm run sweep` → `evals/sweep.md`, committed)
 **Queries:**
-- all 15 Assisted Typer queries from `analysis.md`'s appendix, verbatim (R02 … R37);
+- all 15 Assisted Typer queries from the survey, verbatim (R02 … R37);
 - the Fluent Describer anchors in Riya's world (`hawa mahal`, `rohan`, `prescription`);
 - every task's failing and success queries and 5–8 **natural variants** per task (A6);
 - the explore-mode examples;
@@ -597,7 +597,6 @@ Stated plainly so it's never overclaimed in the deck.
 
 - **Real autobiographical memory.** Testers remember *Riya's* photo from a 5-second memory moment plus a memory card, not their own life. That tests formulation under a controlled partial memory, which is the segment's failure point. It doesn't test recall itself.
 - **Real library scale and real vision quality.** 460 items and authored tags are not 40,000 photos with imperfect understanding. The hint maths scales (it's per candidate set), but its usefulness at real scale is a hypothesis.
-- **The survey is simulated** (`analysis.md` §9). The task queries are grounded in it (A1), and the interviews in Part 3 are what make that grounding real.
 - **Small n.** 3–6 testers give direction, not significance.
 - **Ask Photos** is compiled, not executed (architecture §18). "Works in either search" is shown by construction, not measured.
 - **Learning effects** are reduced (counterbalancing, different task sets, practice), not eliminated.

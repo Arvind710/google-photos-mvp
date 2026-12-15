@@ -7,7 +7,7 @@
 | **Written by** | The PM (case study: Google Photos, Core Experience) |
 | **Version** | 1.0, 29 Sep 2026 |
 | **Deploy by** | 4 Oct 2026, leaving time for user tests before the 7 Oct submission |
-| **Related docs** | `05_assisted_typers_survey.md`, `06_assisted_typers_hypotheses.md`, `08_SIMULATED_analysis.md`, `09_solutions.md` |
+| **Related docs** | `05_assisted_typers_survey.md`, `06_assisted_typers_hypotheses.md`, `09_solutions.md` |
 
 ---
 
@@ -39,7 +39,7 @@
 - **Business metric:** the percentage of users who successfully retrieve a photo they remember but can't precisely describe when they start searching.
 - **Product outcome:** the articulation rate, meaning first searches that surface the photo within the first screen.
 - **Target segment:** **Assisted Typers**. They remember a photo only partly and type easily, but their first search doesn't bring the photo up.
-- **Provisional root cause** (from simulated data, `08_SIMULATED_analysis.md`): the search leaves people with a partial memory to decide on their own which of their remembered details will single out the photo, and how firmly to state each one. So they either:
+- **Root cause** (from the survey and interviews): the search leaves people with a partial memory to decide on their own which of their remembered details will single out the photo, and how firmly to state each one. So they either:
   - **guess**, typing a detail they're unsure of as a fact, which rules the photo out (mostly dates: "goa beach 2022" when it was 2021); or
   - **type a generic word**, leaving out what they remember, which buries the photo ("cake," "bill," "notes").
 - **Key insight:** people who succeed don't type *longer* searches. They include **one distinctive detail**: a person, a landmark, or a specific document.

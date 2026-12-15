@@ -13,7 +13,7 @@ It's for a product case study (Sept 2026 graduation problem, Google Photos Core 
 3. `Docs/reference-capture.md` (from P3): verified iOS Google Photos facts. **Supersedes any reconstructed value.**
 4. `DECISIONS.md`: every deviation and judgement call. Add to it; never silently deviate.
 
-Research context: `Docs/analysis.md` (simulated survey), `Docs/Sept Problem.pdf`, `Docs/Articulation segmentation- decision tree.pdf`.
+Research context: `Docs/Sept Problem.pdf`, `Docs/Articulation segmentation- decision tree.pdf`.
 The model this follows is the Myntra MVP at `~/Downloads/Myntra Project MVP` (reused: device frame, QR handoff, image fallback, feature boundary, test configs).
 
 ## Where the build stands

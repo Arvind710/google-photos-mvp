@@ -1,7 +1,7 @@
 # architectureplan.md: Pinpoint
 
 Document 1 of 4. Precedes `edgecase.md` → `evals.md` → `implementationplan.md`.
-Sources: `Docs/10_pinpoint_prototype_spec.md` (the spec), `Docs/analysis.md` (the research), the segmentation decision tree, and the Sept Problem brief. The model is the Myntra "Feels Like" MVP (`~/Downloads/Myntra Project MVP`).
+Sources: `Docs/10_pinpoint_prototype_spec.md` (the spec), the segmentation decision tree, and the Sept Problem brief. The model is the Myntra "Feels Like" MVP (`~/Downloads/Myntra Project MVP`).
 
 **How this relates to the spec.** For numbers (thresholds, weights, scores, counts, the shot plan, copy), the spec is normative, and this document doesn't restate them. It points to the spec section instead. Where this document **changes** the spec, it says so, and every change is collected in §20. Where the two disagree and §20 doesn't list the change, the spec wins and the disagreement is a bug in this document.
 
