@@ -2,9 +2,9 @@
 
 **A Google Photos search prototype that helps people turn a vague memory into a search that finds the photo on the first try.**
 
-[Try the live prototype](https://google-photos-pinpoint.vercel.app) · [Watch the walkthrough](https://drive.google.com/file/d/1N68nBTgCEvvslUGaUgADssnxGTmNJCsb/view) · [Read the case study deck](https://assets.nextleap.app/submissions/NL_GooglePhotos-648a4afb-167a-4a36-b634-d65991de1da0.pdf)
+[Try the live prototype](https://google-photos-pinpoint.vercel.app) · [Watch the 1-minute demo](https://arvind710.github.io/google-photos-mvp/Docs/demo/demo.mp4) · [Read the case study deck](https://assets.nextleap.app/submissions/NL_GooglePhotos-648a4afb-167a-4a36-b634-d65991de1da0.pdf)
 
-[![A test session: finding a photo with Pinpoint](pinpoint-p6-task-session.gif)](https://drive.google.com/file/d/1N68nBTgCEvvslUGaUgADssnxGTmNJCsb/view)
+[![Watch the 1-minute demo](Docs/demo/poster.jpg)](https://arvind710.github.io/google-photos-mvp/Docs/demo/demo.mp4)
 
 A concept prototype built for a product case study (NextLeap PM Fellowship, scored 86%, Top Fellow): a Google Photos iOS clone with one new search feature. **Not affiliated with or endorsed by Google.** Photos from Pixabay (plus a few AI-generated images, flagged on /credits); documents are fictional samples.
 
@@ -22,6 +22,8 @@ As you type, before you search:
 - **Check your guess:** when a search finds nothing, Pinpoint shows which detail ruled the photo out and offers to loosen it.
 
 ## What the user test found
+
+![A test session: finding a photo with Pinpoint](pinpoint-p6-task-session.gif)
 
 An A/B usability test: 3 people each searched for 6 photos, 3 with today's search, then 3 with Pinpoint (9 tasks per version). Success targets were fixed before the first tester.
 
