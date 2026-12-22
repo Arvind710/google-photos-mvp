@@ -88,7 +88,7 @@ Stack: Next.js, TypeScript, OpenAI API (gpt-4.1-mini), Vercel, Vitest, Playwrigh
 | The demo | https://google-photos-pinpoint.vercel.app (`?v=pinpoint` opens straight into Pinpoint) |
 | Presenter mode | https://google-photos-pinpoint.vercel.app/search?explore=1 (version switch, "Try:" examples, Under the hood; `&hood=1` opens it) |
 | Testers | https://photo-search-study.vercel.app/test?p=1 (2, 3, … one number per tester) |
-| Results | https://google-photos-pinpoint.vercel.app/dashboard (drop the session files) and the Google Sheet "Pinpoint sessions" |
+| Results | https://google-photos-pinpoint.vercel.app/dashboard (opens on the 3 real test sessions; drop your own session files to replace them) and the [results sheet](https://docs.google.com/spreadsheets/d/1yyQLJDbgP0ApOTcgZnC_pIGdRUxnm11RINVsCIqMTss/edit?gid=1750438334#gid=1750438334) |
 
 The demo script is `Docs/walkthrough.md`; run `npm run walkthrough` before every showing.
 

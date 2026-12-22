@@ -219,6 +219,23 @@ test("the dashboard reproduces every expected number from the five files (and fl
   const csv = readFileSync((await dl.path())!, "utf8").trim().split("\n");
   expect(csv).toHaveLength(1 + 5 * 8);
   expect(csv[0]).toContain("firstScreenSuccess,rankWithin24");
+
+  // "To Sheets" copies the same rows tab-separated and opens a blank sheet.
+  await page.evaluate(() => {
+    const w = window as unknown as { __copied?: string; __opened?: string };
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: async (t: string) => void (w.__copied = t) }, configurable: true });
+    window.open = (u?: string | URL) => ((w.__opened = String(u)), null);
+  });
+  await page.getByTestId("sheets-attempts").click();
+  await expect(page.getByTestId("sheets-status")).toContainText("Attempts copied");
+  const copied = await page.evaluate(() => {
+    const w = window as unknown as { __copied: string; __opened: string };
+    return { __copied: w.__copied, __opened: w.__opened };
+  });
+  const tsv = copied.__copied.trim().split("\n");
+  expect(tsv).toHaveLength(1 + 5 * 8);
+  expect(tsv[0].split("\t").slice(0, 4)).toEqual(csv[0].split(",").slice(0, 4));
+  expect(copied.__opened).toBe("https://sheets.new");
 });
 
 test("the dashboard lists a bad file and a duplicate participant number", async ({ page }, info) => {
@@ -236,4 +253,18 @@ test("the dashboard lists a bad file and a duplicate participant number", async 
   await expect(flags).toContainText("participant number used twice");
   await expect(flags).toContainText("incomplete");
   await expect(page.getByTestId("targets")).toContainText("— (n = 0)");
+});
+
+test("the dashboard opens on the real study, and a drop replaces it", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "desktop tool");
+  await page.goto("/dashboard");
+  await expect(page.getByTestId("study-note")).toBeVisible();
+  await expect(page.getByText("3 files read · 3 sessions")).toBeVisible();
+  await expect(page.getByTestId("dashboard-flags")).toHaveCount(0);
+  // Each task ran with one version only, so the by-task table shows just the rows with data.
+  await expect(page.getByTestId("task-table").locator("tbody tr")).toHaveCount(7);
+  await expect(page.getByTestId("targets")).toContainText("3/3 Pinpoint");
+  await page.getByTestId("dashboard-files").setInputFiles([files[0]]);
+  await expect(page.getByText("1 file read · 1 session")).toBeVisible();
+  await expect(page.getByTestId("study-note")).toHaveCount(0);
 });

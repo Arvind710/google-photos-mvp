@@ -1,0 +1,1969 @@
+{
+ "meta": {
+  "participant": 3,
+  "group": 1,
+  "startedAt": "2026-10-03T18:31:18.035Z",
+  "appVersion": "c3fc8bb",
+  "libraryVersion": "real",
+  "schedule": {
+   "participant": 3,
+   "group": 1,
+   "blocks": [
+    {
+     "block": 1,
+     "condition": "A",
+     "set": "X",
+     "tasks": [
+      "P0",
+      "T2",
+      "T5",
+      "T1"
+     ]
+    },
+    {
+     "block": 2,
+     "condition": "B",
+     "set": "Y",
+     "tasks": [
+      "T4",
+      "T6",
+      "T3",
+      "C1"
+     ]
+    }
+   ]
+  }
+ },
+ "events": [
+  {
+   "t": 0,
+   "type": "session_start",
+   "data": {
+    "participant": 3,
+    "group": 1,
+    "appVersion": "c3fc8bb",
+    "libraryVersion": "real",
+    "viewport": {
+     "w": 393,
+     "h": 695
+    },
+    "startedAt": "2026-10-03T18:31:18.035Z"
+   }
+  },
+  {
+   "t": 68344,
+   "type": "tour_seconds",
+   "data": {
+    "seconds": 31
+   }
+  },
+  {
+   "t": 69834,
+   "type": "block_start",
+   "data": {
+    "block": 1,
+    "condition": "A"
+   }
+  },
+  {
+   "t": 69843,
+   "type": "task_start",
+   "data": {
+    "taskId": "P0",
+    "condition": "A",
+    "block": 1,
+    "index": 1
+   }
+  },
+  {
+   "t": 95509,
+   "type": "card_shown",
+   "data": {
+    "taskId": "P0"
+   }
+  },
+  {
+   "t": 105268,
+   "type": "search_started",
+   "data": {
+    "taskId": "P0"
+   }
+  },
+  {
+   "t": 129206,
+   "type": "results_shown",
+   "data": {
+    "isFirst": true,
+    "query": "a monument",
+    "terms": [
+     {
+      "id": "what:monument",
+      "facet": "what",
+      "values": [
+       "monument"
+      ],
+      "certainty": "sure",
+      "label": "monument",
+      "origin": "typed"
+     }
+    ],
+    "N": 3,
+    "targetRank": 3,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": true
+   }
+  },
+  {
+   "t": 149065,
+   "type": "task_end",
+   "data": {
+    "taskId": "P0",
+    "condition": "A",
+    "outcome": "gave_up",
+    "timeMs": 43797,
+    "resultScreens": 1,
+    "firstTargetRank": 3,
+    "firstScreenSuccess": true,
+    "wrongPicks": 0,
+    "msToFirstResults": 23938
+   }
+  },
+  {
+   "t": 149070,
+   "type": "task_start",
+   "data": {
+    "taskId": "T2",
+    "condition": "A",
+    "block": 1,
+    "index": 2
+   }
+  },
+  {
+   "t": 168949,
+   "type": "card_shown",
+   "data": {
+    "taskId": "T2"
+   }
+  },
+  {
+   "t": 181498,
+   "type": "search_started",
+   "data": {
+    "taskId": "T2"
+   }
+  },
+  {
+   "t": 199261,
+   "type": "results_shown",
+   "data": {
+    "isFirst": true,
+    "query": "goa picture with sunset in 2022",
+    "terms": [
+     {
+      "id": "where:Goa",
+      "facet": "where",
+      "values": [
+       "Goa"
+      ],
+      "certainty": "sure",
+      "label": "Goa",
+      "origin": "typed"
+     },
+     {
+      "id": "what:sunset",
+      "facet": "what",
+      "values": [
+       "sunset"
+      ],
+      "certainty": "sure",
+      "label": "sunset",
+      "origin": "typed"
+     },
+     {
+      "id": "when:y2022",
+      "facet": "when",
+      "values": [
+       {
+        "kind": "year",
+        "year": 2022
+       }
+      ],
+      "certainty": "sure",
+      "label": "2022",
+      "origin": "typed"
+     }
+    ],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 215897,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "goa in 2022",
+    "terms": [
+     {
+      "id": "where:Goa",
+      "facet": "where",
+      "values": [
+       "Goa"
+      ],
+      "certainty": "sure",
+      "label": "Goa",
+      "origin": "typed"
+     },
+     {
+      "id": "when:y2022",
+      "facet": "when",
+      "values": [
+       {
+        "kind": "year",
+        "year": 2022
+       }
+      ],
+      "certainty": "sure",
+      "label": "2022",
+      "origin": "typed"
+     }
+    ],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 219273,
+   "type": "task_end",
+   "data": {
+    "taskId": "T2",
+    "condition": "A",
+    "outcome": "gave_up",
+    "timeMs": 37775,
+    "resultScreens": 2,
+    "firstTargetRank": null,
+    "firstScreenSuccess": false,
+    "wrongPicks": 0,
+    "msToFirstResults": 17763
+   }
+  },
+  {
+   "t": 219277,
+   "type": "task_start",
+   "data": {
+    "taskId": "T5",
+    "condition": "A",
+    "block": 1,
+    "index": 3
+   }
+  },
+  {
+   "t": 232902,
+   "type": "card_shown",
+   "data": {
+    "taskId": "T5"
+   }
+  },
+  {
+   "t": 251387,
+   "type": "search_started",
+   "data": {
+    "taskId": "T5"
+   }
+  },
+  {
+   "t": 266465,
+   "type": "results_shown",
+   "data": {
+    "isFirst": true,
+    "query": "dance in rohan wedding",
+    "terms": [
+     {
+      "id": "what:dance",
+      "facet": "what",
+      "values": [
+       "dance"
+      ],
+      "certainty": "sure",
+      "label": "dance",
+      "origin": "typed"
+     },
+     {
+      "id": "event:Rohan's wedding",
+      "facet": "event",
+      "values": [
+       "Rohan's wedding"
+      ],
+      "certainty": "sure",
+      "label": "Rohan's wedding",
+      "origin": "typed"
+     }
+    ],
+    "N": 10,
+    "targetRank": 8,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": true
+   }
+  },
+  {
+   "t": 277679,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0218",
+    "isTarget": true,
+    "rank": 8
+   }
+  },
+  {
+   "t": 280013,
+   "type": "pick",
+   "data": {
+    "itemId": "p0218",
+    "correct": true
+   }
+  },
+  {
+   "t": 280013,
+   "type": "task_end",
+   "data": {
+    "taskId": "T5",
+    "condition": "A",
+    "outcome": "found",
+    "timeMs": 28626,
+    "resultScreens": 1,
+    "firstTargetRank": 8,
+    "firstScreenSuccess": true,
+    "wrongPicks": 0,
+    "msToFirstResults": 15078
+   }
+  },
+  {
+   "t": 281823,
+   "type": "task_start",
+   "data": {
+    "taskId": "T1",
+    "condition": "A",
+    "block": 1,
+    "index": 4
+   }
+  },
+  {
+   "t": 296430,
+   "type": "card_shown",
+   "data": {
+    "taskId": "T1"
+   }
+  },
+  {
+   "t": 309393,
+   "type": "search_started",
+   "data": {
+    "taskId": "T1"
+   }
+  },
+  {
+   "t": 320617,
+   "type": "results_shown",
+   "data": {
+    "isFirst": true,
+    "query": "aarav birthday with cake and candle",
+    "terms": [
+     {
+      "id": "event:Aarav's birthday",
+      "facet": "event",
+      "values": [
+       "Aarav's birthday"
+      ],
+      "certainty": "sure",
+      "label": "Aarav's birthday",
+      "origin": "typed"
+     },
+     {
+      "id": "what:cake",
+      "facet": "what",
+      "values": [
+       "cake"
+      ],
+      "certainty": "sure",
+      "label": "cake",
+      "origin": "typed"
+     },
+     {
+      "id": "what:candles",
+      "facet": "what",
+      "values": [
+       "candles"
+      ],
+      "certainty": "sure",
+      "label": "candles",
+      "origin": "typed"
+     }
+    ],
+    "N": 6,
+    "targetRank": 6,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": true
+   }
+  },
+  {
+   "t": 325375,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0065",
+    "isTarget": true,
+    "rank": 6
+   }
+  },
+  {
+   "t": 327761,
+   "type": "pick",
+   "data": {
+    "itemId": "p0065",
+    "correct": true
+   }
+  },
+  {
+   "t": 327761,
+   "type": "task_end",
+   "data": {
+    "taskId": "T1",
+    "condition": "A",
+    "outcome": "found",
+    "timeMs": 18368,
+    "resultScreens": 1,
+    "firstTargetRank": 6,
+    "firstScreenSuccess": true,
+    "wrongPicks": 0,
+    "msToFirstResults": 11224
+   }
+  },
+  {
+   "t": 340453,
+   "type": "seq",
+   "data": {
+    "block": 1,
+    "condition": "A",
+    "score": 3
+   }
+  },
+  {
+   "t": 341837,
+   "type": "block_start",
+   "data": {
+    "block": 2,
+    "condition": "B"
+   }
+  },
+  {
+   "t": 444565,
+   "type": "tutorial_done",
+   "data": {
+    "ms": 102726
+   }
+  },
+  {
+   "t": 444571,
+   "type": "task_start",
+   "data": {
+    "taskId": "T4",
+    "condition": "B",
+    "block": 2,
+    "index": 1
+   }
+  },
+  {
+   "t": 459359,
+   "type": "card_shown",
+   "data": {
+    "taskId": "T4"
+   }
+  },
+  {
+   "t": 467188,
+   "type": "search_started",
+   "data": {
+    "taskId": "T4"
+   }
+  },
+  {
+   "t": 467699,
+   "type": "terms_changed",
+   "data": {
+    "terms": [],
+    "N": 0,
+    "state": "EMPTY"
+   }
+  },
+  {
+   "t": 474946,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "what:screenshot",
+      "facet": "what",
+      "values": [
+       "screenshot"
+      ],
+      "certainty": "sure",
+      "label": "screenshot",
+      "origin": "typed"
+     }
+    ],
+    "N": 24,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 488721,
+   "type": "results_shown",
+   "data": {
+    "isFirst": true,
+    "query": "screenshot heading",
+    "terms": [
+     {
+      "id": "what:screenshot",
+      "facet": "what",
+      "values": [
+       "screenshot"
+      ],
+      "certainty": "sure",
+      "label": "screenshot",
+      "origin": "typed"
+     }
+    ],
+    "N": 24,
+    "targetRank": null,
+    "parser": "ai",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 494318,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 494751,
+   "type": "terms_changed",
+   "data": {
+    "terms": [],
+    "N": 0,
+    "state": "EMPTY"
+   }
+  },
+  {
+   "t": 500333,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "s",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 500633,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "sc",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 501016,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "scr",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 501250,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "scre",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 501437,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "scree",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 501600,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "screen",
+    "terms": [
+     {
+      "id": "words:SCREEN",
+      "facet": "words",
+      "values": [
+       "SCREEN"
+      ],
+      "certainty": "sure",
+      "label": "“SCREEN”",
+      "origin": "typed"
+     }
+    ],
+    "N": 1,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 501833,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "screens",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 502033,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "screensh",
+    "terms": [
+     {
+      "id": "what:screenshot",
+      "facet": "what",
+      "values": [
+       "screenshot"
+      ],
+      "certainty": "sure",
+      "label": "screenshot",
+      "origin": "typed"
+     }
+    ],
+    "N": 24,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 502267,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "screensho",
+    "terms": [
+     {
+      "id": "what:screenshot",
+      "facet": "what",
+      "values": [
+       "screenshot"
+      ],
+      "certainty": "sure",
+      "label": "screenshot",
+      "origin": "typed"
+     }
+    ],
+    "N": 24,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 502433,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "screenshot",
+    "terms": [
+     {
+      "id": "what:screenshot",
+      "facet": "what",
+      "values": [
+       "screenshot"
+      ],
+      "certainty": "sure",
+      "label": "screenshot",
+      "origin": "typed"
+     }
+    ],
+    "N": 24,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 502517,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "what:screenshot",
+      "facet": "what",
+      "values": [
+       "screenshot"
+      ],
+      "certainty": "sure",
+      "label": "screenshot",
+      "origin": "typed"
+     }
+    ],
+    "N": 24,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 510981,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 511447,
+   "type": "terms_changed",
+   "data": {
+    "terms": [],
+    "N": 0,
+    "state": "EMPTY"
+   }
+  },
+  {
+   "t": 513014,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "h",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 513215,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "he",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 513781,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "hea",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 522900,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 523816,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "w",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 523966,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "wh",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 524200,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "whi",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 524450,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "whit",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 524683,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "white",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 525250,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "white o",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 525450,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "white oa",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 526100,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "white o",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 526301,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "white",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 526784,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "white b",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 527000,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "white bo",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 527117,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "white boa",
+    "terms": [],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 527467,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "white boar",
+    "terms": [
+     {
+      "id": "what:notes",
+      "facet": "what",
+      "values": [
+       "notes"
+      ],
+      "certainty": "sure",
+      "label": "notes",
+      "origin": "typed"
+     }
+    ],
+    "N": 37,
+    "targetRank": 27,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 527684,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "white board",
+    "terms": [
+     {
+      "id": "what:whiteboard",
+      "facet": "what",
+      "values": [
+       "whiteboard"
+      ],
+      "certainty": "sure",
+      "label": "whiteboard",
+      "origin": "typed"
+     }
+    ],
+    "N": 27,
+    "targetRank": 26,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 528171,
+   "type": "hints_shown",
+   "data": {
+    "chips": [
+     {
+      "facet": "words",
+      "label": "“GOALS”",
+      "count": 9
+     },
+     {
+      "facet": "words",
+      "label": "“RETRO”",
+      "count": 8
+     },
+     {
+      "facet": "event",
+      "label": "Sprint planning · Apr 2024",
+      "count": 3
+     },
+     {
+      "facet": "event",
+      "label": "Sprint planning · Jan 2024",
+      "count": 3
+     }
+    ],
+    "N": 27
+   }
+  },
+  {
+   "t": 528172,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "what:whiteboard",
+      "facet": "what",
+      "values": [
+       "whiteboard"
+      ],
+      "certainty": "sure",
+      "label": "whiteboard",
+      "origin": "typed"
+     }
+    ],
+    "N": 27,
+    "state": "TOO_BROAD"
+   }
+  },
+  {
+   "t": 536357,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0462",
+    "isTarget": false,
+    "rank": 1
+   }
+  },
+  {
+   "t": 538828,
+   "type": "pick",
+   "data": {
+    "itemId": "p0462",
+    "correct": false
+   }
+  },
+  {
+   "t": 554939,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0436",
+    "isTarget": false,
+    "rank": 8
+   }
+  },
+  {
+   "t": 556863,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0435",
+    "isTarget": false,
+    "rank": 9
+   }
+  },
+  {
+   "t": 559290,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0460",
+    "isTarget": false,
+    "rank": 3
+   }
+  },
+  {
+   "t": 560381,
+   "type": "pick",
+   "data": {
+    "itemId": "p0460",
+    "correct": false
+   }
+  },
+  {
+   "t": 569897,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0323",
+    "isTarget": true,
+    "rank": 26
+   }
+  },
+  {
+   "t": 571017,
+   "type": "pick",
+   "data": {
+    "itemId": "p0323",
+    "correct": true
+   }
+  },
+  {
+   "t": 571023,
+   "type": "task_end",
+   "data": {
+    "taskId": "T4",
+    "condition": "B",
+    "outcome": "found",
+    "timeMs": 103835,
+    "resultScreens": 31,
+    "firstTargetRank": null,
+    "firstScreenSuccess": false,
+    "wrongPicks": 2,
+    "msToFirstResults": 21533
+   }
+  },
+  {
+   "t": 572834,
+   "type": "task_start",
+   "data": {
+    "taskId": "T6",
+    "condition": "B",
+    "block": 2,
+    "index": 2
+   }
+  },
+  {
+   "t": 585512,
+   "type": "card_shown",
+   "data": {
+    "taskId": "T6"
+   }
+  },
+  {
+   "t": 601259,
+   "type": "search_started",
+   "data": {
+    "taskId": "T6"
+   }
+  },
+  {
+   "t": 601777,
+   "type": "terms_changed",
+   "data": {
+    "terms": [],
+    "N": 0,
+    "state": "EMPTY"
+   }
+  },
+  {
+   "t": 604071,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "where:Manali",
+      "facet": "where",
+      "values": [
+       "Manali"
+      ],
+      "certainty": "sure",
+      "label": "Manali",
+      "origin": "typed"
+     }
+    ],
+    "N": 20,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 604779,
+   "type": "terms_changed",
+   "data": {
+    "terms": [],
+    "N": 0,
+    "state": "UNRECOGNISED"
+   }
+  },
+  {
+   "t": 605720,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "where:Manali",
+      "facet": "where",
+      "values": [
+       "Manali"
+      ],
+      "certainty": "sure",
+      "label": "Manali",
+      "origin": "typed"
+     }
+    ],
+    "N": 20,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 611474,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "where:Manali",
+      "facet": "where",
+      "values": [
+       "Manali"
+      ],
+      "certainty": "sure",
+      "label": "Manali",
+      "origin": "typed"
+     }
+    ],
+    "N": 20,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 617075,
+   "type": "rescue_shown",
+   "data": {
+    "culprit": {
+     "facet": "when",
+     "label": "December"
+    },
+    "K": 20
+   }
+  },
+  {
+   "t": 617076,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "where:Manali",
+      "facet": "where",
+      "values": [
+       "Manali"
+      ],
+      "certainty": "sure",
+      "label": "Manali",
+      "origin": "typed"
+     },
+     {
+      "id": "when:mo12",
+      "facet": "when",
+      "values": [
+       {
+        "kind": "monthOnly",
+        "month": 12
+       }
+      ],
+      "certainty": "sure",
+      "label": "December",
+      "origin": "typed"
+     }
+    ],
+    "N": 0,
+    "state": "ZERO"
+   }
+  },
+  {
+   "t": 629981,
+   "type": "rescue_action",
+   "data": {
+    "action": "maybe",
+    "label": "December"
+   }
+  },
+  {
+   "t": 630486,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "where:Manali",
+      "facet": "where",
+      "values": [
+       "Manali"
+      ],
+      "certainty": "sure",
+      "label": "Manali",
+      "origin": "typed"
+     },
+     {
+      "id": "when:mo12",
+      "facet": "when",
+      "values": [
+       {
+        "kind": "monthOnly",
+        "month": 12
+       }
+      ],
+      "certainty": "maybe",
+      "label": "December",
+      "origin": "rescue"
+     }
+    ],
+    "N": 20,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 634576,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "where:Manali",
+      "facet": "where",
+      "values": [
+       "Manali"
+      ],
+      "certainty": "sure",
+      "label": "Manali",
+      "origin": "typed"
+     },
+     {
+      "id": "when:mo12",
+      "facet": "when",
+      "values": [
+       {
+        "kind": "monthOnly",
+        "month": 12
+       }
+      ],
+      "certainty": "maybe",
+      "label": "December",
+      "origin": "rescue"
+     },
+     {
+      "id": "what:snow",
+      "facet": "what",
+      "values": [
+       "snow"
+      ],
+      "certainty": "sure",
+      "label": "snow",
+      "origin": "typed"
+     }
+    ],
+    "N": 10,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 636394,
+   "type": "results_shown",
+   "data": {
+    "isFirst": true,
+    "query": "manali december snow",
+    "terms": [
+     {
+      "id": "where:Manali",
+      "facet": "where",
+      "values": [
+       "Manali"
+      ],
+      "certainty": "sure",
+      "label": "Manali",
+      "origin": "typed"
+     },
+     {
+      "id": "when:mo12",
+      "facet": "when",
+      "values": [
+       {
+        "kind": "monthOnly",
+        "month": 12
+       }
+      ],
+      "certainty": "maybe",
+      "label": "December",
+      "origin": "rescue"
+     },
+     {
+      "id": "what:snow",
+      "facet": "what",
+      "values": [
+       "snow"
+      ],
+      "certainty": "sure",
+      "label": "snow",
+      "origin": "typed"
+     }
+    ],
+    "N": 10,
+    "targetRank": 6,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": true
+   }
+  },
+  {
+   "t": 638451,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0193",
+    "isTarget": true,
+    "rank": 6
+   }
+  },
+  {
+   "t": 654288,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0193",
+    "isTarget": true,
+    "rank": 6
+   }
+  },
+  {
+   "t": 655133,
+   "type": "pick",
+   "data": {
+    "itemId": "p0193",
+    "correct": true
+   }
+  },
+  {
+   "t": 655134,
+   "type": "task_end",
+   "data": {
+    "taskId": "T6",
+    "condition": "B",
+    "outcome": "found",
+    "timeMs": 53875,
+    "resultScreens": 1,
+    "firstTargetRank": 6,
+    "firstScreenSuccess": true,
+    "wrongPicks": 0,
+    "msToFirstResults": 35135
+   }
+  },
+  {
+   "t": 656944,
+   "type": "task_start",
+   "data": {
+    "taskId": "T3",
+    "condition": "B",
+    "block": 2,
+    "index": 3
+   }
+  },
+  {
+   "t": 670793,
+   "type": "card_shown",
+   "data": {
+    "taskId": "T3"
+   }
+  },
+  {
+   "t": 679064,
+   "type": "search_started",
+   "data": {
+    "taskId": "T3"
+   }
+  },
+  {
+   "t": 679571,
+   "type": "terms_changed",
+   "data": {
+    "terms": [],
+    "N": 0,
+    "state": "EMPTY"
+   }
+  },
+  {
+   "t": 682257,
+   "type": "hints_shown",
+   "data": {
+    "chips": [
+     {
+      "facet": "words",
+      "label": "“City Power Distribution”",
+      "count": 12
+     },
+     {
+      "facet": "words",
+      "label": "“FreshMart”",
+      "count": 7
+     },
+     {
+      "facet": "what",
+      "label": "receipt",
+      "count": 18
+     },
+     {
+      "facet": "what",
+      "label": "restaurant",
+      "count": 5
+     }
+    ],
+    "N": 30
+   }
+  },
+  {
+   "t": 682258,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "what:bill",
+      "facet": "what",
+      "values": [
+       "bill"
+      ],
+      "certainty": "sure",
+      "label": "bill",
+      "origin": "typed"
+     }
+    ],
+    "N": 30,
+    "state": "TOO_BROAD"
+   }
+  },
+  {
+   "t": 683592,
+   "type": "terms_changed",
+   "data": {
+    "terms": [],
+    "N": 0,
+    "state": "UNRECOGNISED"
+   }
+  },
+  {
+   "t": 686572,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "what:ac repair",
+      "facet": "what",
+      "values": [
+       "ac repair"
+      ],
+      "certainty": "sure",
+      "label": "ac repair",
+      "origin": "typed"
+     }
+    ],
+    "N": 2,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 687800,
+   "type": "terms_changed",
+   "data": {
+    "terms": [],
+    "N": 0,
+    "state": "UNRECOGNISED"
+   }
+  },
+  {
+   "t": 692004,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "what:ac repair",
+      "facet": "what",
+      "values": [
+       "ac repair"
+      ],
+      "certainty": "sure",
+      "label": "ac repair",
+      "origin": "typed"
+     }
+    ],
+    "N": 2,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 697559,
+   "type": "check_shown",
+   "data": {
+    "term": "March",
+    "siblings": [
+     {
+      "label": "Feb",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "t": 697560,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "what:ac repair",
+      "facet": "what",
+      "values": [
+       "ac repair"
+      ],
+      "certainty": "sure",
+      "label": "ac repair",
+      "origin": "typed"
+     },
+     {
+      "id": "when:mo3",
+      "facet": "when",
+      "values": [
+       {
+        "kind": "monthOnly",
+        "month": 3
+       }
+      ],
+      "certainty": "sure",
+      "label": "March",
+      "origin": "typed"
+     }
+    ],
+    "N": 1,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 700331,
+   "type": "check_used",
+   "data": {
+    "action": "maybe",
+    "label": "March",
+    "countAfter": 2
+   }
+  },
+  {
+   "t": 700835,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "what:ac repair",
+      "facet": "what",
+      "values": [
+       "ac repair"
+      ],
+      "certainty": "sure",
+      "label": "ac repair",
+      "origin": "typed"
+     },
+     {
+      "id": "when:mo3",
+      "facet": "when",
+      "values": [
+       {
+        "kind": "monthOnly",
+        "month": 3
+       }
+      ],
+      "certainty": "maybe",
+      "label": "March",
+      "origin": "typed"
+     }
+    ],
+    "N": 2,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 701653,
+   "type": "results_shown",
+   "data": {
+    "isFirst": true,
+    "query": "Ac AC bill march",
+    "terms": [
+     {
+      "id": "what:ac repair",
+      "facet": "what",
+      "values": [
+       "ac repair"
+      ],
+      "certainty": "sure",
+      "label": "ac repair",
+      "origin": "typed"
+     },
+     {
+      "id": "when:mo3",
+      "facet": "when",
+      "values": [
+       {
+        "kind": "monthOnly",
+        "month": 3
+       }
+      ],
+      "certainty": "maybe",
+      "label": "March",
+      "origin": "typed"
+     }
+    ],
+    "N": 2,
+    "targetRank": 2,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": true
+   }
+  },
+  {
+   "t": 704495,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0253",
+    "isTarget": false,
+    "rank": 1
+   }
+  },
+  {
+   "t": 705844,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0329",
+    "isTarget": true,
+    "rank": 2
+   }
+  },
+  {
+   "t": 707930,
+   "type": "pick",
+   "data": {
+    "itemId": "p0329",
+    "correct": true
+   }
+  },
+  {
+   "t": 707931,
+   "type": "task_end",
+   "data": {
+    "taskId": "T3",
+    "condition": "B",
+    "outcome": "found",
+    "timeMs": 28867,
+    "resultScreens": 1,
+    "firstTargetRank": 2,
+    "firstScreenSuccess": true,
+    "wrongPicks": 0,
+    "msToFirstResults": 22589
+   }
+  },
+  {
+   "t": 709742,
+   "type": "task_start",
+   "data": {
+    "taskId": "C1",
+    "condition": "B",
+    "block": 2,
+    "index": 4
+   }
+  },
+  {
+   "t": 724368,
+   "type": "card_shown",
+   "data": {
+    "taskId": "C1"
+   }
+  },
+  {
+   "t": 732001,
+   "type": "search_started",
+   "data": {
+    "taskId": "C1"
+   }
+  },
+  {
+   "t": 732515,
+   "type": "terms_changed",
+   "data": {
+    "terms": [],
+    "N": 0,
+    "state": "EMPTY"
+   }
+  },
+  {
+   "t": 736665,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "words:FEVER",
+      "facet": "words",
+      "values": [
+       "FEVER"
+      ],
+      "certainty": "sure",
+      "label": "“FEVER”",
+      "origin": "typed"
+     }
+    ],
+    "N": 1,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 741362,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "words:FEVER",
+      "facet": "words",
+      "values": [
+       "FEVER"
+      ],
+      "certainty": "sure",
+      "label": "“FEVER”",
+      "origin": "typed"
+     },
+     {
+      "id": "what:prescription",
+      "facet": "what",
+      "values": [
+       "prescription"
+      ],
+      "certainty": "sure",
+      "label": "prescription",
+      "origin": "typed"
+     }
+    ],
+    "N": 1,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 743246,
+   "type": "results_shown",
+   "data": {
+    "isFirst": true,
+    "query": "fever prescription",
+    "terms": [
+     {
+      "id": "words:FEVER",
+      "facet": "words",
+      "values": [
+       "FEVER"
+      ],
+      "certainty": "sure",
+      "label": "“FEVER”",
+      "origin": "typed"
+     },
+     {
+      "id": "what:prescription",
+      "facet": "what",
+      "values": [
+       "prescription"
+      ],
+      "certainty": "sure",
+      "label": "prescription",
+      "origin": "typed"
+     }
+    ],
+    "N": 1,
+    "targetRank": 1,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": true
+   }
+  },
+  {
+   "t": 744592,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0275",
+    "isTarget": true,
+    "rank": 1
+   }
+  },
+  {
+   "t": 745787,
+   "type": "pick",
+   "data": {
+    "itemId": "p0275",
+    "correct": true
+   }
+  },
+  {
+   "t": 745788,
+   "type": "task_end",
+   "data": {
+    "taskId": "C1",
+    "condition": "B",
+    "outcome": "found",
+    "timeMs": 13787,
+    "resultScreens": 1,
+    "firstTargetRank": 1,
+    "firstScreenSuccess": true,
+    "wrongPicks": 0,
+    "msToFirstResults": 11245
+   }
+  },
+  {
+   "t": 752171,
+   "type": "seq",
+   "data": {
+    "block": 2,
+    "condition": "B",
+    "score": 6
+   }
+  },
+  {
+   "t": 756722,
+   "type": "preference",
+   "data": {
+    "choice": "Version 2"
+   }
+  },
+  {
+   "t": 756723,
+   "type": "session_end",
+   "data": {
+    "totalMs": 756723
+   }
+  }
+ ]
+}

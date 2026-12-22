@@ -301,21 +301,23 @@ function evaluate(core: Summary["core"], control: Summary["control"], pref: Summ
 
 // ---- CSV exports -----------------------------------------------------------------------------------
 
-const cell = (v: unknown) => {
+/** `sep` is "," for the CSV files and a tab for pasting into Google Sheets (which splits tab-separated text into cells). */
+export type Sep = "," | "\t";
+const cell = (v: unknown, sep: Sep) => {
   const s = v === null || v === undefined ? "" : String(v);
-  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  return s.includes(sep) || /["\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
-const csv = (rows: unknown[][]) => rows.map((r) => r.map(cell).join(",")).join("\n") + "\n";
+const csv = (rows: unknown[][], sep: Sep) => rows.map((r) => r.map((v) => cell(v, sep)).join(sep)).join("\n") + "\n";
 
-export function attemptsCsv(sessions: Session[]): string {
+export function attemptsCsv(sessions: Session[], sep: Sep = ","): string {
   const head = ["participant", "startedAt", "group", "block", "taskId", "condition", "version", "outcome", "timeMs", "resultScreens", "firstTargetRank", "firstScreenSuccess", "rankWithin24", "wrongPicks", "msToFirstResults", "firstQuery", "firstChips", "hintUsed", "maybeUsed", "rescueShown", "rescueActions", "checkShown", "checkUsed", "restarts", "selfCheck"];
   const rows = sessions.flatMap((s) =>
     s.attempts.map((a) => [s.participant, s.startedAt, s.group, a.block, a.taskId, a.condition, VERSION[a.condition], a.outcome, a.timeMs, a.resultScreens, a.firstTargetRank, a.firstScreenSuccess, a.firstRankSuccess, a.wrongPicks, a.msToFirstResults, a.firstQuery, a.firstChips, a.hintUsed, a.maybeUsed, a.rescueShown, a.rescueActions, a.checkShown, a.checkUsed, a.restarts, a.mismatches.join(" ")]),
   );
-  return csv([head, ...rows]);
+  return csv([head, ...rows], sep);
 }
 
-export function summaryCsv(s: Summary): string {
+export function summaryCsv(s: Summary, sep: Sep = ","): string {
   const r = (x: Ratio) => (x.share === null ? "" : x.share.toFixed(3));
   const v = (x: Stat, scale = 1) => (x.value === null ? "" : (x.value / scale).toFixed(2));
   const row = (metric: string, a: string | number, b: string | number, nA: number, nB: number) => [metric, a, b, nA, nB];
@@ -337,5 +339,5 @@ export function summaryCsv(s: Summary): string {
     row("C1 first-search success", r(s.control.A.firstScreen), r(s.control.B.firstScreen), s.control.A.firstScreen.n, s.control.B.firstScreen.n),
     row("C1 median time to find (s)", v(s.control.A.medianTimeMs, 1000), v(s.control.B.medianTimeMs, 1000), s.control.A.medianTimeMs.n, s.control.B.medianTimeMs.n),
     row("prefer (share of sessions)", s.preference.n ? (s.preference.A / s.preference.n).toFixed(3) : "", s.preference.n ? (s.preference.B / s.preference.n).toFixed(3) : "", s.preference.n, s.preference.n),
-  ]);
+  ], sep);
 }

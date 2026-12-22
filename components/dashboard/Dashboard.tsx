@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import targetsJson from "@/evals/targets.json";
 import { attemptsCsv, counts, loadSessions, pct, secs, summary, summaryCsv, VERSION, type Loaded, type Ratio, type Stat, type Summary, type Targets } from "@/lib/dashboard/metrics";
 import type { Condition } from "@/lib/task/schedule";
@@ -13,16 +13,44 @@ import type { Condition } from "@/lib/task/schedule";
  */
 const TARGETS = targetsJson.targets as Targets;
 
+/** The real study (30 Sep – 4 Oct 2026), shown until someone drops their own files. Copies in public/study/:
+ *  testers renumbered 1–3 by start time (all three opened ?p=1) and the browser user-agent removed. */
+const STUDY = ["session-p1.json", "session-p2.json", "session-p3.json"];
+const SHEET = "https://docs.google.com/spreadsheets/d/1yyQLJDbgP0ApOTcgZnC_pIGdRUxnm11RINVsCIqMTss/edit?gid=1750438334#gid=1750438334";
+
 export function Dashboard() {
   const [files, setFiles] = useState<{ name: string; text: string }[]>([]);
   const [over, setOver] = useState(false);
+  const [copied, setCopied] = useState<string | null>(null);
+  const [study, setStudy] = useState(true);
+
+  useEffect(() => {
+    let live = true;
+    Promise.all(STUDY.map(async (name) => ({ name, text: await (await fetch(`/study/${name}`)).text() })))
+      .then((read) => { if (live) setFiles((prev) => (prev.length ? prev : read)); })
+      .catch(() => { if (live) setStudy(false); });
+    return () => { live = false; };
+  }, []);
   const loaded: Loaded = useMemo(() => loadSessions(files), [files]);
   const s = useMemo(() => summary(loaded.sessions, TARGETS), [loaded]);
 
   const add = async (list: FileList | null) => {
     if (!list) return;
     const read = await Promise.all([...list].map(async (f) => ({ name: f.name, text: await f.text() })));
-    setFiles((prev) => [...prev, ...read]);
+    // The first drop replaces the bundled study; later drops add to what is there.
+    setFiles((prev) => (study ? read : [...prev, ...read]));
+    setStudy(false);
+  };
+
+  /** Sheets has no import-by-link without a Google sign-in, so: copy tab-separated text, open a blank sheet, paste. */
+  const copyForSheets = async (label: string, text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(label);
+      window.open("https://sheets.new", "_blank", "noopener");
+    } catch {
+      setCopied("Copy blocked by the browser. Use the CSV export, then File > Import in Sheets.");
+    }
   };
 
   return (
@@ -33,15 +61,33 @@ export function Dashboard() {
             <h1 className="text-[28px]">Pinpoint · test results</h1>
             <p className="text-[15px] text-text-secondary">Targets fixed {targetsJson.fixed} (evals/targets.json). First-search success = the target visible on the first results screen; rank ≤ 24 shown beside it.</p>
           </div>
-          <div className="flex gap-[8px]">
+          <div className="flex flex-wrap gap-[8px]">
             <Button disabled={!loaded.sessions.length} onClick={() => save("pinpoint_attempts.csv", attemptsCsv(loaded.sessions))} testId="export-attempts">
               Export attempts CSV
             </Button>
             <Button disabled={!loaded.sessions.length} onClick={() => save("pinpoint_summary.csv", summaryCsv(s))} testId="export-summary">
               Export summary CSV
             </Button>
+            {!study && <><Button disabled={!loaded.sessions.length} onClick={() => void copyForSheets("Attempts copied. Paste into the new sheet (Cmd/Ctrl+V in cell A1).", attemptsCsv(loaded.sessions, "\t"))} testId="sheets-attempts">
+              Attempts to Sheets
+            </Button>
+            <Button disabled={!loaded.sessions.length} onClick={() => void copyForSheets("Summary copied. Paste into the new sheet (Cmd/Ctrl+V in cell A1).", summaryCsv(s, "\t"))} testId="sheets-summary">
+              Summary to Sheets
+            </Button></>}
           </div>
+          {copied && (
+            <p className="w-full text-right text-[14px] text-text-secondary" role="status" data-testid="sheets-status">
+              {copied}
+            </p>
+          )}
         </header>
+
+        {study && loaded.sessions.length > 0 && (
+          <p className="mt-[20px] rounded-[16px] bg-tonal px-[18px] py-[14px] text-[15px]" data-testid="study-note">
+            Showing the real test: {loaded.sessions.length} testers, 30 Sep – 4 Oct 2026. Each tester did 3 tasks with today&apos;s search and 3 with Pinpoint, so every task has
+            results for one version only. <a className="text-primary underline" href={SHEET} target="_blank" rel="noopener noreferrer">Open the results sheet</a>.
+          </p>
+        )}
 
         <label
           onDragOver={(e) => {
@@ -56,7 +102,7 @@ export function Dashboard() {
           }}
           className={`mt-[20px] flex cursor-pointer flex-col items-center justify-center rounded-[20px] border-2 border-dashed px-[20px] py-[26px] text-center ${over ? "border-primary bg-tonal" : "border-[var(--hint-border)] bg-surface"}`}
         >
-          <span className="text-[17px]">Drop session files here, or click to choose</span>
+          <span className="text-[17px]">{study ? "Drop your own session files here to replace the study, or click to choose" : "Drop session files here, or click to choose"}</span>
           <span className="text-[14px] text-text-secondary">
             {files.length} file{files.length === 1 ? "" : "s"} read · {loaded.sessions.length} session{loaded.sessions.length === 1 ? "" : "s"}
           </span>
@@ -91,7 +137,7 @@ function Report({ s }: { s: Summary }) {
   return (
     <>
       <Panel title="Success criteria (spec §14.2)">
-        <table className="w-full text-[15px]" data-testid="targets">
+        <div className="overflow-x-auto"><table className="w-full min-w-[640px] text-[15px]" data-testid="targets">
           <thead>
             <tr className="text-left text-text-secondary">
               <th className="py-[6px] pr-[12px] font-normal">Criterion</th>
@@ -107,12 +153,12 @@ function Report({ s }: { s: Summary }) {
                 <td className="pr-[12px] text-text-secondary">{t.target}</td>
                 <td className="pr-[12px]">{t.result}</td>
                 <td className={t.met === null ? "text-text-secondary" : t.met ? "text-[var(--met)]" : "text-[var(--not-met)]"} data-met={t.met === null ? "none" : String(t.met)}>
-                  {t.met === null ? "— (n = 0)" : t.met ? "✓ met" : "✗ not met"}
+                  {t.met === null ? "Not measured (no data for one version)" : t.met ? "✓ met" : "✗ not met"}
                 </td>
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
         <p className="mt-[8px] text-[13px] text-text-secondary">With 3–6 testers these are directional: read the counts.</p>
       </Panel>
 
@@ -143,7 +189,7 @@ function Report({ s }: { s: Summary }) {
       </Panel>
 
       <Panel title="By task">
-        <table className="w-full text-[14px]" data-testid="task-table">
+        <div className="overflow-x-auto"><table className="w-full min-w-[640px] text-[14px]" data-testid="task-table">
           <thead>
             <tr className="text-left text-text-secondary">
               <th className="py-[6px] font-normal">Task</th>
@@ -156,7 +202,7 @@ function Report({ s }: { s: Summary }) {
             </tr>
           </thead>
           <tbody>
-            {s.tasks.map(({ taskId, condition, s: t }) => (
+            {s.tasks.filter(({ s: t }) => t.attempts > 0).map(({ taskId, condition, s: t }) => (
               <tr key={taskId + condition} className="border-t border-divider/60" data-task={`${taskId}${condition}`}>
                 <td className="py-[6px]">{taskId === "C1" ? "C1 (control)" : taskId}</td>
                 <td>{VERSION[condition]}</td>
@@ -168,11 +214,11 @@ function Report({ s }: { s: Summary }) {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </Panel>
 
       <Panel title="By participant">
-        <table className="w-full text-[14px]" data-testid="participant-table">
+        <div className="overflow-x-auto"><table className="w-full min-w-[760px] text-[14px]" data-testid="participant-table">
           <thead>
             <tr className="text-left text-text-secondary">
               <th className="py-[6px] font-normal">Participant</th>
@@ -203,11 +249,11 @@ function Report({ s }: { s: Summary }) {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </Panel>
 
       <Panel title="Every first query typed (for the deck)">
-        <table className="w-full text-[14px]" data-testid="first-queries">
+        <div className="overflow-x-auto"><table className="w-full min-w-[640px] text-[14px]" data-testid="first-queries">
           <tbody>
             {s.firstQueries.map((q, i) => (
               <tr key={i} className="border-t border-divider/60">
@@ -220,7 +266,7 @@ function Report({ s }: { s: Summary }) {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </Panel>
     </>
   );

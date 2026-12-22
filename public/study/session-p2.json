@@ -1,0 +1,1767 @@
+{
+ "meta": {
+  "participant": 2,
+  "group": 1,
+  "startedAt": "2026-10-03T18:29:36.931Z",
+  "appVersion": "5574fb6",
+  "libraryVersion": "real",
+  "schedule": {
+   "participant": 2,
+   "group": 1,
+   "blocks": [
+    {
+     "block": 1,
+     "condition": "A",
+     "set": "X",
+     "tasks": [
+      "P0",
+      "T2",
+      "T5",
+      "T1"
+     ]
+    },
+    {
+     "block": 2,
+     "condition": "B",
+     "set": "Y",
+     "tasks": [
+      "T4",
+      "T6",
+      "T3",
+      "C1"
+     ]
+    }
+   ]
+  }
+ },
+ "events": [
+  {
+   "t": 1,
+   "type": "session_start",
+   "data": {
+    "participant": 2,
+    "group": 1,
+    "appVersion": "5574fb6",
+    "libraryVersion": "real",
+    "viewport": {
+     "w": 1440,
+     "h": 703
+    },
+    "startedAt": "2026-10-03T18:29:36.931Z"
+   }
+  },
+  {
+   "t": 2949066,
+   "type": "tour_seconds",
+   "data": {
+    "seconds": 31
+   }
+  },
+  {
+   "t": 2950572,
+   "type": "block_start",
+   "data": {
+    "block": 1,
+    "condition": "A"
+   }
+  },
+  {
+   "t": 2950575,
+   "type": "task_start",
+   "data": {
+    "taskId": "P0",
+    "condition": "A",
+    "block": 1,
+    "index": 1
+   }
+  },
+  {
+   "t": 2959815,
+   "type": "card_shown",
+   "data": {
+    "taskId": "P0"
+   }
+  },
+  {
+   "t": 2971107,
+   "type": "search_started",
+   "data": {
+    "taskId": "P0"
+   }
+  },
+  {
+   "t": 2987028,
+   "type": "results_shown",
+   "data": {
+    "isFirst": true,
+    "query": "jaipur building",
+    "terms": [
+     {
+      "id": "where:Jaipur",
+      "facet": "where",
+      "values": [
+       "Jaipur"
+      ],
+      "certainty": "sure",
+      "label": "Jaipur",
+      "origin": "typed"
+     }
+    ],
+    "N": 130,
+    "targetRank": 81,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 2997748,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "jaipur",
+    "terms": [
+     {
+      "id": "where:Jaipur",
+      "facet": "where",
+      "values": [
+       "Jaipur"
+      ],
+      "certainty": "sure",
+      "label": "Jaipur",
+      "origin": "typed"
+     }
+    ],
+    "N": 130,
+    "targetRank": 81,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 3012392,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "jaipur pink",
+    "terms": [
+     {
+      "id": "where:Jaipur",
+      "facet": "where",
+      "values": [
+       "Jaipur"
+      ],
+      "certainty": "sure",
+      "label": "Jaipur",
+      "origin": "typed"
+     }
+    ],
+    "N": 130,
+    "targetRank": 81,
+    "parser": "ai",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 3029693,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "Jaipur pink building",
+    "terms": [
+     {
+      "id": "where:Jaipur",
+      "facet": "where",
+      "values": [
+       "Jaipur"
+      ],
+      "certainty": "sure",
+      "label": "Jaipur",
+      "origin": "typed"
+     }
+    ],
+    "N": 130,
+    "targetRank": 81,
+    "parser": "ai",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 3034168,
+   "type": "task_end",
+   "data": {
+    "taskId": "P0",
+    "condition": "A",
+    "outcome": "gave_up",
+    "timeMs": 63061,
+    "resultScreens": 4,
+    "firstTargetRank": 81,
+    "firstScreenSuccess": false,
+    "wrongPicks": 0,
+    "msToFirstResults": 15921
+   }
+  },
+  {
+   "t": 3034170,
+   "type": "task_start",
+   "data": {
+    "taskId": "T2",
+    "condition": "A",
+    "block": 1,
+    "index": 2
+   }
+  },
+  {
+   "t": 3040577,
+   "type": "card_shown",
+   "data": {
+    "taskId": "T2"
+   }
+  },
+  {
+   "t": 3047646,
+   "type": "search_started",
+   "data": {
+    "taskId": "T2"
+   }
+  },
+  {
+   "t": 3055109,
+   "type": "results_shown",
+   "data": {
+    "isFirst": true,
+    "query": "2022 goa sunset",
+    "terms": [
+     {
+      "id": "when:y2022",
+      "facet": "when",
+      "values": [
+       {
+        "kind": "year",
+        "year": 2022
+       }
+      ],
+      "certainty": "sure",
+      "label": "2022",
+      "origin": "typed"
+     },
+     {
+      "id": "where:Goa",
+      "facet": "where",
+      "values": [
+       "Goa"
+      ],
+      "certainty": "sure",
+      "label": "Goa",
+      "origin": "typed"
+     },
+     {
+      "id": "what:sunset",
+      "facet": "what",
+      "values": [
+       "sunset"
+      ],
+      "certainty": "sure",
+      "label": "sunset",
+      "origin": "typed"
+     }
+    ],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 3064175,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "Goa sunset",
+    "terms": [
+     {
+      "id": "where:Goa",
+      "facet": "where",
+      "values": [
+       "Goa"
+      ],
+      "certainty": "sure",
+      "label": "Goa",
+      "origin": "typed"
+     },
+     {
+      "id": "what:sunset",
+      "facet": "what",
+      "values": [
+       "sunset"
+      ],
+      "certainty": "sure",
+      "label": "sunset",
+      "origin": "typed"
+     }
+    ],
+    "N": 6,
+    "targetRank": 4,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": true
+   }
+  },
+  {
+   "t": 3065896,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0120",
+    "isTarget": true,
+    "rank": 4
+   }
+  },
+  {
+   "t": 3066714,
+   "type": "pick",
+   "data": {
+    "itemId": "p0120",
+    "correct": true
+   }
+  },
+  {
+   "t": 3066715,
+   "type": "task_end",
+   "data": {
+    "taskId": "T2",
+    "condition": "A",
+    "outcome": "found",
+    "timeMs": 19069,
+    "resultScreens": 2,
+    "firstTargetRank": null,
+    "firstScreenSuccess": false,
+    "wrongPicks": 0,
+    "msToFirstResults": 7463
+   }
+  },
+  {
+   "t": 3068518,
+   "type": "task_start",
+   "data": {
+    "taskId": "T5",
+    "condition": "A",
+    "block": 1,
+    "index": 3
+   }
+  },
+  {
+   "t": 3074918,
+   "type": "card_shown",
+   "data": {
+    "taskId": "T5"
+   }
+  },
+  {
+   "t": 3082253,
+   "type": "search_started",
+   "data": {
+    "taskId": "T5"
+   }
+  },
+  {
+   "t": 3089744,
+   "type": "results_shown",
+   "data": {
+    "isFirst": true,
+    "query": "rohan's wedding sangeet",
+    "terms": [
+     {
+      "id": "event:Rohan's wedding",
+      "facet": "event",
+      "values": [
+       "Rohan's wedding"
+      ],
+      "certainty": "sure",
+      "label": "Rohan's wedding",
+      "origin": "typed"
+     },
+     {
+      "id": "subEvent:Sangeet",
+      "facet": "subEvent",
+      "values": [
+       "Sangeet"
+      ],
+      "certainty": "sure",
+      "label": "Sangeet",
+      "origin": "typed"
+     }
+    ],
+    "N": 16,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 3096053,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "rohan's wedding",
+    "terms": [
+     {
+      "id": "event:Rohan's wedding",
+      "facet": "event",
+      "values": [
+       "Rohan's wedding"
+      ],
+      "certainty": "sure",
+      "label": "Rohan's wedding",
+      "origin": "typed"
+     }
+    ],
+    "N": 40,
+    "targetRank": 32,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 3100827,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0216",
+    "isTarget": false,
+    "rank": 34
+   }
+  },
+  {
+   "t": 3102731,
+   "type": "pick",
+   "data": {
+    "itemId": "p0216",
+    "correct": false
+   }
+  },
+  {
+   "t": 3114509,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "rohan's wedding sangeet",
+    "terms": [
+     {
+      "id": "event:Rohan's wedding",
+      "facet": "event",
+      "values": [
+       "Rohan's wedding"
+      ],
+      "certainty": "sure",
+      "label": "Rohan's wedding",
+      "origin": "typed"
+     },
+     {
+      "id": "subEvent:Sangeet",
+      "facet": "subEvent",
+      "values": [
+       "Sangeet"
+      ],
+      "certainty": "sure",
+      "label": "Sangeet",
+      "origin": "typed"
+     }
+    ],
+    "N": 16,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 3115926,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0232",
+    "isTarget": false,
+    "rank": 8
+   }
+  },
+  {
+   "t": 3123935,
+   "type": "task_end",
+   "data": {
+    "taskId": "T5",
+    "condition": "A",
+    "outcome": "gave_up",
+    "timeMs": 41682,
+    "resultScreens": 3,
+    "firstTargetRank": null,
+    "firstScreenSuccess": false,
+    "wrongPicks": 1,
+    "msToFirstResults": 7491
+   }
+  },
+  {
+   "t": 3123937,
+   "type": "task_start",
+   "data": {
+    "taskId": "T1",
+    "condition": "A",
+    "block": 1,
+    "index": 4
+   }
+  },
+  {
+   "t": 3130075,
+   "type": "card_shown",
+   "data": {
+    "taskId": "T1"
+   }
+  },
+  {
+   "t": 3136137,
+   "type": "search_started",
+   "data": {
+    "taskId": "T1"
+   }
+  },
+  {
+   "t": 3140758,
+   "type": "results_shown",
+   "data": {
+    "isFirst": true,
+    "query": "aarav birthday",
+    "terms": [
+     {
+      "id": "event:Aarav's birthday",
+      "facet": "event",
+      "values": [
+       "Aarav's birthday"
+      ],
+      "certainty": "sure",
+      "label": "Aarav's birthday",
+      "origin": "typed"
+     }
+    ],
+    "N": 30,
+    "targetRank": 27,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 3142768,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0377",
+    "isTarget": false,
+    "rank": 4
+   }
+  },
+  {
+   "t": 3143693,
+   "type": "pick",
+   "data": {
+    "itemId": "p0377",
+    "correct": false
+   }
+  },
+  {
+   "t": 3151946,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0169",
+    "isTarget": false,
+    "rank": 15
+   }
+  },
+  {
+   "t": 3152841,
+   "type": "pick",
+   "data": {
+    "itemId": "p0169",
+    "correct": false
+   }
+  },
+  {
+   "t": 3163943,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "aarav birthday cake",
+    "terms": [
+     {
+      "id": "event:Aarav's birthday",
+      "facet": "event",
+      "values": [
+       "Aarav's birthday"
+      ],
+      "certainty": "sure",
+      "label": "Aarav's birthday",
+      "origin": "typed"
+     },
+     {
+      "id": "what:cake",
+      "facet": "what",
+      "values": [
+       "cake"
+      ],
+      "certainty": "sure",
+      "label": "cake",
+      "origin": "typed"
+     }
+    ],
+    "N": 15,
+    "targetRank": 15,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 3171318,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0169",
+    "isTarget": false,
+    "rank": 8
+   }
+  },
+  {
+   "t": 3172068,
+   "type": "pick",
+   "data": {
+    "itemId": "p0169",
+    "correct": false
+   }
+  },
+  {
+   "t": 3173807,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0065",
+    "isTarget": true,
+    "rank": 15
+   }
+  },
+  {
+   "t": 3174380,
+   "type": "pick",
+   "data": {
+    "itemId": "p0065",
+    "correct": true
+   }
+  },
+  {
+   "t": 3174380,
+   "type": "task_end",
+   "data": {
+    "taskId": "T1",
+    "condition": "A",
+    "outcome": "found",
+    "timeMs": 38243,
+    "resultScreens": 2,
+    "firstTargetRank": 27,
+    "firstScreenSuccess": false,
+    "wrongPicks": 3,
+    "msToFirstResults": 4621
+   }
+  },
+  {
+   "t": 3185178,
+   "type": "seq",
+   "data": {
+    "block": 1,
+    "condition": "A",
+    "score": 3
+   }
+  },
+  {
+   "t": 3186165,
+   "type": "block_start",
+   "data": {
+    "block": 2,
+    "condition": "B"
+   }
+  },
+  {
+   "t": 3219250,
+   "type": "tutorial_done",
+   "data": {
+    "ms": 33084
+   }
+  },
+  {
+   "t": 3219253,
+   "type": "task_start",
+   "data": {
+    "taskId": "T4",
+    "condition": "B",
+    "block": 2,
+    "index": 1
+   }
+  },
+  {
+   "t": 3225406,
+   "type": "card_shown",
+   "data": {
+    "taskId": "T4"
+   }
+  },
+  {
+   "t": 3231899,
+   "type": "search_started",
+   "data": {
+    "taskId": "T4"
+   }
+  },
+  {
+   "t": 3232404,
+   "type": "terms_changed",
+   "data": {
+    "terms": [],
+    "N": 0,
+    "state": "EMPTY"
+   }
+  },
+  {
+   "t": 3240555,
+   "type": "hints_shown",
+   "data": {
+    "chips": [
+     {
+      "facet": "words",
+      "label": "“GOALS”",
+      "count": 9
+     },
+     {
+      "facet": "words",
+      "label": "“RETRO”",
+      "count": 8
+     },
+     {
+      "facet": "event",
+      "label": "Sprint planning · Apr 2024",
+      "count": 3
+     },
+     {
+      "facet": "event",
+      "label": "Sprint planning · Jan 2024",
+      "count": 3
+     }
+    ],
+    "N": 27
+   }
+  },
+  {
+   "t": 3240556,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "what:whiteboard",
+      "facet": "what",
+      "values": [
+       "whiteboard"
+      ],
+      "certainty": "sure",
+      "label": "whiteboard",
+      "origin": "typed"
+     }
+    ],
+    "N": 27,
+    "state": "TOO_BROAD"
+   }
+  },
+  {
+   "t": 3242678,
+   "type": "results_shown",
+   "data": {
+    "isFirst": true,
+    "query": "whiteboard",
+    "terms": [
+     {
+      "id": "what:whiteboard",
+      "facet": "what",
+      "values": [
+       "whiteboard"
+      ],
+      "certainty": "sure",
+      "label": "whiteboard",
+      "origin": "typed"
+     }
+    ],
+    "N": 27,
+    "targetRank": 26,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 3251776,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "whiteboard 2",
+    "terms": [
+     {
+      "id": "what:whiteboard",
+      "facet": "what",
+      "values": [
+       "whiteboard"
+      ],
+      "certainty": "sure",
+      "label": "whiteboard",
+      "origin": "typed"
+     }
+    ],
+    "N": 27,
+    "targetRank": 26,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 3251859,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "whiteboard 20",
+    "terms": [
+     {
+      "id": "what:whiteboard",
+      "facet": "what",
+      "values": [
+       "whiteboard"
+      ],
+      "certainty": "sure",
+      "label": "whiteboard",
+      "origin": "typed"
+     }
+    ],
+    "N": 27,
+    "targetRank": 26,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 3251992,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "whiteboard 202",
+    "terms": [
+     {
+      "id": "what:whiteboard",
+      "facet": "what",
+      "values": [
+       "whiteboard"
+      ],
+      "certainty": "sure",
+      "label": "whiteboard",
+      "origin": "typed"
+     },
+     {
+      "id": "text:202",
+      "facet": "text",
+      "values": [
+       "202"
+      ],
+      "certainty": "sure",
+      "label": "202",
+      "origin": "typed"
+     }
+    ],
+    "N": 0,
+    "targetRank": null,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 3252488,
+   "type": "rescue_shown",
+   "data": {
+    "culprit": {
+     "facet": "what",
+     "label": "whiteboard"
+    },
+    "K": 1
+   }
+  },
+  {
+   "t": 3252489,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "what:whiteboard",
+      "facet": "what",
+      "values": [
+       "whiteboard"
+      ],
+      "certainty": "sure",
+      "label": "whiteboard",
+      "origin": "typed"
+     },
+     {
+      "id": "text:202",
+      "facet": "text",
+      "values": [
+       "202"
+      ],
+      "certainty": "sure",
+      "label": "202",
+      "origin": "typed"
+     }
+    ],
+    "N": 0,
+    "state": "ZERO"
+   }
+  },
+  {
+   "t": 3252992,
+   "type": "results_shown",
+   "data": {
+    "isFirst": false,
+    "query": "whiteboard 2024",
+    "terms": [
+     {
+      "id": "what:whiteboard",
+      "facet": "what",
+      "values": [
+       "whiteboard"
+      ],
+      "certainty": "sure",
+      "label": "whiteboard",
+      "origin": "typed"
+     },
+     {
+      "id": "when:y2024",
+      "facet": "when",
+      "values": [
+       {
+        "kind": "year",
+        "year": 2024
+       }
+      ],
+      "certainty": "sure",
+      "label": "2024",
+      "origin": "typed"
+     }
+    ],
+    "N": 15,
+    "targetRank": 14,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": false
+   }
+  },
+  {
+   "t": 3253469,
+   "type": "check_shown",
+   "data": {
+    "term": "2024",
+    "siblings": [
+     {
+      "label": "2025",
+      "count": 12
+     }
+    ]
+   }
+  },
+  {
+   "t": 3253469,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "what:whiteboard",
+      "facet": "what",
+      "values": [
+       "whiteboard"
+      ],
+      "certainty": "sure",
+      "label": "whiteboard",
+      "origin": "typed"
+     },
+     {
+      "id": "when:y2024",
+      "facet": "when",
+      "values": [
+       {
+        "kind": "year",
+        "year": 2024
+       }
+      ],
+      "certainty": "sure",
+      "label": "2024",
+      "origin": "typed"
+     }
+    ],
+    "N": 15,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 3271868,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0323",
+    "isTarget": true,
+    "rank": 14
+   }
+  },
+  {
+   "t": 3272789,
+   "type": "pick",
+   "data": {
+    "itemId": "p0323",
+    "correct": true
+   }
+  },
+  {
+   "t": 3272789,
+   "type": "task_end",
+   "data": {
+    "taskId": "T4",
+    "condition": "B",
+    "outcome": "found",
+    "timeMs": 40890,
+    "resultScreens": 5,
+    "firstTargetRank": 26,
+    "firstScreenSuccess": false,
+    "wrongPicks": 0,
+    "msToFirstResults": 10779
+   }
+  },
+  {
+   "t": 3274593,
+   "type": "task_start",
+   "data": {
+    "taskId": "T6",
+    "condition": "B",
+    "block": 2,
+    "index": 2
+   }
+  },
+  {
+   "t": 3280796,
+   "type": "card_shown",
+   "data": {
+    "taskId": "T6"
+   }
+  },
+  {
+   "t": 3283809,
+   "type": "search_started",
+   "data": {
+    "taskId": "T6"
+   }
+  },
+  {
+   "t": 3284314,
+   "type": "terms_changed",
+   "data": {
+    "terms": [],
+    "N": 0,
+    "state": "EMPTY"
+   }
+  },
+  {
+   "t": 3289088,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "where:Manali",
+      "facet": "where",
+      "values": [
+       "Manali"
+      ],
+      "certainty": "sure",
+      "label": "Manali",
+      "origin": "typed"
+     }
+    ],
+    "N": 20,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 3299314,
+   "type": "rescue_shown",
+   "data": {
+    "culprit": {
+     "facet": "when",
+     "label": "December"
+    },
+    "K": 20
+   }
+  },
+  {
+   "t": 3299314,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "where:Manali",
+      "facet": "where",
+      "values": [
+       "Manali"
+      ],
+      "certainty": "sure",
+      "label": "Manali",
+      "origin": "typed"
+     },
+     {
+      "id": "when:mo12",
+      "facet": "when",
+      "values": [
+       {
+        "kind": "monthOnly",
+        "month": 12
+       }
+      ],
+      "certainty": "sure",
+      "label": "December",
+      "origin": "typed"
+     }
+    ],
+    "N": 0,
+    "state": "ZERO"
+   }
+  },
+  {
+   "t": 3300901,
+   "type": "rescue_action",
+   "data": {
+    "action": "maybe",
+    "label": "December"
+   }
+  },
+  {
+   "t": 3301405,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "where:Manali",
+      "facet": "where",
+      "values": [
+       "Manali"
+      ],
+      "certainty": "sure",
+      "label": "Manali",
+      "origin": "typed"
+     },
+     {
+      "id": "when:mo12",
+      "facet": "when",
+      "values": [
+       {
+        "kind": "monthOnly",
+        "month": 12
+       }
+      ],
+      "certainty": "maybe",
+      "label": "December",
+      "origin": "rescue"
+     }
+    ],
+    "N": 20,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 3301725,
+   "type": "results_shown",
+   "data": {
+    "isFirst": true,
+    "query": "manali dec",
+    "terms": [
+     {
+      "id": "where:Manali",
+      "facet": "where",
+      "values": [
+       "Manali"
+      ],
+      "certainty": "sure",
+      "label": "Manali",
+      "origin": "typed"
+     },
+     {
+      "id": "when:mo12",
+      "facet": "when",
+      "values": [
+       {
+        "kind": "monthOnly",
+        "month": 12
+       }
+      ],
+      "certainty": "maybe",
+      "label": "December",
+      "origin": "rescue"
+     }
+    ],
+    "N": 20,
+    "targetRank": 12,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": true
+   }
+  },
+  {
+   "t": 3303828,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0193",
+    "isTarget": true,
+    "rank": 12
+   }
+  },
+  {
+   "t": 3304652,
+   "type": "pick",
+   "data": {
+    "itemId": "p0193",
+    "correct": true
+   }
+  },
+  {
+   "t": 3304653,
+   "type": "task_end",
+   "data": {
+    "taskId": "T6",
+    "condition": "B",
+    "outcome": "found",
+    "timeMs": 20844,
+    "resultScreens": 1,
+    "firstTargetRank": 12,
+    "firstScreenSuccess": true,
+    "wrongPicks": 0,
+    "msToFirstResults": 17916
+   }
+  },
+  {
+   "t": 3306459,
+   "type": "task_start",
+   "data": {
+    "taskId": "T3",
+    "condition": "B",
+    "block": 2,
+    "index": 3
+   }
+  },
+  {
+   "t": 3312269,
+   "type": "card_shown",
+   "data": {
+    "taskId": "T3"
+   }
+  },
+  {
+   "t": 3315304,
+   "type": "search_started",
+   "data": {
+    "taskId": "T3"
+   }
+  },
+  {
+   "t": 3315809,
+   "type": "terms_changed",
+   "data": {
+    "terms": [],
+    "N": 0,
+    "state": "EMPTY"
+   }
+  },
+  {
+   "t": 3326738,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "what:ac repair",
+      "facet": "what",
+      "values": [
+       "ac repair"
+      ],
+      "certainty": "sure",
+      "label": "ac repair",
+      "origin": "typed"
+     }
+    ],
+    "N": 2,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 3330048,
+   "type": "check_shown",
+   "data": {
+    "term": "March",
+    "siblings": [
+     {
+      "label": "Feb",
+      "count": 1
+     }
+    ]
+   }
+  },
+  {
+   "t": 3330049,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "what:ac repair",
+      "facet": "what",
+      "values": [
+       "ac repair"
+      ],
+      "certainty": "sure",
+      "label": "ac repair",
+      "origin": "typed"
+     },
+     {
+      "id": "when:mo3",
+      "facet": "when",
+      "values": [
+       {
+        "kind": "monthOnly",
+        "month": 3
+       }
+      ],
+      "certainty": "sure",
+      "label": "March",
+      "origin": "typed"
+     }
+    ],
+    "N": 1,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 3331059,
+   "type": "check_used",
+   "data": {
+    "action": "replace",
+    "label": "Feb",
+    "countAfter": 1
+   }
+  },
+  {
+   "t": 3331562,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "what:ac repair",
+      "facet": "what",
+      "values": [
+       "ac repair"
+      ],
+      "certainty": "sure",
+      "label": "ac repair",
+      "origin": "typed"
+     },
+     {
+      "id": "when:mo2",
+      "facet": "when",
+      "values": [
+       {
+        "kind": "monthOnly",
+        "month": 2
+       }
+      ],
+      "certainty": "sure",
+      "label": "Feb",
+      "origin": "check"
+     }
+    ],
+    "N": 1,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 3331893,
+   "type": "results_shown",
+   "data": {
+    "isFirst": true,
+    "query": "Ac AC repair march",
+    "terms": [
+     {
+      "id": "what:ac repair",
+      "facet": "what",
+      "values": [
+       "ac repair"
+      ],
+      "certainty": "sure",
+      "label": "ac repair",
+      "origin": "typed"
+     },
+     {
+      "id": "when:mo2",
+      "facet": "when",
+      "values": [
+       {
+        "kind": "monthOnly",
+        "month": 2
+       }
+      ],
+      "certainty": "sure",
+      "label": "Feb",
+      "origin": "check"
+     }
+    ],
+    "N": 1,
+    "targetRank": 1,
+    "parser": "local",
+    "targetVisibleOnFirstScreen": true
+   }
+  },
+  {
+   "t": 3332980,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0329",
+    "isTarget": true,
+    "rank": 1
+   }
+  },
+  {
+   "t": 3334352,
+   "type": "pick",
+   "data": {
+    "itemId": "p0329",
+    "correct": true
+   }
+  },
+  {
+   "t": 3334352,
+   "type": "task_end",
+   "data": {
+    "taskId": "T3",
+    "condition": "B",
+    "outcome": "found",
+    "timeMs": 19048,
+    "resultScreens": 1,
+    "firstTargetRank": 1,
+    "firstScreenSuccess": true,
+    "wrongPicks": 0,
+    "msToFirstResults": 16589
+   }
+  },
+  {
+   "t": 3336158,
+   "type": "task_start",
+   "data": {
+    "taskId": "C1",
+    "condition": "B",
+    "block": 2,
+    "index": 4
+   }
+  },
+  {
+   "t": 3342162,
+   "type": "card_shown",
+   "data": {
+    "taskId": "C1"
+   }
+  },
+  {
+   "t": 3344965,
+   "type": "search_started",
+   "data": {
+    "taskId": "C1"
+   }
+  },
+  {
+   "t": 3345469,
+   "type": "terms_changed",
+   "data": {
+    "terms": [],
+    "N": 0,
+    "state": "EMPTY"
+   }
+  },
+  {
+   "t": 3350214,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "what:prescription",
+      "facet": "what",
+      "values": [
+       "prescription"
+      ],
+      "certainty": "sure",
+      "label": "prescription",
+      "origin": "typed"
+     }
+    ],
+    "N": 3,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 3351856,
+   "type": "rescue_shown",
+   "data": {
+    "culprit": {
+     "facet": "what",
+     "label": "prescription"
+    },
+    "K": 1
+   }
+  },
+  {
+   "t": 3351857,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "what:prescription",
+      "facet": "what",
+      "values": [
+       "prescription"
+      ],
+      "certainty": "sure",
+      "label": "prescription",
+      "origin": "typed"
+     },
+     {
+      "id": "words:NEW",
+      "facet": "words",
+      "values": [
+       "NEW"
+      ],
+      "certainty": "sure",
+      "label": "“NEW”",
+      "origin": "typed"
+     }
+    ],
+    "N": 0,
+    "state": "ZERO"
+   }
+  },
+  {
+   "t": 3353572,
+   "type": "rescue_shown",
+   "data": {
+    "culprit": null,
+    "kind": "fewer"
+   }
+  },
+  {
+   "t": 3353572,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "what:prescription",
+      "facet": "what",
+      "values": [
+       "prescription"
+      ],
+      "certainty": "sure",
+      "label": "prescription",
+      "origin": "typed"
+     },
+     {
+      "id": "words:NEW",
+      "facet": "words",
+      "values": [
+       "NEW"
+      ],
+      "certainty": "sure",
+      "label": "“NEW”",
+      "origin": "typed"
+     },
+     {
+      "id": "text:flat",
+      "facet": "text",
+      "values": [
+       "flat"
+      ],
+      "certainty": "sure",
+      "label": "flat",
+      "origin": "typed"
+     }
+    ],
+    "N": 0,
+    "state": "ZERO"
+   }
+  },
+  {
+   "t": 3356400,
+   "type": "rescue_shown",
+   "data": {
+    "culprit": {
+     "facet": "event",
+     "label": "Moving flat"
+    },
+    "K": 3
+   }
+  },
+  {
+   "t": 3356400,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "what:prescription",
+      "facet": "what",
+      "values": [
+       "prescription"
+      ],
+      "certainty": "sure",
+      "label": "prescription",
+      "origin": "typed"
+     },
+     {
+      "id": "event:Moving flat",
+      "facet": "event",
+      "values": [
+       "Moving flat"
+      ],
+      "certainty": "sure",
+      "label": "Moving flat",
+      "origin": "ai"
+     }
+    ],
+    "N": 0,
+    "state": "ZERO"
+   }
+  },
+  {
+   "t": 3358001,
+   "type": "rescue_action",
+   "data": {
+    "action": "maybe",
+    "label": "Moving flat"
+   }
+  },
+  {
+   "t": 3358507,
+   "type": "terms_changed",
+   "data": {
+    "terms": [
+     {
+      "id": "what:prescription",
+      "facet": "what",
+      "values": [
+       "prescription"
+      ],
+      "certainty": "sure",
+      "label": "prescription",
+      "origin": "typed"
+     },
+     {
+      "id": "event:Moving flat",
+      "facet": "event",
+      "values": [
+       "Moving flat"
+      ],
+      "certainty": "maybe",
+      "label": "Moving flat",
+      "origin": "rescue"
+     }
+    ],
+    "N": 3,
+    "state": "FITS"
+   }
+  },
+  {
+   "t": 3359874,
+   "type": "results_shown",
+   "data": {
+    "isFirst": true,
+    "query": "prescription new flat",
+    "terms": [
+     {
+      "id": "what:prescription",
+      "facet": "what",
+      "values": [
+       "prescription"
+      ],
+      "certainty": "sure",
+      "label": "prescription",
+      "origin": "typed"
+     },
+     {
+      "id": "event:Moving flat",
+      "facet": "event",
+      "values": [
+       "Moving flat"
+      ],
+      "certainty": "maybe",
+      "label": "Moving flat",
+      "origin": "rescue"
+     }
+    ],
+    "N": 3,
+    "targetRank": 2,
+    "parser": "ai",
+    "targetVisibleOnFirstScreen": true
+   }
+  },
+  {
+   "t": 3361569,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0326",
+    "isTarget": false,
+    "rank": 1
+   }
+  },
+  {
+   "t": 3364246,
+   "type": "photo_opened",
+   "data": {
+    "itemId": "p0275",
+    "isTarget": true,
+    "rank": 2
+   }
+  },
+  {
+   "t": 3365246,
+   "type": "pick",
+   "data": {
+    "itemId": "p0275",
+    "correct": true
+   }
+  },
+  {
+   "t": 3365246,
+   "type": "task_end",
+   "data": {
+    "taskId": "C1",
+    "condition": "B",
+    "outcome": "found",
+    "timeMs": 20281,
+    "resultScreens": 1,
+    "firstTargetRank": 2,
+    "firstScreenSuccess": true,
+    "wrongPicks": 0,
+    "msToFirstResults": 14909
+   }
+  },
+  {
+   "t": 3371100,
+   "type": "seq",
+   "data": {
+    "block": 2,
+    "condition": "B",
+    "score": 6
+   }
+  },
+  {
+   "t": 3375078,
+   "type": "preference",
+   "data": {
+    "choice": "Version 2"
+   }
+  },
+  {
+   "t": 3375079,
+   "type": "session_end",
+   "data": {
+    "totalMs": 3375079
+   }
+  }
+ ]
+}
