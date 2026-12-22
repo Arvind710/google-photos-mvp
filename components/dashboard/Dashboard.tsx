@@ -84,8 +84,7 @@ export function Dashboard() {
 
         {study && loaded.sessions.length > 0 && (
           <p className="mt-[20px] rounded-[16px] bg-tonal px-[18px] py-[14px] text-[15px]" data-testid="study-note">
-            Showing the real test: {loaded.sessions.length} testers, 30 Sep – 4 Oct 2026. Each tester did 3 tasks with today&apos;s search and 3 with Pinpoint, so every task has
-            results for one version only. <a className="text-primary underline" href={SHEET} target="_blank" rel="noopener noreferrer">Open the results sheet</a>.
+            Each tester did 3 tasks with today&apos;s search and 3 with Pinpoint, so every task has results for one version only. <a className="text-primary underline" href={SHEET} target="_blank" rel="noopener noreferrer">Open the results sheet</a>.
           </p>
         )}
 
