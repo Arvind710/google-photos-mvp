@@ -264,6 +264,8 @@ test("the dashboard opens on the real study, and a drop replaces it", async ({ p
   // Each task ran with one version only, so the by-task table shows just the rows with data.
   await expect(page.getByTestId("task-table").locator("tbody tr")).toHaveCount(7);
   await expect(page.getByTestId("targets")).toContainText("3/3 Pinpoint");
+  // Every attempt is listed as its own entry: 3 testers × 8 tasks.
+  await expect(page.getByTestId("attempts-table").locator("tbody tr")).toHaveCount(24);
   await page.getByTestId("dashboard-files").setInputFiles([files[0]]);
   await expect(page.getByText("1 file read · 1 session")).toBeVisible();
   await expect(page.getByTestId("study-note")).toHaveCount(0);

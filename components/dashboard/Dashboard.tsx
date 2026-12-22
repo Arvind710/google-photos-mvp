@@ -126,13 +126,13 @@ export function Dashboard() {
           </Panel>
         )}
 
-        {loaded.sessions.length > 0 && <Report s={s} />}
+        {loaded.sessions.length > 0 && <Report s={s} sessions={loaded.sessions} />}
       </div>
     </main>
   );
 }
 
-function Report({ s }: { s: Summary }) {
+function Report({ s, sessions }: { s: Summary; sessions: Loaded["sessions"] }) {
   const { A, B } = s.core;
   return (
     <>
@@ -250,6 +250,39 @@ function Report({ s }: { s: Summary }) {
             ))}
           </tbody>
         </table></div>
+      </Panel>
+
+      <Panel title={`Every attempt · ${sessions.reduce((n, x) => n + x.attempts.length, 0)} entries`}>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[760px] text-[14px]" data-testid="attempts-table">
+            <thead>
+              <tr className="text-left text-text-secondary">
+                <th className="py-[6px] font-normal">Tester</th>
+                <th className="font-normal">Task</th>
+                <th className="font-normal">Version</th>
+                <th className="font-normal">First query</th>
+                <th className="font-normal">On first screen</th>
+                <th className="font-normal">Outcome</th>
+                <th className="font-normal">Time</th>
+                <th className="font-normal">Wrong picks</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sessions.flatMap((x) => x.attempts).map((a, i) => (
+                <tr key={a.session + a.taskId + i} className="border-t border-divider/60">
+                  <td className="py-[5px]">P{a.participant}</td>
+                  <td>{a.taskId === "C1" ? "C1 (control)" : a.taskId}</td>
+                  <td>{VERSION[a.condition]}</td>
+                  <td>{a.firstQuery === null ? <span className="text-text-secondary">no search</span> : `“${a.firstQuery}”`}</td>
+                  <td>{a.firstScreenSuccess ? "✓" : "✗"}</td>
+                  <td>{{ found: "Found", gave_up: "Gave up", timeout: "Timed out" }[a.outcome]}</td>
+                  <td>{(a.timeMs / 1000).toFixed(1)} s</td>
+                  <td>{a.wrongPicks}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </Panel>
 
       <Panel title="Every first query typed (for the deck)">
