@@ -56,17 +56,21 @@ export function Dashboard() {
   return (
     <main className="min-h-screen bg-[var(--settings-bg)] px-[32px] py-[28px] text-text-primary" data-testid="dashboard">
       <div className="mx-auto max-w-[1200px]">
-        <header className="flex flex-wrap items-end justify-between gap-[16px]">
+        <header className="flex flex-wrap items-start justify-between gap-[16px]">
           <div>
-            <h1 className="text-[28px]">Pinpoint · test results</h1>
-            <p className="text-[15px] text-text-secondary">Targets fixed {targetsJson.fixed} (evals/targets.json). First-search success = the target visible on the first results screen; rank ≤ 24 shown beside it.</p>
+            <p className="text-[13px] font-medium uppercase tracking-[0.08em] text-text-secondary">A/B usability test</p>
+            <h1 className="text-[30px] leading-tight">Does Pinpoint help people find a half-remembered photo?</h1>
+            <p className="mt-[4px] text-[15px] text-text-secondary">Today&apos;s Google Photos search (A) against search with Pinpoint (B).</p>
+            <p className="mt-[6px] text-[14px]">
+              <a href="/test?demo=1" target="_blank" rel="noopener noreferrer" data-testid="try-test" className="font-medium text-primary underline underline-offset-2">
+                Try the test yourself →
+              </a>{" "}
+              <span className="text-text-secondary">about 15 min, nothing is saved</span>
+            </p>
           </div>
           <div className="flex flex-wrap gap-[8px]">
             <Button disabled={!loaded.sessions.length} onClick={() => save("pinpoint_attempts.csv", attemptsCsv(loaded.sessions))} testId="export-attempts">
-              Export attempts CSV
-            </Button>
-            <Button disabled={!loaded.sessions.length} onClick={() => save("pinpoint_summary.csv", summaryCsv(s))} testId="export-summary">
-              Export summary CSV
+              Download data (CSV)
             </Button>
             {!study && <><Button disabled={!loaded.sessions.length} onClick={() => void copyForSheets("Attempts copied. Paste into the new sheet (Cmd/Ctrl+V in cell A1).", attemptsCsv(loaded.sessions, "\t"))} testId="sheets-attempts">
               Attempts to Sheets
@@ -82,8 +86,27 @@ export function Dashboard() {
           )}
         </header>
 
+
+        {(loaded.errors.length > 0 || s.flags.length > 0) && (
+          <Panel title="Check these">
+            <ul className="space-y-[4px] text-[15px]" data-testid="dashboard-flags">
+              {loaded.errors.map((e) => (
+                <li key={e.file}>
+                  Skipped <b>{e.file}</b>: {e.reason}
+                </li>
+              ))}
+              {s.flags.map((f) => (
+                <li key={f.session + f.flag}>
+                  Session {f.session}: {f.flag}
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        )}
+
+        {loaded.sessions.length > 0 && <Report s={s} sessions={loaded.sessions} />}
         {study && loaded.sessions.length > 0 && (
-          <p className="mt-[20px] rounded-[16px] bg-tonal px-[18px] py-[14px] text-[15px]" data-testid="study-note">
+          <p className="mt-[28px] rounded-[16px] bg-tonal px-[18px] py-[14px] text-[15px]" data-testid="study-note">
             Each tester did 3 tasks with today&apos;s search and 3 with Pinpoint, so every task has results for one version only. <a className="text-primary underline" href={SHEET} target="_blank" rel="noopener noreferrer">Open the results sheet</a>.
           </p>
         )}
@@ -107,25 +130,6 @@ export function Dashboard() {
           </span>
           <input type="file" multiple accept=".json,application/json" className="sr-only" onChange={(e) => void add(e.target.files)} data-testid="dashboard-files" />
         </label>
-
-        {(loaded.errors.length > 0 || s.flags.length > 0) && (
-          <Panel title="Check these">
-            <ul className="space-y-[4px] text-[15px]" data-testid="dashboard-flags">
-              {loaded.errors.map((e) => (
-                <li key={e.file}>
-                  Skipped <b>{e.file}</b>: {e.reason}
-                </li>
-              ))}
-              {s.flags.map((f) => (
-                <li key={f.session + f.flag}>
-                  Session {f.session}: {f.flag}
-                </li>
-              ))}
-            </ul>
-          </Panel>
-        )}
-
-        {loaded.sessions.length > 0 && <Report s={s} sessions={loaded.sessions} />}
       </div>
     </main>
   );
@@ -135,7 +139,10 @@ function Report({ s, sessions }: { s: Summary; sessions: Loaded["sessions"] }) {
   const { A, B } = s.core;
   return (
     <>
-      <Panel title="Success criteria (spec §14.2)">
+      <Overview s={s} />
+
+      <Panel title="Success criteria, set before the first tester" details>
+        <p className="mb-[8px] text-[13px] text-text-secondary">Targets fixed {targetsJson.fixed} (evals/targets.json). First-search success = the photo visible on the first results screen; rank ≤ 24 shown beside it.</p>
         <div className="overflow-x-auto"><table className="w-full min-w-[640px] text-[15px]" data-testid="targets">
           <thead>
             <tr className="text-left text-text-secondary">
@@ -161,7 +168,7 @@ function Report({ s, sessions }: { s: Summary; sessions: Loaded["sessions"] }) {
         <p className="mt-[8px] text-[13px] text-text-secondary">With 3–6 testers these are directional: read the counts.</p>
       </Panel>
 
-      <Panel title={`Core tasks T1–T6 · ${s.sessions} session${s.sessions === 1 ? "" : "s"}`}>
+      <Panel title={`All measures, both versions · ${s.sessions} tester${s.sessions === 1 ? "" : "s"}`} details>
         <div className="grid grid-cols-2 gap-[12px] lg:grid-cols-4" data-testid="summary-cards">
           <Card label="First-search success (first screen)" a={ratio(A.firstScreen)} b={ratio(B.firstScreen)} />
           <Card label="First-search success (rank ≤ 24)" a={ratio(A.rank24)} b={ratio(B.rank24)} />
@@ -178,7 +185,7 @@ function Report({ s, sessions }: { s: Summary; sessions: Loaded["sessions"] }) {
         </div>
       </Panel>
 
-      <Panel title="Pinpoint diagnostics (leading indicators)">
+      <Panel title="How testers used Pinpoint's helpers" details>
         <div className="grid grid-cols-2 gap-[12px] lg:grid-cols-4" data-testid="diagnostics">
           <Single label="Hint use (too-broad attempts with a hint or More add)" value={ratio(B.hintUse)} />
           <Single label="Maybe use (attempts with a change to maybe)" value={ratio(B.maybeUse)} />
@@ -187,7 +194,7 @@ function Report({ s, sessions }: { s: Summary; sessions: Loaded["sessions"] }) {
         </div>
       </Panel>
 
-      <Panel title="By task">
+      <Panel title="Results by task" details>
         <div className="overflow-x-auto"><table className="w-full min-w-[640px] text-[14px]" data-testid="task-table">
           <thead>
             <tr className="text-left text-text-secondary">
@@ -216,7 +223,7 @@ function Report({ s, sessions }: { s: Summary; sessions: Loaded["sessions"] }) {
         </table></div>
       </Panel>
 
-      <Panel title="By participant">
+      <Panel title="Results by tester" details>
         <div className="overflow-x-auto"><table className="w-full min-w-[760px] text-[14px]" data-testid="participant-table">
           <thead>
             <tr className="text-left text-text-secondary">
@@ -251,7 +258,7 @@ function Report({ s, sessions }: { s: Summary; sessions: Loaded["sessions"] }) {
         </table></div>
       </Panel>
 
-      <Panel title={`Every attempt · ${sessions.reduce((n, x) => n + x.attempts.length, 0)} entries`}>
+      <Panel title={`Every attempt · ${sessions.reduce((n, x) => n + x.attempts.length, 0)} entries`} details>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-[14px]" data-testid="attempts-table">
             <thead>
@@ -284,7 +291,7 @@ function Report({ s, sessions }: { s: Summary; sessions: Loaded["sessions"] }) {
         </div>
       </Panel>
 
-      <Panel title="Every first query typed (for the deck)">
+      <Panel title="Every first search typed" details>
         <div className="overflow-x-auto"><table className="w-full min-w-[640px] text-[14px]" data-testid="first-queries">
           <tbody>
             {s.firstQueries.map((q, i) => (
@@ -309,11 +316,60 @@ function Report({ s, sessions }: { s: Summary; sessions: Loaded["sessions"] }) {
 const ratio = (r: Ratio) => (r.n ? `${counts(r)} · ${pct(r)}` : "— (n = 0)");
 const stat = (x: Stat, f: (v: number | null) => string) => (x.n ? `${f(x.value)} (n = ${x.n})` : "— (n = 0)");
 
-function Panel({ title, children }: { title: string; children: React.ReactNode }) {
+function Panel({ title, children, details }: { title: string; children: React.ReactNode; details?: boolean }) {
+  if (details)
+    return (
+      <details className="group mt-[12px] rounded-[16px] bg-surface px-[20px] py-[14px]">
+        <summary className="flex cursor-pointer list-none items-center justify-between text-[17px] font-medium [&::-webkit-details-marker]:hidden">
+          {title}
+          <span className="text-[14px] text-text-secondary group-open:hidden">Show</span>
+          <span className="hidden text-[14px] text-text-secondary group-open:inline">Hide</span>
+        </summary>
+        <div className="mt-[14px]">{children}</div>
+      </details>
+    );
   return (
     <section className="mt-[20px] rounded-[20px] bg-surface p-[20px]">
       <h2 className="mb-[12px] text-[20px]">{title}</h2>
       {children}
+    </section>
+  );
+}
+
+/** The plain-English summary anyone can read: one sentence, four results, how the test worked. Counts, never percentages. */
+const of = (r: Ratio) => (r.n ? `${r.k} of ${r.n}` : "—");
+
+function Overview({ s }: { s: Summary }) {
+  const { A, B } = s.core;
+  const extra = A.medianFirstResultsMs.value !== null && B.medianFirstResultsMs.value !== null ? (B.medianFirstResultsMs.value - A.medianFirstResultsMs.value) / 1000 : null;
+  const tiles: { label: string; a: string; b: string; note: string }[] = [
+    { label: "Found on the first search", a: of(A.firstScreen), b: of(B.firstScreen), note: "The photo showed up on the first screen of results." },
+    { label: "Found within 3 minutes", a: of(A.found), b: of(B.found), note: "Found at all, before the time ran out." },
+    { label: "Preferred", a: `${s.preference.A} of ${s.preference.n}`, b: `${s.preference.B} of ${s.preference.n}`, note: "Asked at the end: which search would you rather use?" },
+    { label: "Wait before results", a: secs(A.medianFirstResultsMs.value), b: secs(B.medianFirstResultsMs.value), note: extra === null ? "" : `Pinpoint adds ${extra.toFixed(1)} s while it suggests details (limit set in advance: +10 s).` },
+  ];
+  return (
+    <section className="mt-[20px] rounded-[20px] bg-surface p-[24px]" data-testid="overview">
+      <p className="text-[22px] leading-snug">
+        With Pinpoint, testers found the photo on their first search <b>{of(B.firstScreen)}</b> times, against{" "}
+        <b>{of(A.firstScreen)}</b> with today&apos;s search.
+      </p>
+      <div className="mt-[18px] grid gap-[12px] sm:grid-cols-2 lg:grid-cols-4">
+        {tiles.map((t) => (
+          <div key={t.label} className="rounded-[16px] bg-[var(--settings-bg)] p-[16px]">
+            <p className="text-[14px] text-text-secondary">{t.label}</p>
+            <div className="mt-[8px] flex items-baseline justify-between gap-[8px]">
+              <span className="text-[15px] text-text-secondary">Today&apos;s <b className="text-[20px] text-text-primary">{t.a}</b></span>
+              <span className="text-[15px] text-primary">Pinpoint <b className="text-[20px]">{t.b}</b></span>
+            </div>
+            {t.note && <p className="mt-[8px] text-[13px] text-text-secondary">{t.note}</p>}
+          </div>
+        ))}
+      </div>
+      <p className="mt-[16px] text-[14px] text-text-secondary">
+        How it worked: {s.sessions} testers each searched for 6 photos in the same sample library, 3 with today&apos;s search and 3 with Pinpoint. With
+        this few testers, read the results as a direction, not proof. The sections below have every number behind them.
+      </p>
     </section>
   );
 }
@@ -377,7 +433,7 @@ function Bars({ title, a, b, max, label, sub }: { title: string; a: number | nul
 
 function Button({ children, onClick, disabled, testId }: { children: React.ReactNode; onClick: () => void; disabled?: boolean; testId?: string }) {
   return (
-    <button type="button" onClick={onClick} disabled={disabled} data-testid={testId} className={`h-[40px] rounded-full px-[16px] text-[15px] ${disabled ? "bg-tile-neutral text-text-secondary" : "bg-primary text-on-primary"}`}>
+    <button type="button" onClick={onClick} disabled={disabled} data-testid={testId} className={`h-[34px] rounded-full px-[14px] text-[13px] ${disabled ? "bg-tile-neutral text-text-secondary" : "bg-primary text-on-primary"}`}>
       {children}
     </button>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { PhotoGrid } from "@/components/photos/PhotoGrid";
 import { SearchView, type SearchNav } from "@/components/search/SearchScreen";
@@ -223,6 +224,17 @@ export function FinalScreen({ onDone }: { onDone: (choice: string, comment: stri
           data-testid="final-comment"
         />
       </label>
+    </Screen>
+  );
+}
+
+/** The end of a visitor demo (?demo=1): nothing was saved, so no file; point to the real results instead. */
+export function DemoThanksScreen() {
+  const router = useRouter();
+  return (
+    <Screen testId="task-thanks-demo" footer={<PrimaryButton onClick={() => router.push("/dashboard")} testId="see-results">See the real results</PrimaryButton>}>
+      <Title>Thanks for trying Pinpoint</Title>
+      <Body muted>This was a demo, so nothing you did was saved or sent. The dashboard shows how the real testers did.</Body>
     </Screen>
   );
 }

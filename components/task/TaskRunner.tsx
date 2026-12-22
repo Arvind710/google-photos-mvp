@@ -7,7 +7,7 @@ import { abandon, download, findUnfinished, post, SessionLog, type Saved, type S
 import { isParticipant, schedule, type Condition, type Schedule, type TaskId } from "@/lib/task/schedule";
 import { scrollToTop } from "@/lib/task/visible";
 import { Attempt } from "./Attempt";
-import { BlockScreen, ConsentScreen, FinalScreen, IntroScreen, ParticipantScreen, ResumeScreen, SeqScreen, ThanksScreen, TourScreen, TutorialScreen } from "./Screens";
+import { BlockScreen, ConsentScreen, FinalScreen, IntroScreen, ParticipantScreen, ResumeScreen, SeqScreen, ThanksScreen, DemoThanksScreen, TourScreen, TutorialScreen } from "./Screens";
 
 /**
  * Task mode, /test?p=<n> (spec §12, architecture §12): one state machine over
@@ -52,6 +52,8 @@ const APP_VERSION = process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?
 
 export function TaskRunner() {
   const params = useSearchParams();
+  /** ?demo=1: the full test for visitors. Nothing is posted to the log and no file is offered. */
+  const demo = params.get("demo") === "1";
   const [phase, setPhase] = useState<"init" | "participant" | "resume" | "run">("init");
   const [step, setStep] = useState(0);
   const [resumedAt, setResumedAt] = useState<number | null>(null);
@@ -91,7 +93,7 @@ export function TaskRunner() {
 
   const choose = (p: number) => {
     // Keep the number in the address bar (never a version name), so a reload finds the session.
-    window.history.replaceState(window.history.state, "", `/test?p=${p}`);
+    window.history.replaceState(window.history.state, "", `/test?p=${p}${demo ? "&demo=1" : ""}`);
     const unfinished = findUnfinished(p);
     if (unfinished) {
       saved.current = unfinished;
@@ -101,7 +103,7 @@ export function TaskRunner() {
 
   // Read ?p= once, on the client (localStorage and the clock live there).
   useEffect(() => {
-    const p = Number(params.get("p"));
+    const p = demo && !params.get("p") ? 1 : Number(params.get("p"));
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the first client render decides where the session starts
     if (isParticipant(p)) choose(p);
     else setPhase("participant");
@@ -121,7 +123,7 @@ export function TaskRunner() {
     const n = step + 1;
     resumeStep.current = n;
     persist();
-    if (current?.kind === "seq") post(log.current!.file(), `block ${current.block}`); // D12
+    if (current?.kind === "seq" && !demo) post(log.current!.file(), `block ${current.block}`); // D12
     setStep(n);
     setResumedAt(null);
     scrollToTop();
@@ -221,13 +223,13 @@ export function TaskRunner() {
             emit("preference", { choice });
             if (comment) emit("comment", { text: comment });
             emit("session_end", { totalMs: log.current!.now() });
-            post(log.current!.file(), "end");
+            if (!demo) post(log.current!.file(), "end");
             next();
             persist(true);
           }}
         />
       );
     case "thanks":
-      return <ThanksScreen onDownload={() => download(log.current!.file())} />;
+      return demo ? <DemoThanksScreen /> : <ThanksScreen onDownload={() => download(log.current!.file())} />;
   }
 }

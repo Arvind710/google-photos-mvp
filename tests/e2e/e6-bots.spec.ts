@@ -270,3 +270,38 @@ test("the dashboard opens on the real study, and a drop replaces it", async ({ p
   await expect(page.getByText("1 file read · 1 session")).toBeVisible();
   await expect(page.getByTestId("study-note")).toHaveCount(0);
 });
+
+test("demo mode (?demo=1) runs the full test and sends nothing", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "one browser is enough");
+  test.setTimeout(180_000);
+  const bot = BOTS[0];
+  let posts = 0;
+  await page.clock.install({ time: new Date("2026-10-05T04:30:00Z") });
+  await page.route("**/api/log", (route) => ((posts += 1), route.fulfill({ json: { ok: true } })));
+  await page.goto("/test?demo=1");
+  await expect(page.getByTestId("task-consent")).toBeVisible();
+  await expect(page).toHaveURL(/\/test\?p=1&demo=1$/);
+  await page.waitForLoadState("networkidle");
+  await page.clock.pauseAt(new Date("2026-10-05T04:31:00Z"));
+  await page.getByTestId("consent-check").check();
+  await cont(page);
+  await cont(page);
+  await page.clock.fastForward(31_000);
+  await page.getByTestId("tour-continue").click();
+  for (const block of schedule(1).blocks) {
+    await cont(page);
+    if (block.condition === "B" && (block.block === 1 || schedule(1).blocks[0].condition === "A")) {
+      for (let i = 0; i < 3; i++) await cont(page);
+      await input(page).fill("beach ");
+      await page.getByTestId("tutorial-continue").click();
+    }
+    for (const task of block.tasks) await runTask(page, bot, task, block.condition);
+    await page.getByRole("radio", { name: block.condition === "A" ? "4" : "6" }).click();
+    await cont(page);
+  }
+  await page.getByRole("radio", { name: bot.pref }).click();
+  await cont(page);
+  await expect(page.getByTestId("task-thanks-demo")).toBeVisible();
+  await expect(page.getByTestId("download")).toHaveCount(0);
+  expect(posts).toBe(0);
+});
