@@ -66,6 +66,10 @@ export function Dashboard() {
                 Try the test yourself →
               </a>{" "}
               <span className="text-text-secondary">about 15 min, nothing is saved</span>
+              <span className="text-text-secondary"> · </span>
+              <a href="https://assets.nextleap.app/submissions/NL_GooglePhotos-464e6131-d047-46af-b863-e33920f4c779.pdf" target="_blank" rel="noopener noreferrer" data-testid="case-study" className="font-medium text-primary underline underline-offset-2">
+                Read the Google Photos case study ↗
+              </a>
             </p>
           </div>
           <div className="flex flex-wrap gap-[8px]">
