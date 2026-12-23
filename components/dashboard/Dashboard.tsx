@@ -67,7 +67,7 @@ export function Dashboard() {
               </a>{" "}
               <span className="text-text-secondary">about 15 min, nothing is saved</span>
               <span className="text-text-secondary"> · </span>
-              <a href="https://assets.nextleap.app/submissions/NL_GooglePhotos-464e6131-d047-46af-b863-e33920f4c779.pdf" target="_blank" rel="noopener noreferrer" data-testid="case-study" className="font-medium text-primary underline underline-offset-2">
+              <a href="https://assets.nextleap.app/submissions/NL_GooglePhotos-1629d91c-b03e-44e0-b9c8-35b2ad4e292d.pdf" target="_blank" rel="noopener noreferrer" data-testid="case-study" className="font-medium text-primary underline underline-offset-2">
                 Read the Google Photos case study ↗
               </a>
             </p>
